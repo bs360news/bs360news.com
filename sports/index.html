@@ -17,7 +17,113 @@
 
 <link rel="stylesheet" href="/style.css?v=20261111">
 <script src="/script.js?v=20261111" defer></script>
+<style>/* =========================================================
+   MOBILE (max-width: 768px):
+   ALL EXISTING ARTICLES IN #moviesGrid ->
+   LEFT SIDE TEXT | RIGHT SIDE IMAGE
+========================================================= */
+@media screen and (max-width: 768px) {
 
+  #moviesGrid.movies-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    gap: 0 !important;
+    width: 100% !important;
+  }
+
+  #moviesGrid.movies-grid > .news-item,
+  #moviesGrid.movies-grid > .news-item.post {
+    display: flex !important;
+    flex-direction: row-reverse !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 12px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+    margin: 0 !important;
+    padding: 11px 0 !important;
+    border-bottom: 1px solid #e5e5e5 !important;
+    border-top: none !important;
+    border-left: none !important;
+    border-right: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+  }
+
+  #moviesGrid.movies-grid > .news-item > a,
+  #moviesGrid.movies-grid > .news-item.post > a {
+    display: flex !important;
+    flex-direction: row-reverse !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 12px !important;
+    width: 100% !important;
+    text-decoration: none !important;
+  }
+
+  /* Right side image */
+  #moviesGrid.movies-grid > .news-item img,
+  #moviesGrid.movies-grid > .news-item.post img {
+    flex: 0 0 112px !important;
+    width: 112px !important;
+    min-width: 112px !important;
+    max-width: 112px !important;
+    height: 76px !important;
+    aspect-ratio: auto !important;
+    object-fit: cover !important;
+    border-radius: 6px !important;
+    margin: 0 !important;
+    display: block !important;
+  }
+
+  /* Left side text */
+  #moviesGrid.movies-grid > .news-item .news-content,
+  #moviesGrid.movies-grid > .news-item.post .news-content {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    width: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    text-align: left !important;
+  }
+
+  #moviesGrid.movies-grid > .news-item .news-content p,
+  #moviesGrid.movies-grid > .news-item .news-content p a,
+  #moviesGrid.movies-grid > .news-item.post .news-content p,
+  #moviesGrid.movies-grid > .news-item.post .news-content p a {
+    display: -webkit-box !important;
+    -webkit-line-clamp: 3 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    margin: 0 !important;
+    font-size: 14px !important;
+    line-height: 1.45 !important;
+    font-weight: 600 !important;
+    color: #111827 !important;
+    text-align: left !important;
+  }
+
+  body.dark-mode #moviesGrid.movies-grid > .news-item,
+  body.dark-mode #moviesGrid.movies-grid > .news-item.post {
+    border-bottom-color: #374151 !important;
+  }
+
+  body.dark-mode #moviesGrid.movies-grid > .news-item .news-content p,
+  body.dark-mode #moviesGrid.movies-grid > .news-item .news-content p a,
+  body.dark-mode #moviesGrid.movies-grid > .news-item.post .news-content p,
+  body.dark-mode #moviesGrid.movies-grid > .news-item.post .news-content p a {
+    color: #f9fafb !important;
+  }
+}
+</style>
 </head>
 <body>
 <!-- HEADER -->
@@ -227,8 +333,8 @@
                 </a>
             </article>
 
-    <article class="news-item post"                data-url="icc-mens-cricket-world-cup-2027-ticket-demand/">
-                <a href="icc-mens-cricket-world-cup-2027-ticket-demand/">
+    <article class="news-item post"                data-url="/icc-mens-cricket-world-cup-2027-ticket-demand/">
+                <a href="/icc-mens-cricket-world-cup-2027-ticket-demand/">
                     <img src="/icc-mens-cricket-world-cup-2027-ticket-demand.png" alt="2027 క్రికెట్ ప్రపంచకప్ టికెట్లకు భారీ డిమాండ్">
                     <div class="news-content">
                         <p>ప్రపంచకప్ టికెట్లకు భారీ డిమాండ్.. అభిమానుల్లో పెరుగుతున్న ఆసక్తి!</p>
