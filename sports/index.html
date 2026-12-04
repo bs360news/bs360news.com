@@ -345,341 +345,650 @@ button {
     color: #e50914;
 }
 
-   /* =========================================================
-   MOBILE (max-width: 768px):
-   UNLIMITED ARTICLES IN 2-COLUMN GRID (2-2)
+/* =========================================================
+   BASE & RESET FIXES
 ========================================================= */
-@media screen and (max-width: 768px) {
-
-  #moviesGrid.movies-grid,
-  .movies-main #moviesGrid.movies-grid {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 12px !important;
-    width: 100% !important;
-    max-width: 100% !important;
-  }
-
-  #moviesGrid.movies-grid > .news-item,
-  #moviesGrid.movies-grid > .news-item.post,
-  .movies-main #moviesGrid.movies-grid > .news-item.post {
-    display: flex !important;
-    flex-direction: column !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-    margin: 0 !important;
-    padding: 0 0 10px 0 !important;
-    border: none !important;
-    border-bottom: 1px solid #e5e5e5 !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    box-sizing: border-box !important;
-  }
-
-  #moviesGrid.movies-grid > .news-item > a,
-  #moviesGrid.movies-grid > .news-item.post > a,
-  .movies-main #moviesGrid.movies-grid > .news-item.post > a {
-    display: flex !important;
-    flex-direction: column !important;
-    width: 100% !important;
-    text-decoration: none !important;
-  }
-
-  #moviesGrid.movies-grid > .news-item img,
-  #moviesGrid.movies-grid > .news-item.post img,
-  .movies-main #moviesGrid.movies-grid > .news-item.post img {
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-    height: 105px !important;
-    aspect-ratio: 16 / 10 !important;
-    object-fit: cover !important;
-    border-radius: 6px !important;
-    margin: 0 !important;
-    display: block !important;
-  }
-
-  #moviesGrid.movies-grid > .news-item .news-content,
-  #moviesGrid.movies-grid > .news-item.post .news-content,
-  .movies-main #moviesGrid.movies-grid > .news-item.post .news-content {
-    width: 100% !important;
-    min-width: 0 !important;
-    padding: 6px 0 0 0 !important;
-    margin: 0 !important;
-    text-align: left !important;
-  }
-
-  #moviesGrid.movies-grid > .news-item .news-content p,
-  #moviesGrid.movies-grid > .news-item .news-content p a,
-  #moviesGrid.movies-grid > .news-item.post .news-content p,
-  #moviesGrid.movies-grid > .news-item.post .news-content p a {
-    display: -webkit-box !important;
-    -webkit-line-clamp: 3 !important;
-    -webkit-box-orient: vertical !important;
-    overflow: hidden !important;
-    white-space: normal !important;
-    word-break: break-word !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    margin: 0 !important;
-    font-size: 13px !important;
-    line-height: 1.4 !important;
-    font-weight: 600 !important;
-    color: #111827 !important;
-    text-align: left !important;
-  }
-
-  body.dark-mode #moviesGrid.movies-grid > .news-item,
-  body.dark-mode #moviesGrid.movies-grid > .news-item.post {
-    border-bottom-color: #374151 !important;
-  }
-
-  body.dark-mode #moviesGrid.movies-grid > .news-item .news-content p,
-  body.dark-mode #moviesGrid.movies-grid > .news-item .news-content p a,
-  body.dark-mode #moviesGrid.movies-grid > .news-item.post .news-content p,
-  body.dark-mode #moviesGrid.movies-grid > .news-item.post .news-content p a {
-    color: #f9fafb !important;
-  }
+*, *::before, *::after {
+    box-sizing: border-box;
 }
 
-
-
-   /* =========================================================
-   MOBILE (max-width: 768px):
-   UNIFORM 2-COLUMN GRID (2-2) WITH EQUAL IMAGE & CARD SIZE
-========================================================= */
-@media screen and (max-width: 768px) {
-
-  #moviesGrid.movies-grid,
-  .movies-main #moviesGrid.movies-grid {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 14px 12px !important;
-    align-items: start !important;
-    width: 100% !important;
-    max-width: 100% !important;
-  }
-
-  #moviesGrid.movies-grid > .news-item,
-  #moviesGrid.movies-grid > .news-item.post,
-  .movies-main #moviesGrid.movies-grid > .news-item.post {
-    display: flex !important;
-    flex-direction: column !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-    margin: 0 !important;
-    padding: 0 0 10px 0 !important;
-    border: none !important;
-    border-bottom: 1px solid #e5e5e5 !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    box-sizing: border-box !important;
-  }
-
-  #moviesGrid.movies-grid > .news-item > a,
-  #moviesGrid.movies-grid > .news-item.post > a,
-  .movies-main #moviesGrid.movies-grid > .news-item.post > a {
-    display: flex !important;
-    flex-direction: column !important;
-    width: 100% !important;
-    text-decoration: none !important;
-  }
-
-  /* Equal image height & width for every card */
-  #moviesGrid.movies-grid > .news-item img,
-  #moviesGrid.movies-grid > .news-item.post img,
-  .movies-main #moviesGrid.movies-grid > .news-item.post img {
-    width: 100% !important;
-    min-width: 100% !important;
-    max-width: 100% !important;
-    height: 112px !important;
-    min-height: 112px !important;
-    max-height: 112px !important;
-    aspect-ratio: auto !important;
-    object-fit: cover !important;
-    object-position: center top !important;
-    border-radius: 6px !important;
-    margin: 0 !important;
-    display: block !important;
-  }
-
-  #moviesGrid.movies-grid > .news-item .news-content,
-  #moviesGrid.movies-grid > .news-item.post .news-content,
-  .movies-main #moviesGrid.movies-grid > .news-item.post .news-content {
-    width: 100% !important;
-    min-width: 0 !important;
-    padding: 7px 0 0 0 !important;
-    margin: 0 !important;
-    text-align: left !important;
-  }
-
-  #moviesGrid.movies-grid > .news-item .news-content p,
-  #moviesGrid.movies-grid > .news-item .news-content p a,
-  #moviesGrid.movies-grid > .news-item.post .news-content p,
-  #moviesGrid.movies-grid > .news-item.post .news-content p a {
-    display: -webkit-box !important;
-    -webkit-line-clamp: 3 !important;
-    -webkit-box-orient: vertical !important;
-    overflow: hidden !important;
-    white-space: normal !important;
-    word-break: break-word !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    margin: 0 !important;
-    font-size: 13px !important;
-    line-height: 1.42 !important;
-    min-height: calc(13px * 1.42 * 3) !important;
-    font-weight: 600 !important;
-    color: #111827 !important;
-    text-align: left !important;
-  }
-
-  body.dark-mode #moviesGrid.movies-grid > .news-item,
-  body.dark-mode #moviesGrid.movies-grid > .news-item.post {
-    border-bottom-color: #374151 !important;
-  }
-
-  body.dark-mode #moviesGrid.movies-grid > .news-item .news-content p,
-  body.dark-mode #moviesGrid.movies-grid > .news-item .news-content p a,
-  body.dark-mode #moviesGrid.movies-grid > .news-item.post .news-content p,
-  body.dark-mode #moviesGrid.movies-grid > .news-item.post .news-content p a {
-    color: #f9fafb !important;
-  }
+html {
+    scroll-behavior: smooth;
 }
 
-
-   /* =========================================================
-   MOBILE (max-width: 768px) - STRICT UNIFORM 2-2 GRID
-   Overrides any earlier #moviesGrid / .news-item rules
-========================================================= */
-@media screen and (max-width: 768px) {
-
-  html body .page .main-layout .movies-main #moviesGrid,
-  html body #moviesGrid.movies-grid {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
-    gap: 14px 12px !important;
-    align-items: start !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    padding: 0 !important;
-    margin: 0 !important;
-  }
-
-  html body #moviesGrid > *,
-  html body #moviesGrid.movies-grid > .news-item,
-  html body #moviesGrid.movies-grid > .news-item.post {
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: flex-start !important;
-    align-items: stretch !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-    flex: none !important;
-    margin: 0 !important;
-    padding: 0 0 10px 0 !important;
-    border: none !important;
-    border-bottom: 1px solid #e5e5e5 !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    box-sizing: border-box !important;
-  }
-
-  html body #moviesGrid > * > a {
-    display: flex !important;
-    flex-direction: column !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    text-decoration: none !important;
-  }
-
-  html body #moviesGrid img {
-    display: block !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-    height: 112px !important;
-    min-height: 112px !important;
-    max-height: 112px !important;
-    aspect-ratio: auto !important;
-    object-fit: cover !important;
-    object-position: center top !important;
-    border-radius: 6px !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-
-  html body #moviesGrid .news-content,
-  html body #moviesGrid .movie-card-content {
-    display: block !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    padding: 7px 0 0 0 !important;
-    margin: 0 !important;
-    text-align: left !important;
-  }
-
-  html body #moviesGrid p,
-  html body #moviesGrid p a,
-  html body #moviesGrid h2,
-  html body #moviesGrid h3 {
-    display: -webkit-box !important;
-    -webkit-line-clamp: 3 !important;
-    -webkit-box-orient: vertical !important;
-    overflow: hidden !important;
-    white-space: normal !important;
-    word-break: break-word !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    width: 100% !important;
-    min-height: calc(13px * 1.42 * 3) !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    font-size: 13px !important;
-    line-height: 1.42 !important;
-    font-weight: 600 !important;
-    color: #111827 !important;
-    text-align: left !important;
-  }
-
-  body.dark-mode #moviesGrid > * {
-    border-bottom-color: #374151 !important;
-  }
-
-  body.dark-mode #moviesGrid p,
-  body.dark-mode #moviesGrid p a,
-  body.dark-mode #moviesGrid h2,
-  body.dark-mode #moviesGrid h3 {
-    color: #f9fafb !important;
-  }
+body {
+    margin: 0;
+    padding: 0;
+    background: #f3f5f7;
+    color: #111827;
+    font-family: Arial, "Noto Sans Telugu", "Segoe UI", sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
 }
 
+img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+}
 
+a {
+    color: inherit;
+    text-decoration: none;
+}
 
+button {
+    font: inherit;
+}
 
-   @media screen and (max-width: 768px) {
-  #moviesGrid {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
-    gap: 12px !important;
-  }
+/* =========================================================
+   HEADER & NAVIGATION
+========================================================= */
+.bs-header {
+    position: relative !important;
+    top: auto !important;
+    z-index: auto !important;
+    width: 100%;
+    background: #fff;
+    box-shadow: none;
+}
 
-  #moviesGrid img {
-    width: 100% !important;
-    height: 110px !important;
-    min-height: 110px !important;
-    max-height: 110px !important;
-    object-fit: cover !important;
-    object-position: center top !important;
-    aspect-ratio: auto !important;
-    display: block !important;
-  }
+.bs-header-top {
+    width: min(1400px, 96%);
+    min-height: 78px;
+    margin: 0 auto;
+    padding: 9px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.bs-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.bs-brand > a {
+    display: block;
+    flex: 0 0 auto;
+}
+
+.bs-logo {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+}
+
+.bs-brand-name {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.bs-brand-title {
+    display: inline-flex;
+    align-items: center;
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: -.5px;
+    white-space: nowrap;
+}
+
+.brand-bs,
+.brand-news {
+    color: #111;
+}
+
+.brand-360 {
+    color: #e60000;
+    margin-left: 3px;
+}
+
+.bs-tagline {
+    margin-top: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #555;
+    letter-spacing: .5px;
+}
+
+.bs-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-shrink: 0;
+}
+
+.bs-dark-btn {
+    border: 1px solid #d1d5db;
+    background: #fff;
+    color: #111827;
+    border-radius: 5px;
+    padding: 7px 10px;
+    cursor: pointer;
+    white-space: nowrap;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.bs-live {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+    font-size: 13px;
+    font-weight: 900;
+    color: #111;
+}
+
+.bs-live-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #e60000;
+    animation: livePulse 1.2s infinite;
+}
+
+@keyframes livePulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .35; }
+}
+
+.bs-navigation {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 8px !important;
+    width: 100%;
+    max-width: 100%;
+    padding: 6px 10px !important;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    background: #0759a5;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scroll-behavior: smooth;
+}
+
+.bs-navigation::-webkit-scrollbar {
+    display: none;
+}
+
+.bs-navigation a {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 6px 9px !important;
+    color: #fff;
+    font-size: 13px !important;
+    font-weight: 700;
+    line-height: 1.3 !important;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+}
+
+.bs-navigation .nav-home svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
+
+.bs-navigation a:hover,
+.bs-navigation a.active {
+    background: #06477f;
+    border-bottom-color: #e60000;
+    color: #fff;
+}
+
+/* =========================================================
+   BREAKING NEWS & PAGE LAYOUT
+========================================================= */
+.breaking {
+    width: min(1400px, 96%);
+    margin: 12px auto 0;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    border-radius: 6px;
+    border: 1px solid #e5e7eb;
+}
+
+.breaking-title {
+    background: #e50914;
+    color: #fff;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+.breaking-text {
+    padding: 8px 15px;
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #111827;
+}
+
+.page {
+    width: min(1400px, 96%);
+    margin: 15px auto 35px;
+}
+
+.main-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 330px;
+    gap: 22px;
+    align-items: start;
+}
+
+.movies-main {
+    min-width: 0;
+}
+
+.section {
+    margin-bottom: 24px;
+}
+
+.section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    border-bottom: 2px solid #e50914;
+    padding-bottom: 7px;
+}
+
+.section-head h2 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 900;
+    color: #111827;
+}
+
+.section-head h2 span {
+    color: #e50914;
+}
+
+/* =========================================================
+   LAPTOP / DESKTOP (> 768px):
+   - Main articles: 4 per row, unlimited
+   - Sidebar: beside main articles, ends when main articles end
+   - Sidebar items: LEFT TEXT + RIGHT IMAGE
+========================================================= */
+@media screen and (min-width: 769px) {
+    .main-layout {
+        grid-template-columns: minmax(0, 1fr) 340px;
+        gap: 24px;
+        align-items: start;
+    }
+
+    #moviesGrid.movies-grid {
+        display: grid !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 16px !important;
+        align-items: start !important;
+        width: 100% !important;
+    }
+
+    #moviesGrid.movies-grid > .news-item.post {
+        display: flex !important;
+        flex-direction: column !important;
+        min-width: 0 !important;
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        overflow: hidden;
+        padding: 0 0 10px 0;
+    }
+
+    #moviesGrid.movies-grid > .news-item.post > a {
+        display: flex !important;
+        flex-direction: column !important;
+        height: 100%;
+    }
+
+    #moviesGrid.movies-grid > .news-item.post img {
+        width: 100% !important;
+        height: 145px !important;
+        object-fit: cover !important;
+        object-position: center top !important;
+        border-radius: 0 !important;
+    }
+
+    #moviesGrid.movies-grid > .news-item.post .news-content {
+        padding: 9px 10px 0 10px !important;
+    }
+
+    #moviesGrid.movies-grid > .news-item.post .news-content p {
+        margin: 0 !important;
+        font-size: 14px !important;
+        line-height: 1.42 !important;
+        font-weight: 700 !important;
+        color: #111827;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    /* Sidebar stops naturally with main articles */
+    .article-sidebar {
+        align-self: start;
+        min-width: 0;
+    }
+
+    .sidebar-box {
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        padding: 12px;
+        margin-bottom: 16px;
+    }
+
+    .sidebar-box:last-child {
+        margin-bottom: 0;
+    }
+
+    .sidebar-title {
+        font-size: 15px;
+        font-weight: 900;
+        color: #111827;
+        border-left: 4px solid #e50914;
+        padding-left: 8px;
+        margin-bottom: 10px;
+    }
+
+    /* Left text + right image on sidebar cards */
+    .article-sidebar .news-item.post,
+    .article-sidebar .sidebar-card {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 10px !important;
+        padding: 8px 0 !important;
+        border-bottom: 1px solid #e5e7eb !important;
+    }
+
+    .article-sidebar .news-item.post:last-child,
+    .article-sidebar .sidebar-card:last-child {
+        border-bottom: none !important;
+        padding-bottom: 0 !important;
+    }
+
+    .article-sidebar .news-content,
+    .article-sidebar .sidebar-card-text {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        order: 1 !important;
+        text-align: left !important;
+    }
+
+    .article-sidebar .news-content p,
+    .article-sidebar .sidebar-card-text p {
+        margin: 0 !important;
+        font-size: 13px !important;
+        line-height: 1.38 !important;
+        font-weight: 600 !important;
+        color: #111827;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .article-sidebar img {
+        order: 2 !important;
+        flex: 0 0 88px !important;
+        width: 88px !important;
+        height: 62px !important;
+        object-fit: cover !important;
+        object-position: center top !important;
+        border-radius: 6px !important;
+    }
+}
+
+/* =========================================================
+   MOBILE (<= 768px):
+   - Main articles:
+       1st item = 1 BIG image card
+       2nd & 3rd items = 2-column image grid (2 images)
+       4th+ items = LEFT TEXT + RIGHT IMAGE rows
+   - Sidebar: below main articles, LEFT TEXT + RIGHT IMAGE rows
+========================================================= */
+@media screen and (max-width: 768px) {
+    .main-layout {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 20px !important;
+    }
+
+    .movies-main {
+        order: 1 !important;
+        width: 100% !important;
+    }
+
+    .article-sidebar {
+        order: 2 !important;
+        width: 100% !important;
+    }
+
+    #moviesGrid.movies-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+        width: 100% !important;
+    }
+
+    /* Item 1: 1 Big Hero Card spanning 2 columns */
+    #moviesGrid.movies-grid > .news-item.post.mob-hero {
+        grid-column: 1 / -1 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        background: #fff;
+        border-radius: 8px;
+        overflow: hidden;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+    #moviesGrid.movies-grid > .news-item.post.mob-hero img {
+        width: 100% !important;
+        height: 205px !important;
+        object-fit: cover !important;
+        object-position: center top !important;
+        border-radius: 6px !important;
+    }
+
+    #moviesGrid.movies-grid > .news-item.post.mob-hero .news-content {
+        padding: 8px 4px 0 4px !important;
+    }
+
+    #moviesGrid.movies-grid > .news-item.post.mob-hero .news-content p {
+        font-size: 16px !important;
+        line-height: 1.38 !important;
+        font-weight: 800 !important;
+        color: #111827;
+        margin: 0 !important;
+    }
+
+    /* Items 2 & 3: 2-column grid (two images side by side) */
+    #moviesGrid.movies-grid > .news-item.post.mob-pair {
+        grid-column: span 1 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+    #moviesGrid.movies-grid > .news-item.post.mob-pair img {
+        width: 100% !important;
+        height: 110px !important;
+        object-fit: cover !important;
+        object-position: center top !important;
+        border-radius: 6px !important;
+    }
+
+    #moviesGrid.movies-grid > .news-item.post.mob-pair .news-content {
+        padding: 6px 0 0 0 !important;
+    }
+
+    #moviesGrid.movies-grid > .news-item.post.mob-pair .news-content p {
+        font-size: 13px !important;
+        line-height: 1.38 !important;
+        font-weight: 700 !important;
+        color: #111827;
+        margin: 0 !important;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    /* Items 4+: Full-width row with LEFT TEXT + RIGHT IMAGE */
+    #moviesGrid.movies-grid > .news-item.post.mob-row {
+        grid-column: 1 / -1 !important;
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 12px !important;
+        padding: 10px 0 !important;
+        border-bottom: 1px solid #e5e7eb !important;
+    }
+
+    #moviesGrid.movies-grid > .news-item.post.mob-row .news-content {
+        order: 1 !important;
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        padding: 0 !important;
+        text-align: left !important;
+    }
+
+    #moviesGrid.movies-grid > .news-item.post.mob-row .news-content p {
+        margin: 0 !important;
+        font-size: 14px !important;
+        line-height: 1.4 !important;
+        font-weight: 700 !important;
+        color: #111827;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    #moviesGrid.movies-grid > .news-item.post.mob-row img {
+        order: 2 !important;
+        flex: 0 0 106px !important;
+        width: 106px !important;
+        height: 74px !important;
+        object-fit: cover !important;
+        object-position: center top !important;
+        border-radius: 6px !important;
+    }
+
+    /* Mobile Sidebar: LEFT TEXT + RIGHT IMAGE */
+    .sidebar-box {
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        padding: 12px;
+        margin-bottom: 14px;
+    }
+
+    .sidebar-title {
+        font-size: 15px;
+        font-weight: 900;
+        border-left: 4px solid #e50914;
+        padding-left: 8px;
+        margin-bottom: 8px;
+    }
+
+    .article-sidebar .news-item.post,
+    .article-sidebar .sidebar-card {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 12px !important;
+        padding: 9px 0 !important;
+        border-bottom: 1px solid #e5e7eb !important;
+    }
+
+    .article-sidebar .news-item.post:last-child,
+    .article-sidebar .sidebar-card:last-child {
+        border-bottom: none !important;
+    }
+
+    .article-sidebar .news-content,
+    .article-sidebar .sidebar-card-text {
+        order: 1 !important;
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        text-align: left !important;
+    }
+
+    .article-sidebar .news-content p,
+    .article-sidebar .sidebar-card-text p {
+        margin: 0 !important;
+        font-size: 13.5px !important;
+        line-height: 1.38 !important;
+        font-weight: 600 !important;
+        color: #111827;
+    }
+
+    .article-sidebar img {
+        order: 2 !important;
+        flex: 0 0 98px !important;
+        width: 98px !important;
+        height: 68px !important;
+        object-fit: cover !important;
+        object-position: center top !important;
+        border-radius: 6px !important;
+    }
+}
+
+/* =========================================================
+   DARK MODE SUPPORT
+========================================================= */
+body.dark-mode {
+    background: #111827;
+    color: #f9fafb;
+}
+
+body.dark-mode .bs-header,
+body.dark-mode .breaking,
+body.dark-mode .sidebar-box,
+body.dark-mode #moviesGrid.movies-grid > .news-item.post {
+    background: #1f2937;
+    border-color: #374151;
+}
+
+body.dark-mode .brand-bs,
+body.dark-mode .brand-news,
+body.dark-mode .bs-live,
+body.dark-mode .breaking-text,
+body.dark-mode .section-head h2,
+body.dark-mode .sidebar-title,
+body.dark-mode p {
+    color: #f9fafb;
+}
+
+body.dark-mode .bs-dark-btn {
+    background: #374151;
+    color: #f9fafb;
+    border-color: #4b5563;
 }
 </style>
 </head>
@@ -943,89 +1252,46 @@ button {
     </div>
 </footer>
 
- <script>/* =====================================
-   ONLY SPORTS PAGE (/sports/)
-   UNLIMITED 2-2 MOBILE GRID & UNIFORM IMAGE SIZE
-===================================== */
-
+ <script>
+     /* =========================================================
+   SPORTS PAGE (/sports/) — LAYOUT & SIDEBAR CONTROLLER
+   - Laptop: 4 main articles per row (unlimited), sidebar beside
+     with left text + right image; sidebar items capped so it
+     ends around where main articles end.
+   - Mobile: 1 big image -> 2 images -> left text + right image;
+     sidebar below with left text + right image.
+========================================================= */
 document.addEventListener("DOMContentLoaded", function () {
-
-    const isSportsPage =
-        window.location.pathname.toLowerCase().includes("/sports");
-
+    const isSportsPage = window.location.pathname.toLowerCase().includes("/sports");
     if (!isSportsPage) return;
 
     const moviesGrid = document.getElementById("moviesGrid");
     const movieSource = document.getElementById("localMovieReviewsSource");
+    const mainCol = document.querySelector(".movies-main");
+    const sidebarCol = document.querySelector(".article-sidebar");
 
     if (!moviesGrid || !movieSource) return;
 
-    const articles = movieSource.querySelectorAll(".news-item.post");
-
-    if (!articles.length) {
+    const sourceArticles = Array.from(movieSource.querySelectorAll(".news-item.post"));
+    if (!sourceArticles.length) {
         moviesGrid.innerHTML = "<p>ప్రస్తుతం స్పోర్ట్స్ వార్తలు అందుబాటులో లేవు.</p>";
         return;
     }
 
-    function applySportsMobileLayout() {
-        const isMobile = window.innerWidth <= 768;
-
-        if (isMobile) {
-            moviesGrid.style.setProperty("display", "grid", "important");
-            moviesGrid.style.setProperty("grid-template-columns", "repeat(2, minmax(0, 1fr))", "important");
-            moviesGrid.style.setProperty("gap", "14px 12px", "important");
-            moviesGrid.style.setProperty("align-items", "start", "important");
-            moviesGrid.style.setProperty("width", "100%", "important");
-            moviesGrid.style.setProperty("max-width", "100%", "important");
-        } else {
-            moviesGrid.style.removeProperty("display");
-            moviesGrid.style.removeProperty("grid-template-columns");
-            moviesGrid.style.removeProperty("gap");
-            moviesGrid.style.removeProperty("align-items");
-            moviesGrid.style.removeProperty("width");
-            moviesGrid.style.removeProperty("max-width");
-        }
-
-        moviesGrid.querySelectorAll("img").forEach(function (img) {
-            if (isMobile) {
-                img.style.setProperty("width", "100%", "important");
-                img.style.setProperty("min-width", "100%", "important");
-                img.style.setProperty("max-width", "100%", "important");
-                img.style.setProperty("height", "112px", "important");
-                img.style.setProperty("min-height", "112px", "important");
-                img.style.setProperty("max-height", "112px", "important");
-                img.style.setProperty("aspect-ratio", "auto", "important");
-                img.style.setProperty("object-fit", "cover", "important");
-                img.style.setProperty("object-position", "center top", "important");
-                img.style.setProperty("border-radius", "6px", "important");
-                img.style.setProperty("display", "block", "important");
-            } else {
-                img.style.removeProperty("width");
-                img.style.removeProperty("min-width");
-                img.style.removeProperty("max-width");
-                img.style.removeProperty("height");
-                img.style.removeProperty("min-height");
-                img.style.removeProperty("max-height");
-                img.style.removeProperty("aspect-ratio");
-                img.style.removeProperty("object-fit");
-                img.style.removeProperty("object-position");
-                img.style.removeProperty("border-radius");
-                img.style.removeProperty("display");
-            }
-        });
-    }
-
-    moviesGrid.innerHTML = "";
-
-    articles.forEach(function (article) {
-
+    function buildCard(article) {
         const clone = article.cloneNode(true);
+        const url = clone.getAttribute("data-url") || (clone.querySelector("a") && clone.querySelector("a").getAttribute("href"));
+        const link = clone.querySelector("a");
+        const img = clone.querySelector("img");
+        const p = clone.querySelector(".news-content p");
 
-        const url = clone.getAttribute("data-url");
-        const image = clone.querySelector("img");
-        const title = clone.querySelector(".news-content p");
+        if (!url || !p) return null;
 
-        if (!url || !title) return;
+        // Remove inner <a> wrapper or prevent nested click conflict
+        if (link) {
+            link.removeAttribute("href");
+            link.style.pointerEvents = "none";
+        }
 
         clone.style.cursor = "pointer";
         clone.setAttribute("role", "link");
@@ -1035,27 +1301,108 @@ document.addEventListener("DOMContentLoaded", function () {
             window.location.href = url;
         });
 
-        clone.addEventListener("keydown", function (event) {
-            if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
+        clone.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
                 window.location.href = url;
             }
         });
 
-        if (image) {
-            image.loading = "lazy";
-            image.onerror = function () {
+        if (img) {
+            img.loading = "lazy";
+            img.onerror = function () {
                 this.style.display = "none";
             };
         }
 
-        moviesGrid.appendChild(clone);
+        return clone;
+    }
 
+    // Populate main sports grid
+    moviesGrid.innerHTML = "";
+    const mainCards = [];
+    sourceArticles.forEach(function (art) {
+        const card = buildCard(art);
+        if (card) {
+            moviesGrid.appendChild(card);
+            mainCards.push(card);
+        }
     });
 
-    applySportsMobileLayout();
-    window.addEventListener("resize", applySportsMobileLayout);
+    function applyMobileCardClasses() {
+        const isMobile = window.innerWidth <= 768;
+        mainCards.forEach(function (card, idx) {
+            card.classList.remove("mob-hero", "mob-pair", "mob-row");
+            if (isMobile) {
+                if (idx === 0) {
+                    card.classList.add("mob-hero");
+                } else if (idx === 1 || idx === 2) {
+                    card.classList.add("mob-pair");
+                } else {
+                    card.classList.add("mob-row");
+                }
+            }
+        });
+    }
 
+    function populateAndSyncSidebars() {
+        if (!sidebarCol) return;
+
+        const sidebarTargets = [
+            document.getElementById("trendingSidebar"),
+            document.getElementById("latestSidebar"),
+            document.getElementById("topNewsSidebar")
+        ].filter(Boolean);
+
+        if (!sidebarTargets.length) return;
+
+        const isMobile = window.innerWidth <= 768;
+        const maxPerBox = isMobile ? 4 : 3;
+
+        sidebarTargets.forEach(function (box, boxIdx) {
+            box.innerHTML = "";
+            for (let i = 0; i < maxPerBox; i++) {
+                const src = sourceArticles[(i + boxIdx * 2) % sourceArticles.length];
+                const card = buildCard(src);
+                if (card) {
+                    box.appendChild(card);
+                }
+            }
+        });
+
+        // On laptop: trim excess sidebar items if sidebar height exceeds main column height
+        if (!isMobile && mainCol) {
+            const targetHeight = mainCol.offsetHeight;
+            const allSidebarItems = Array.from(sidebarCol.querySelectorAll(".news-item.post"));
+
+            // Restore visibility first
+            allSidebarItems.forEach(function (item) {
+                item.style.display = "flex";
+            });
+
+            // Hide from bottom up until sidebar fits within main column height
+            for (let i = allSidebarItems.length - 1; i >= 1; i--) {
+                if (sidebarCol.offsetHeight > targetHeight) {
+                    allSidebarItems[i].style.display = "none";
+                } else {
+                    break;
+                }
+            }
+        } else {
+            sidebarCol.querySelectorAll(".news-item.post").forEach(function (item) {
+                item.style.display = "flex";
+            });
+        }
+    }
+
+    function refreshLayout() {
+        applyMobileCardClasses();
+        populateAndSyncSidebars();
+    }
+
+    refreshLayout();
+    window.addEventListener("load", refreshLayout);
+    window.addEventListener("resize", refreshLayout);
 });
  </script>
 </body>
