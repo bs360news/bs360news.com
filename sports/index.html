@@ -15,7 +15,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="https://bs360news.com/dp.png.png?v=2">
 <link rel="apple-touch-icon" href="https://bs360news.com/dp.png.png?v=2">
 
-
+<script src="/script.js?v=20261111" defer></script>
 
 <style>
 /* BS 360 NEWS — Manual Scroll Navigation */
@@ -1009,6 +1009,82 @@ body.dark-mode .bs-dark-btn {
     background: #374151;
     color: #f9fafb;
     border-color: #4b5563;
+}
+
+    /* =========================================================
+   FIX: SIDEBAR TEXT LEFT + IMAGE RIGHT (DESKTOP & MOBILE)
+========================================================= */
+.article-sidebar .news-item.post {
+    display: block !important;
+    width: 100% !important;
+    padding: 8px 0 !important;
+    border-bottom: 1px solid #e5e7eb !important;
+}
+
+.article-sidebar .news-item.post:last-child {
+    border-bottom: none !important;
+    padding-bottom: 0 !important;
+}
+
+.article-sidebar .news-item.post > a {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    width: 100% !important;
+    text-decoration: none !important;
+}
+
+/* Text LEFT side */
+.article-sidebar .news-item.post .news-content {
+    order: 1 !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    width: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    text-align: left !important;
+}
+
+.article-sidebar .news-item.post .news-content p,
+.article-sidebar .news-item.post .news-content p a {
+    display: -webkit-box !important;
+    -webkit-line-clamp: 3 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+    margin: 0 !important;
+    font-size: 13px !important;
+    line-height: 1.38 !important;
+    font-weight: 600 !important;
+    color: #111827;
+}
+
+/* Image RIGHT side */
+.article-sidebar .news-item.post img {
+    order: 2 !important;
+    flex: 0 0 90px !important;
+    width: 90px !important;
+    min-width: 90px !important;
+    max-width: 90px !important;
+    height: 64px !important;
+    min-height: 64px !important;
+    max-height: 64px !important;
+    object-fit: cover !important;
+    object-position: center top !important;
+    border-radius: 6px !important;
+    margin: 0 !important;
+}
+
+body.dark-mode .article-sidebar .news-item.post {
+    border-bottom-color: #374151 !important;
+}
+
+body.dark-mode .article-sidebar .news-item.post .news-content p,
+body.dark-mode .article-sidebar .news-item.post .news-content p a {
+    color: #f9fafb !important;
 }
 </style>
 </head>
