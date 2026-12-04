@@ -17,7 +17,114 @@
 
 <link rel="stylesheet" href="/style.css?v=20261111">
 <script src="/script.js?v=20261111" defer></script>
+<style>/* --- HERO POST (1st Main Card) --- */
+.hero-post a {
+  display: block;
+  text-decoration: none;
+  margin-bottom: 20px;
+}
 
+.hero-post img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  display: block;
+}
+
+.hero-post .news-content p {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #000;
+  margin-top: 10px;
+  line-height: 1.4;
+}
+
+/* --- SUB POSTS GRID (2 Middle Cards) --- */
+.sub-posts-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.grid-post a {
+  display: block;
+  text-decoration: none;
+}
+
+.grid-post img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.grid-post .news-content p {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #111;
+  margin-top: 6px;
+  line-height: 1.35;
+}
+
+/* --- HORIZONTAL LIST POSTS (Left Image, Right Text) --- */
+.horizontal-posts-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.list-post {
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 10px;
+}
+
+.list-post a {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.list-post img {
+  width: 120px !important;
+  height: 80px !important;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0; /* ఇమేజ్ విడ్త్ నొక్కేయకుండా కాపాడుతుంది */
+}
+
+.list-post .news-content {
+  flex: 1;
+}
+
+.list-post .news-content p {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #111;
+  margin: 0;
+  line-height: 1.35;
+
+  /* 2 lines తర్వాత టెక్స్ట్ నార్మల్‌గా కట్ చేయడానికి */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* మోబైల్ స్క్రీన్ల కోసం చిన్న అడ్జస్ట్‌మెంట్ */
+@media (max-width: 480px) {
+  .list-post img {
+    width: 105px !important;
+    height: 70px !important;
+  }
+
+  .list-post .news-content p {
+    font-size: 0.9rem;
+  }
+}
+</style>
 
 </head>
 <body>
