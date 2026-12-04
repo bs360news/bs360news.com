@@ -145,6 +145,74 @@
     color: #f5f5f5;
   }
 }
+
+
+
+  @media (max-width: 768px) {
+
+  /* 4th post onwards: Left image, right text */
+  .sports-main .news-item:nth-of-type(n + 4),
+  #moviesGrid .news-item:nth-of-type(n + 4) {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    margin-bottom: 12px !important;
+    padding-bottom: 10px !important;
+    border-bottom: 1px solid #e5e5e5;
+    overflow: visible !important;
+  }
+
+  .sports-main .news-item:nth-of-type(n + 4) > a,
+  #moviesGrid .news-item:nth-of-type(n + 4) > a {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 12px !important;
+    width: 100% !important;
+    text-decoration: none;
+  }
+
+  .sports-main .news-item:nth-of-type(n + 4) img,
+  #moviesGrid .news-item:nth-of-type(n + 4) img {
+    width: 115px !important;
+    height: 76px !important;
+    min-width: 115px !important;
+    object-fit: cover;
+    border-radius: 6px;
+    flex-shrink: 0 !important;
+    display: block !important;
+  }
+
+  .sports-main .news-item:nth-of-type(n + 4) .news-content,
+  #moviesGrid .news-item:nth-of-type(n + 4) .news-content {
+    display: block !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    width: auto !important;
+    overflow: visible !important;
+  }
+
+  .sports-main .news-item:nth-of-type(n + 4) p,
+  .sports-main .news-item:nth-of-type(n + 4) a,
+  #moviesGrid .news-item:nth-of-type(n + 4) p,
+  #moviesGrid .news-item:nth-of-type(n + 4) a {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    color: #111 !important;
+    font-size: 0.92rem !important;
+    font-weight: 700 !important;
+    line-height: 1.35 !important;
+    margin: 0 !important;
+  }
+
+  body.dark .sports-main .news-item:nth-of-type(n + 4) p,
+  body.dark .sports-main .news-item:nth-of-type(n + 4) a,
+  body.dark #moviesGrid .news-item:nth-of-type(n + 4) p,
+  body.dark #moviesGrid .news-item:nth-of-type(n + 4) a {
+    color: #f5f5f5 !important;
+  }
+}
 </style>
 
 </head>
