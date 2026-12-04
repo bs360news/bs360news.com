@@ -456,6 +456,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 
+    const moviesGrid = document.getElementById("moviesGrid");
+    const movieSource = document.getElementById("localMovieReviewsSource");
+
+    // Movie Reviews పేజీ కాకపోతే ఈ కోడ్ పనిచేయదు
+    if (!moviesGrid || !movieSource) return;
+
+    const articles = movieSource.querySelectorAll(".news-item.post");
+
+    if (!articles.length) {
+        moviesGrid.innerHTML = "<p>ప్రస్తుతం మూవీ రివ్యూస్ అందుబాటులో లేవు.</p>";
+        return;
 
 
 
