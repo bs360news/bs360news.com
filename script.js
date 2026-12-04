@@ -469,7 +469,19 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
 
 
+articles.forEach(function (article, index) {
+    ...
+    clone.classList.remove("hero-card", "sub-card", "list-card");
+    if (index === 0) {
+        clone.classList.add("sports-hero-card");
+    } else if (index === 1 || index === 2) {
+        clone.classList.add("sports-sub-card");
+    } else {
+        clone.classList.add("sports-list-card");
+    }
 
+    moviesGrid.appendChild(clone);
+});
 
 
 
