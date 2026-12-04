@@ -117,6 +117,114 @@
     color: #f9fafb !important;
   }
 }
+
+
+
+   /* =========================================================
+   MOBILE (max-width: 768px):
+   UNIFORM 2-COLUMN GRID (2-2) WITH EQUAL IMAGE & CARD SIZE
+========================================================= */
+@media screen and (max-width: 768px) {
+
+  #moviesGrid.movies-grid,
+  .movies-main #moviesGrid.movies-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px 12px !important;
+    align-items: start !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  #moviesGrid.movies-grid > .news-item,
+  #moviesGrid.movies-grid > .news-item.post,
+  .movies-main #moviesGrid.movies-grid > .news-item.post {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 0 10px 0 !important;
+    border: none !important;
+    border-bottom: 1px solid #e5e5e5 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+  }
+
+  #moviesGrid.movies-grid > .news-item > a,
+  #moviesGrid.movies-grid > .news-item.post > a,
+  .movies-main #moviesGrid.movies-grid > .news-item.post > a {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    text-decoration: none !important;
+  }
+
+  /* Equal image height & width for every card */
+  #moviesGrid.movies-grid > .news-item img,
+  #moviesGrid.movies-grid > .news-item.post img,
+  .movies-main #moviesGrid.movies-grid > .news-item.post img {
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    height: 112px !important;
+    min-height: 112px !important;
+    max-height: 112px !important;
+    aspect-ratio: auto !important;
+    object-fit: cover !important;
+    object-position: center top !important;
+    border-radius: 6px !important;
+    margin: 0 !important;
+    display: block !important;
+  }
+
+  #moviesGrid.movies-grid > .news-item .news-content,
+  #moviesGrid.movies-grid > .news-item.post .news-content,
+  .movies-main #moviesGrid.movies-grid > .news-item.post .news-content {
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 7px 0 0 0 !important;
+    margin: 0 !important;
+    text-align: left !important;
+  }
+
+  #moviesGrid.movies-grid > .news-item .news-content p,
+  #moviesGrid.movies-grid > .news-item .news-content p a,
+  #moviesGrid.movies-grid > .news-item.post .news-content p,
+  #moviesGrid.movies-grid > .news-item.post .news-content p a {
+    display: -webkit-box !important;
+    -webkit-line-clamp: 3 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    margin: 0 !important;
+    font-size: 13px !important;
+    line-height: 1.42 !important;
+    min-height: calc(13px * 1.42 * 3) !important;
+    font-weight: 600 !important;
+    color: #111827 !important;
+    text-align: left !important;
+  }
+
+  body.dark-mode #moviesGrid.movies-grid > .news-item,
+  body.dark-mode #moviesGrid.movies-grid > .news-item.post {
+    border-bottom-color: #374151 !important;
+  }
+
+  body.dark-mode #moviesGrid.movies-grid > .news-item .news-content p,
+  body.dark-mode #moviesGrid.movies-grid > .news-item .news-content p a,
+  body.dark-mode #moviesGrid.movies-grid > .news-item.post .news-content p,
+  body.dark-mode #moviesGrid.movies-grid > .news-item.post .news-content p a {
+    color: #f9fafb !important;
+  }
+}
+   
 </style>
 </head>
 <body>
