@@ -17,288 +17,6 @@
 
 <link rel="stylesheet" href="/style.css?v=20261111">
 <script src="/script.js?v=20261111" defer></script>
-<style>
-
-
-  /* ONLY MOBILE VERSION (max-width: 768px) */
-@media (max-width: 768px) {
-
-  /* 1st post: Big image top, text bottom */
-  .sports-main .news-item:nth-of-type(1),
-  #moviesGrid .news-item:nth-of-type(1) {
-    width: 100%;
-    display: block;
-    margin-bottom: 16px;
-  }
-
-  .sports-main .news-item:nth-of-type(1) img,
-  #moviesGrid .news-item:nth-of-type(1) img {
-    width: 100%;
-    height: auto;
-    border-radius: 8px;
-    display: block;
-  }
-
-  .sports-main .news-item:nth-of-type(1) p,
-  #moviesGrid .news-item:nth-of-type(1) p {
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: #000;
-    margin-top: 8px;
-    line-height: 1.35;
-  }
-
-  /* 2nd & 3rd posts: 2 side-by-side cards (image top, text bottom) */
-  .sports-main .news-item:nth-of-type(2),
-  .sports-main .news-item:nth-of-type(3),
-  #moviesGrid .news-item:nth-of-type(2),
-  #moviesGrid .news-item:nth-of-type(3) {
-    display: inline-block;
-    width: calc(50% - 6px);
-    vertical-align: top;
-    margin-bottom: 16px;
-  }
-
-  .sports-main .news-item:nth-of-type(2),
-  #moviesGrid .news-item:nth-of-type(2) {
-    margin-right: 8px;
-  }
-
-  .sports-main .news-item:nth-of-type(2) img,
-  .sports-main .news-item:nth-of-type(3) img,
-  #moviesGrid .news-item:nth-of-type(2) img,
-  #moviesGrid .news-item:nth-of-type(3) img {
-    width: 100%;
-    height: 110px;
-    object-fit: cover;
-    border-radius: 6px;
-    display: block;
-  }
-
-  .sports-main .news-item:nth-of-type(2) p,
-  .sports-main .news-item:nth-of-type(3) p,
-  #moviesGrid .news-item:nth-of-type(2) p,
-  #moviesGrid .news-item:nth-of-type(3) p {
-    font-size: 0.9rem;
-    font-weight: 700;
-    color: #111;
-    margin-top: 6px;
-    line-height: 1.3;
-  }
-
-  /* 4th post onwards: Left image, right text */
-  .sports-main .news-item:nth-of-type(n + 4),
-  #moviesGrid .news-item:nth-of-type(n + 4) {
-    display: block;
-    width: 100%;
-    margin-bottom: 12px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid #e5e5e5;
-  }
-
-  .sports-main .news-item:nth-of-type(n + 4) > a,
-  #moviesGrid .news-item:nth-of-type(n + 4) > a {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 12px;
-    text-decoration: none;
-  }
-
-  .sports-main .news-item:nth-of-type(n + 4) img,
-  #moviesGrid .news-item:nth-of-type(n + 4) img {
-    width: 115px;
-    height: 76px;
-    object-fit: cover;
-    border-radius: 6px;
-    flex-shrink: 0;
-  }
-
-  .sports-main .news-item:nth-of-type(n + 4) .news-content,
-  #moviesGrid .news-item:nth-of-type(n + 4) .news-content {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .sports-main .news-item:nth-of-type(n + 4) p,
-  #moviesGrid .news-item:nth-of-type(n + 4) p {
-    margin: 0;
-    font-size: 0.92rem;
-    font-weight: 700;
-    color: #111;
-    line-height: 1.35;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  /* Dark mode support if needed */
-  body.dark .sports-main .news-item:nth-of-type(1) p,
-  body.dark #moviesGrid .news-item:nth-of-type(1) p,
-  body.dark .sports-main .news-item:nth-of-type(2) p,
-  body.dark .sports-main .news-item:nth-of-type(3) p,
-  body.dark #moviesGrid .news-item:nth-of-type(2) p,
-  body.dark #moviesGrid .news-item:nth-of-type(3) p,
-  body.dark .sports-main .news-item:nth-of-type(n + 4) p,
-  body.dark #moviesGrid .news-item:nth-of-type(n + 4) p {
-    color: #f5f5f5;
-  }
-}
-
-
-
-  @media (max-width: 768px) {
-
-  /* 4th post onwards: Left image, right text */
-  .sports-main .news-item:nth-of-type(n + 4),
-  #moviesGrid .news-item:nth-of-type(n + 4) {
-    display: block !important;
-    width: 100% !important;
-    height: auto !important;
-    margin-bottom: 12px !important;
-    padding-bottom: 10px !important;
-    border-bottom: 1px solid #e5e5e5;
-    overflow: visible !important;
-  }
-
-  .sports-main .news-item:nth-of-type(n + 4) > a,
-  #moviesGrid .news-item:nth-of-type(n + 4) > a {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    gap: 12px !important;
-    width: 100% !important;
-    text-decoration: none;
-  }
-
-  .sports-main .news-item:nth-of-type(n + 4) img,
-  #moviesGrid .news-item:nth-of-type(n + 4) img {
-    width: 115px !important;
-    height: 76px !important;
-    min-width: 115px !important;
-    object-fit: cover;
-    border-radius: 6px;
-    flex-shrink: 0 !important;
-    display: block !important;
-  }
-
-  .sports-main .news-item:nth-of-type(n + 4) .news-content,
-  #moviesGrid .news-item:nth-of-type(n + 4) .news-content {
-    display: block !important;
-    flex: 1 1 auto !important;
-    min-width: 0 !important;
-    width: auto !important;
-    overflow: visible !important;
-  }
-
-  .sports-main .news-item:nth-of-type(n + 4) p,
-  .sports-main .news-item:nth-of-type(n + 4) a,
-  #moviesGrid .news-item:nth-of-type(n + 4) p,
-  #moviesGrid .news-item:nth-of-type(n + 4) a {
-    display: block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    color: #111 !important;
-    font-size: 0.92rem !important;
-    font-weight: 700 !important;
-    line-height: 1.35 !important;
-    margin: 0 !important;
-  }
-
-  body.dark .sports-main .news-item:nth-of-type(n + 4) p,
-  body.dark .sports-main .news-item:nth-of-type(n + 4) a,
-  body.dark #moviesGrid .news-item:nth-of-type(n + 4) p,
-  body.dark #moviesGrid .news-item:nth-of-type(n + 4) a {
-    color: #f5f5f5 !important;
-  }
-}
-
-
-
-
-  @media (max-width: 768px) {
-
-  /* 4th card onwards: Left Image + Right Text */
-  #moviesGrid .news-item.sports-list-card,
-  .sports-main .news-item:nth-of-type(n + 4) {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-    gap: 12px !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    padding: 10px 0 !important;
-    margin: 0 !important;
-    border-bottom: 1px solid #e5e5e5;
-    box-sizing: border-box !important;
-    overflow: visible !important;
-  }
-
-  /* లోపల <a> tag ఉంటే దాన్ని కూడా flex row గా మార్చడం */
-  #moviesGrid .news-item.sports-list-card > a,
-  .sports-main .news-item:nth-of-type(n + 4) > a {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    gap: 12px !important;
-    width: 100% !important;
-    text-decoration: none;
-  }
-
-  /* Left Side Image */
-  #moviesGrid .news-item.sports-list-card img,
-  .sports-main .news-item:nth-of-type(n + 4) img {
-    width: 110px !important;
-    min-width: 110px !important;
-    max-width: 110px !important;
-    height: 74px !important;
-    object-fit: cover !important;
-    border-radius: 6px !important;
-    flex: 0 0 110px !important;
-    margin: 0 !important;
-    display: block !important;
-  }
-
-  /* Right Side Text Box */
-  #moviesGrid .news-item.sports-list-card .news-content,
-  .sports-main .news-item:nth-of-type(n + 4) .news-content {
-    display: block !important;
-    flex: 1 1 auto !important;
-    min-width: 0 !important;
-    width: auto !important;
-    max-width: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    overflow: visible !important;
-  }
-
-  /* Text itself */
-  #moviesGrid .news-item.sports-list-card .news-content p,
-  #moviesGrid .news-item.sports-list-card .news-content a,
-  .sports-main .news-item:nth-of-type(n + 4) .news-content p,
-  .sports-main .news-item:nth-of-type(n + 4) .news-content a {
-    display: -webkit-box !important;
-    -webkit-line-clamp: 2 !important;
-    -webkit-box-orient: vertical !important;
-    overflow: hidden !important;
-    font-size: 0.92rem !important;
-    font-weight: 700 !important;
-    line-height: 1.35 !important;
-    color: #111 !important;
-    margin: 0 !important;
-    width: 100% !important;
-  }
-
-  body.dark #moviesGrid .news-item.sports-list-card .news-content p,
-  body.dark #moviesGrid .news-item.sports-list-card .news-content a,
-  body.dark .sports-main .news-item:nth-of-type(n + 4) .news-content p,
-  body.dark .sports-main .news-item:nth-of-type(n + 4) .news-content a {
-    color: #f5f5f5 !important;
-  }
-}
-</style>
 
 </head>
 <body>
@@ -379,15 +97,70 @@
     </div>
 </div>
 
-
+<!-- MAIN CONTENT -->
 <main class="page">
+
+    
+
     <div class="main-layout">
 
- <!-- LEFT: SPORTS ARTICLES -->
-<div class="sports-main">
+        <div class="movies-main">
+
+            <section class="section">
+
+                <div class="section-head">
+                    <h2>
+                       
+                    </h2>
+                </div>
+
+                <div id="moviesGrid" class="movies-grid">
+
+                    <div class="loading">
+                       వార్తలు లోడ్ అవుతున్నాయి...
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- SIDEBAR -->
+        <aside class="article-sidebar">
+
+            <div class="sidebar-box">
+                <div class="sidebar-title">ట్రెండింగ్ వార్తలు</div>
+                <div id="trendingSidebar">
+                    <p class="loading">వార్తలు లోడ్ అవుతున్నాయి...</p>
+                </div>
+            </div>
+
+            <div class="sidebar-box">
+                <div class="sidebar-title">తాజా వార్తలు</div>
+                <div id="latestSidebar">
+                    <p class="loading">వార్తలు లోడ్ అవుతున్నాయి...</p>
+                </div>
+            </div>
+
+            <div class="sidebar-box">
+                <div class="sidebar-title">టాప్ వార్తలు</div>
+                <div id="topNewsSidebar">
+                    <p class="loading">వార్తలు లోడ్ అవుతున్నాయి...</p>
+                </div>
+            </div>
+
+        </aside>
+
+    </div>
+
+</main>
+
+
+
 
     <!-- 15 LOCAL MOVIE REVIEW ARTICLES -->
-    <div id="localMovieReviewsSource" hidden>
+<div id="localMovieReviewsSource" hidden>
 
         <!-- 1. Top Hero Article (Big Image Top, Text Bottom) -->
         <article class="news-item post hero-post"
@@ -483,46 +256,7 @@
 
         </div>
 
-    </div>
 
-    <section class="section">
-        <div id="moviesGrid" class="movies-grid">
-            <div class="loading">లోడ్ అవుతున్నాయి...</div>
-        </div>
-    </section>
-
-</div>
-
-            
-
-    <!-- SIDEBAR -->
-        <aside class="article-sidebar">
-
-            <div class="sidebar-box">
-                <div class="sidebar-title">ట్రెండింగ్ వార్తలు</div>
-                <div id="trendingSidebar">
-                    <p class="loading">వార్తలు లోడ్ అవుతున్నాయి...</p>
-                </div>
-            </div>
-
-            <div class="sidebar-box">
-                <div class="sidebar-title">తాజా వార్తలు</div>
-                <div id="latestSidebar">
-                    <p class="loading">వార్తలు లోడ్ అవుతున్నాయి...</p>
-                </div>
-            </div>
-
-            <div class="sidebar-box">
-                <div class="sidebar-title">టాప్ వార్తలు</div>
-                <div id="topNewsSidebar">
-                    <p class="loading">వార్తలు లోడ్ అవుతున్నాయి...</p>
-                </div>
-            </div>
-
-        </aside>
-
-    </div>
-</main>
 
 
 <footer class="site-footer">
