@@ -456,36 +456,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 
-    const moviesGrid = document.getElementById("moviesGrid");
-    const movieSource = document.getElementById("localMovieReviewsSource");
-
-    // Movie Reviews పేజీ కాకపోతే ఈ కోడ్ పనిచేయదు
-    if (!moviesGrid || !movieSource) return;
-
-    const articles = movieSource.querySelectorAll(".news-item.post");
-
-    if (!articles.length) {
-        moviesGrid.innerHTML = "<p>ప్రస్తుతం మూవీ రివ్యూస్ అందుబాటులో లేవు.</p>";
-        return;
-
-
-articles.forEach(function (article, index) {
-    ...
-    clone.classList.remove("hero-card", "sub-card", "list-card");
-    if (index === 0) {
-        clone.classList.add("sports-hero-card");
-    } else if (index === 1 || index === 2) {
-        clone.classList.add("sports-sub-card");
-    } else {
-        clone.classList.add("sports-list-card");
-    }
-
-    moviesGrid.appendChild(clone);
-});
-
-
-
-
 
 
 
