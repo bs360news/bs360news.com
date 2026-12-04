@@ -1632,6 +1632,30 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 
+
+      function runPageLoaders() {
+    loadLatestNews();
+    loadMovieReviews();
+    loadHomepageNews();
+    loadNationalSidebar();
+}
+
+runPageLoaders();
+
+window.addEventListener("load", function () {
+    const grid = document.getElementById("nationalGrid");
+    const topBar = document.getElementById("topNewsSidebar");
+    const trendBar = document.getElementById("trendingSidebar");
+
+    if (
+        (grid && grid.textContent.includes("దొరకలేదు")) ||
+        (topBar && topBar.textContent.includes("దొరకలేదు")) ||
+        (trendBar && trendBar.textContent.includes("దొరకలేదు"))
+    ) {
+        docCache.clear();
+        runPageLoaders();
+    }
+});
 </script>
 
 </body>
