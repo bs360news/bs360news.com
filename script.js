@@ -1594,3 +1594,167 @@ document.addEventListener("DOMContentLoaded", function () {
     syncNavSpace();
     window.addEventListener('resize', syncNavSpace);
   })();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+document.addEventListener("DOMContentLoaded", () => {
+    const moviesGrid = document.getElementById("moviesGrid");
+    const sourceContainer = document.getElementById("localMovieReviewsSource");
+    const themeToggle = document.getElementById("themeToggle");
+
+    // Dark mode toggle
+    if (themeToggle) {
+        const savedTheme = localStorage.getItem("bs360_theme");
+        if (savedTheme === "dark") {
+            document.body.classList.add("dark-mode");
+            themeToggle.textContent = "☀️ Light";
+        }
+
+        themeToggle.addEventListener("click", () => {
+            document.body.classList.toggle("dark-mode");
+            const isDark = document.body.classList.contains("dark-mode");
+            localStorage.setItem("bs360_theme", isDark ? "dark" : "light");
+            themeToggle.textContent = isDark ? "☀️ Light" : "🌙 Dark";
+        });
+    }
+
+    if (!moviesGrid || !sourceContainer) return;
+
+    const rawPosts = Array.from(sourceContainer.querySelectorAll("article.news-item"));
+    const articles = rawPosts.map((post) => {
+        const linkEl = post.querySelector("a");
+        const imgEl = post.querySelector("img");
+        const titleEl = post.querySelector(".news-content p");
+
+        return {
+            url: post.dataset.url || (linkEl ? linkEl.getAttribute("href") : "#"),
+            img: imgEl ? imgEl.getAttribute("src") : "",
+            alt: imgEl ? imgEl.getAttribute("alt") : "",
+            title: titleEl ? titleEl.textContent.trim() : ""
+        };
+    });
+
+    function createCardElement(item, extraClass = "") {
+        const card = document.createElement("article");
+        card.className = `sport-card ${extraClass}`.trim();
+
+        card.innerHTML = `
+            <a href="${item.url}">
+                <div class="sport-thumb">
+                    <img src="${item.img}" alt="${item.alt}" loading="lazy">
+                </div>
+                <div class="sport-body">
+                    <h3 class="sport-title">${item.title}</h3>
+                </div>
+            </a>
+        `;
+        return card;
+    }
+
+    function renderSportsLayout() {
+        const isMobile = window.innerWidth <= 768;
+        moviesGrid.innerHTML = "";
+
+        if (!articles.length) {
+            moviesGrid.innerHTML = `<p>వార్తలు ఏవీ అందుబాటులో లేవు.</p>`;
+            return;
+        }
+
+        if (isMobile) {
+            // Mobile:
+            // 1st -> Big image top, text bottom
+            // 2nd & 3rd -> Two images side-by-side
+            // 4th+ -> Image right side, text left side
+            const mobileWrapper = document.createElement("div");
+            mobileWrapper.className = "sports-batch";
+
+            if (articles[0]) {
+                mobileWrapper.appendChild(createCardElement(articles[0], "mobile-hero"));
+            }
+
+            if (articles.length > 1) {
+                const pairBox = document.createElement("div");
+                pairBox.className = "mobile-two-col";
+                articles.slice(1, 3).forEach((item) => {
+                    pairBox.appendChild(createCardElement(item));
+                });
+                mobileWrapper.appendChild(pairBox);
+            }
+
+            if (articles.length > 3) {
+                articles.slice(3).forEach((item) => {
+                    mobileWrapper.appendChild(createCardElement(item, "mobile-row"));
+                });
+            }
+
+            moviesGrid.appendChild(mobileWrapper);
+        } else {
+            // Laptop / Desktop: 4 articles per batch/grid
+            for (let i = 0; i < articles.length; i += 4) {
+                const batch = document.createElement("div");
+                batch.className = "sports-batch";
+
+                articles.slice(i, i + 4).forEach((item) => {
+                    batch.appendChild(createCardElement(item));
+                });
+
+                moviesGrid.appendChild(batch);
+            }
+        }
+    }
+
+    function renderSidebars() {
+        const trendingEl = document.getElementById("trendingSidebar");
+        const latestEl = document.getElementById("latestSidebar");
+        const topNewsEl = document.getElementById("topNewsSidebar");
+
+        const buildListHtml = (list) =>
+            `<div class="sidebar-list">${list
+                .map(
+                    (item) => `
+                <div class="sidebar-item">
+                    <a href="${item.url}">
+                        <img src="${item.img}" alt="${item.alt}" loading="lazy">
+                        <span>${item.title}</span>
+                    </a>
+                </div>
+            `
+                )
+                .join("")}</div>`;
+
+        if (trendingEl) trendingEl.innerHTML = buildListHtml(articles.slice(0, 4));
+        if (latestEl) latestEl.innerHTML = buildListHtml([...articles].reverse().slice(0, 4));
+        if (topNewsEl) topNewsEl.innerHTML = buildListHtml(articles.slice(2, 6));
+    }
+
+    renderSportsLayout();
+    renderSidebars();
+
+    let resizeTimer;
+    window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(renderSportsLayout, 150);
+    });
+});
