@@ -1,14 +1,17 @@
-/* =========================================
-   BS 360 NEWS - THEME TOGGLE (PERSISTENT)
-========================================= */
+
 
 document.addEventListener("DOMContentLoaded", function () {
+
 
     const themeButtons = document.querySelectorAll(
         "#themeToggle, .bs-dark-btn"
     );
 
     function applyTheme(isDark) {
+
+
+
+
 
         document.body.classList.toggle("dark-mode", isDark);
 
@@ -24,6 +27,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
+    // Load saved theme
     let savedTheme = "light";
 
     try {
@@ -32,11 +36,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
     applyTheme(savedTheme === "dark");
 
+    // Dark / Light toggle
     themeButtons.forEach(function (button) {
 
         button.addEventListener("click", function () {
 
             const isDark = !document.body.classList.contains("dark-mode");
+
             applyTheme(isDark);
 
         });
@@ -44,7 +50,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 });
-
 
 /* =========================================
    BS 360 NEWS - LATEST ARTICLES
@@ -66,6 +71,16 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (!homepagePromise) {
 
+
+
+
+
+
+
+
+
+
+
             homepagePromise = fetch(
                 HOME_URL + "?v=" + Date.now(),
                 {
@@ -74,19 +89,53 @@ document.addEventListener("DOMContentLoaded", function () {
             )
             .then(response => {
 
+
+
+
+
+
+
+
+
+
+
+
+
+
                 if (!response.ok) {
                     throw new Error("Homepage fetch failed");
                 }
 
+
+
+
+
+
                 return response.text();
+
+
+
 
             })
             .then(html => {
+
+
+
 
                 return new DOMParser().parseFromString(
                     html,
                     "text/html"
                 );
+
+
+
+
+
+
+
+
+
+
 
             })
             .catch(error => {
@@ -94,12 +143,14 @@ document.addEventListener("DOMContentLoaded", function () {
                 homepagePromise = null;
                 throw error;
 
+
             });
 
         }
 
         return homepagePromise;
     }
+
 
     function getArticles(source) {
 
@@ -112,6 +163,7 @@ document.addEventListener("DOMContentLoaded", function () {
         );
 
     }
+
 
     function prepareArticle(article) {
 
@@ -132,6 +184,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         });
 
+
         clone.querySelectorAll("a[href]").forEach(link => {
 
             const href = link.getAttribute("href");
@@ -141,6 +194,7 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
         });
+
 
         const articleUrl = clone.getAttribute("data-url");
 
@@ -165,7 +219,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
+
     function showArticles(target, articles) {
+
+
+
 
         if (!target) return;
 
@@ -183,6 +241,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
+
     async function loadLatestNews() {
 
         if (grid) {
@@ -192,6 +251,10 @@ document.addEventListener("DOMContentLoaded", function () {
         if (sidebar) {
             sidebar.innerHTML = "<p>వార్తలు లోడ్ అవుతున్నాయి...</p>";
         }
+
+
+
+
 
         for (let attempt = 1; attempt <= 4; attempt++) {
 
@@ -205,17 +268,20 @@ document.addEventListener("DOMContentLoaded", function () {
                 const latestSection =
                     home.getElementById("latestSection");
 
+
                 let mainArticles = getArticles(latestSource);
 
                 if (!mainArticles.length) {
                     mainArticles = getArticles(latestSection);
                 }
 
+
                 let sidebarArticles = getArticles(latestSection);
 
                 if (!sidebarArticles.length) {
                     sidebarArticles = mainArticles;
                 }
+
 
                 // Local source fallback
                 if (!mainArticles.length) {
@@ -226,6 +292,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     mainArticles = getArticles(localSource);
 
                 }
+
 
                 if (mainArticles.length) {
 
@@ -238,6 +305,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 }
 
+
                 if (sidebarArticles.length) {
 
                     showArticles(sidebar, sidebarArticles);
@@ -249,14 +317,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 }
 
+
                 if (mainArticles.length || sidebarArticles.length) {
                     return;
                 }
+
+
 
                 console.warn(
                     "Latest articles not found. Retry:",
                     attempt
                 );
+
 
             } catch (error) {
 
@@ -269,6 +341,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             }
 
+
             if (attempt < 4) {
 
                 await new Promise(resolve =>
@@ -278,6 +351,9 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
         }
+
+
+        // Show message only after all attempts fail
 
         if (grid && !grid.querySelector(".news-item.post")) {
 
@@ -295,76 +371,110 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
+
+
+
+
+
     loadLatestNews();
 
 });
 
 
+/* ================= BS 360 NEWS DARK MODE ================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const themeButton = document.getElementById("themeToggle");
+
+    if (!themeButton) {
+        return;
+    }
+
+    themeButton.addEventListener("click", function () {
+
+        document.body.classList.toggle("dark-mode");
+
+        if (document.body.classList.contains("dark-mode")) {
+            themeButton.textContent = "☀️ Light";
+        } else {
+            themeButton.textContent = "🌙 Dark";
+        }
+
+    });
+
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* =====================================
-   CATEGORY / SPORTS / MOVIE REVIEWS GRID
-   UNIFORM 2-2 MOBILE GRID & IMAGE SIZE
+   MOVIE REVIEWS PAGE - 15 ARTICLES
 ===================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     const moviesGrid = document.getElementById("moviesGrid");
     const movieSource = document.getElementById("localMovieReviewsSource");
 
+    // Movie Reviews పేజీ కాకపోతే ఈ కోడ్ పనిచేయదు
     if (!moviesGrid || !movieSource) return;
 
     const articles = movieSource.querySelectorAll(".news-item.post");
 
     if (!articles.length) {
-        moviesGrid.innerHTML = "<p>ప్రస్తుతం వార్తలు అందుబాటులో లేవు.</p>";
+        moviesGrid.innerHTML = "<p>ప్రస్తుతం మూవీ రివ్యూస్ అందుబాటులో లేవు.</p>";
         return;
-    }
 
-    function applyMobileUniformLayout() {
-        const isMobile = window.innerWidth <= 768;
 
-        if (isMobile) {
-            moviesGrid.style.setProperty("display", "grid", "important");
-            moviesGrid.style.setProperty("grid-template-columns", "repeat(2, minmax(0, 1fr))", "important");
-            moviesGrid.style.setProperty("gap", "14px 12px", "important");
-            moviesGrid.style.setProperty("align-items", "start", "important");
-            moviesGrid.style.setProperty("width", "100%", "important");
-            moviesGrid.style.setProperty("max-width", "100%", "important");
-        } else {
-            moviesGrid.style.removeProperty("display");
-            moviesGrid.style.removeProperty("grid-template-columns");
-            moviesGrid.style.removeProperty("gap");
-            moviesGrid.style.removeProperty("align-items");
-            moviesGrid.style.removeProperty("width");
-            moviesGrid.style.removeProperty("max-width");
-        }
 
-        moviesGrid.querySelectorAll("img").forEach(function (img) {
-            if (isMobile) {
-                img.style.setProperty("width", "100%", "important");
-                img.style.setProperty("min-width", "100%", "important");
-                img.style.setProperty("max-width", "100%", "important");
-                img.style.setProperty("height", "112px", "important");
-                img.style.setProperty("min-height", "112px", "important");
-                img.style.setProperty("max-height", "112px", "important");
-                img.style.setProperty("aspect-ratio", "auto", "important");
-                img.style.setProperty("object-fit", "cover", "important");
-                img.style.setProperty("object-position", "center top", "important");
-                img.style.setProperty("border-radius", "6px", "important");
-                img.style.setProperty("display", "block", "important");
-            } else {
-                img.style.removeProperty("width");
-                img.style.removeProperty("min-width");
-                img.style.removeProperty("max-width");
-                img.style.removeProperty("height");
-                img.style.removeProperty("min-height");
-                img.style.removeProperty("max-height");
-                img.style.removeProperty("aspect-ratio");
-                img.style.removeProperty("object-fit");
-                img.style.removeProperty("object-position");
-                img.style.removeProperty("border-radius");
-                img.style.removeProperty("display");
-            }
-        });
+
+
+
+
+
     }
 
     moviesGrid.innerHTML = "";
@@ -379,6 +489,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (!url || !title) return;
 
+        // Article URL
         clone.style.cursor = "pointer";
         clone.setAttribute("role", "link");
         clone.setAttribute("tabindex", "0");
@@ -394,6 +505,7 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
 
+        // Image loading
         if (image) {
             image.loading = "lazy";
             image.onerror = function () {
@@ -405,21 +517,82 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-    applyMobileUniformLayout();
-    window.addEventListener("resize", applyMobileUniformLayout);
-
 });
 
 
-/* =====================================
-   HOMEPAGE & NATIONAL SIDEBAR LOADER
-===================================== */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 document.addEventListener("DOMContentLoaded", function () {
 
     "use strict";
 
     const SITE_URL = window.location.origin;
+
+    /* =====================================
+       DARK MODE
+    ===================================== */
+
+    const themeToggle = document.getElementById("themeToggle");
+
+    function applyTheme() {
+
+        if (!themeToggle) return;
+
+        const savedTheme = localStorage.getItem("bs360-theme");
+
+        if (savedTheme === "dark") {
+
+            document.body.classList.add("dark-mode");
+            themeToggle.textContent = "☀️ Light";
+
+        } else {
+
+            document.body.classList.remove("dark-mode");
+            themeToggle.textContent = "🌙 Dark";
+
+        }
+
+    }
+
+    applyTheme();
+
+    if (themeToggle) {
+
+        themeToggle.addEventListener("click", function () {
+
+            document.body.classList.toggle("dark-mode");
+
+            const isDark = document.body.classList.contains("dark-mode");
+
+            themeToggle.textContent = isDark ? "☀️ Light" : "🌙 Dark";
+
+            localStorage.setItem(
+                "bs360-theme",
+                isDark ? "dark" : "light"
+            );
+
+        });
+
+    }
+
+
+    /* =====================================
+       COMMON FUNCTIONS
+    ===================================== */
 
     function cleanText(text) {
 
@@ -428,6 +601,7 @@ document.addEventListener("DOMContentLoaded", function () {
             .trim();
 
     }
+
 
     function escapeHTML(text) {
 
@@ -445,6 +619,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
+
+    /* =====================================
+       ARTICLE URL NORMALIZATION
+
+       /latest-news/slug/
+       becomes
+       /slug/
+    ===================================== */
+
     function normalizeArticleUrl(rawUrl) {
 
         if (!rawUrl) return "";
@@ -453,11 +636,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const url = new URL(rawUrl, SITE_URL + "/");
 
+            /* External links unchanged */
+
             if (url.origin !== SITE_URL) {
                 return url.href;
             }
 
             let pathname = url.pathname;
+
+            /* Remove latest-news prefix */
 
             pathname = pathname.replace(
                 /^\/latest-news\/+/i,
@@ -468,6 +655,8 @@ document.addEventListener("DOMContentLoaded", function () {
                 /^\/latest-news\/?$/i,
                 "/"
             );
+
+            /* Add trailing slash to folder URLs */
 
             if (
                 pathname !== "/" &&
@@ -484,11 +673,17 @@ document.addEventListener("DOMContentLoaded", function () {
         } catch (error) {
 
             console.warn("Invalid article URL:", rawUrl);
+
             return "";
 
         }
 
     }
+
+
+    /* =====================================
+       IMAGE URL NORMALIZATION
+    ===================================== */
 
     function normalizeImageUrl(rawImage) {
 
@@ -506,6 +701,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
+
+    /* =====================================
+       GET IMAGE SOURCE
+    ===================================== */
+
     function getImageSource(image) {
 
         if (!image) return "";
@@ -518,6 +718,11 @@ document.addEventListener("DOMContentLoaded", function () {
         );
 
     }
+
+
+    /* =====================================
+       GET ARTICLES FROM SOURCE
+    ===================================== */
 
     function getArticles(source) {
 
@@ -536,7 +741,9 @@ document.addEventListener("DOMContentLoaded", function () {
             ".news-item"
         ].join(",");
 
+
         let items = [];
+
 
         if (source.matches && source.matches(selector)) {
 
@@ -544,9 +751,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
         }
 
+
         items.push(
             ...Array.from(source.querySelectorAll(selector))
         );
+
+
+        /* Fallback: linked images */
 
         if (!items.length) {
 
@@ -560,13 +771,16 @@ document.addEventListener("DOMContentLoaded", function () {
 
         }
 
+
         const articles = items.map(function (item) {
 
             const image = item.querySelector("img");
 
+
             const link = item.matches("a[href]")
                 ? item
                 : item.querySelector("a[href]");
+
 
             const titleNode = item.querySelector(
                 ".news-content p, " +
@@ -576,6 +790,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 "h1, h2, h3, h4, p, .title"
             );
 
+
             const title = cleanText(
 
                 titleNode
@@ -584,11 +799,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
             );
 
+
             const rawImage = getImageSource(image);
+
 
             const rawUrl =
                 item.getAttribute("data-url") ||
                 (link ? link.getAttribute("href") : "");
+
 
             return {
 
@@ -616,9 +834,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
         });
 
+
+        /* Remove duplicate URLs */
+
         return removeDuplicates(articles);
 
     }
+
+
+    /* =====================================
+       REMOVE DUPLICATE ARTICLES
+    ===================================== */
 
     function removeDuplicates(articles) {
 
@@ -637,6 +863,11 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
     }
+
+
+    /* =====================================
+       HOMEPAGE SOURCE FUNCTIONS
+    ===================================== */
 
     function getFirstAvailableArticles(home, ids) {
 
@@ -658,6 +889,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
+
     function getArticlesByHeading(home, labels) {
 
         const wanted = labels.map(function (label) {
@@ -665,6 +897,7 @@ document.addEventListener("DOMContentLoaded", function () {
             return cleanText(label).toLowerCase();
 
         });
+
 
         const headings = Array.from(
 
@@ -675,11 +908,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
         );
 
+
         for (const heading of headings) {
 
             const headingText = cleanText(
                 heading.textContent
             ).toLowerCase();
+
 
             const matches = wanted.some(function (label) {
 
@@ -690,9 +925,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
             });
 
+
             if (!matches) continue;
 
+
             let parent = heading;
+
 
             for (
                 let level = 0;
@@ -716,6 +954,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
+
     function getSectionArticles(home, ids, labels) {
 
         const articles = getFirstAvailableArticles(home, ids);
@@ -730,11 +969,21 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
+
+    /* =====================================
+       LOCAL ARTICLES
+    ===================================== */
+
     const localNational = getArticles(
 
         document.getElementById("localNationalSource")
 
     );
+
+
+    /* =====================================
+       CARD HTML
+    ===================================== */
 
     function cardHTML(article) {
 
@@ -763,6 +1012,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
+
+    /* =====================================
+       SIDEBAR HTML
+    ===================================== */
+
     function sidebarHTML(article) {
 
         return `
@@ -786,6 +1040,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
+
+    /* =====================================
+       DISPLAY HTML
+    ===================================== */
+
     function show(id, html) {
 
         const element = document.getElementById(id);
@@ -798,6 +1057,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
+
+    /* =====================================
+       FETCH HTML DOCUMENT
+    ===================================== */
+
     async function fetchDocument(url) {
 
         const response = await fetch(
@@ -808,6 +1072,7 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         );
 
+
         if (!response.ok) {
 
             throw new Error(
@@ -815,6 +1080,7 @@ document.addEventListener("DOMContentLoaded", function () {
             );
 
         }
+
 
         const html = await response.text();
 
@@ -825,7 +1091,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
+
+    /* =====================================
+       HOMEPAGE DOCUMENT
+       Fetch only once
+    ===================================== */
+
     let homepagePromise = null;
+
 
     function getHomepageDocument() {
 
@@ -846,13 +1119,20 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
+
+    /* =====================================
+       SIDEBAR HEIGHT
+    ===================================== */
+
     function matchSidebarToNationalHeight() {
 
         const main = document.querySelector(".movies-main");
 
         const sidebar = document.querySelector(".article-sidebar");
 
+
         if (!main || !sidebar) return;
+
 
         if (window.innerWidth > 1100) {
 
@@ -878,16 +1158,25 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
+
     window.addEventListener(
         "resize",
         matchSidebarToNationalHeight
     );
+
+
+    /* =====================================
+       LOAD HOMEPAGE LATEST / TOP / TRENDING
+    ===================================== */
 
     async function loadHomepageNews() {
 
         try {
 
             const home = await getHomepageDocument();
+
+
+            /* HOMEPAGE LATEST NEWS */
 
             const homeLatest = getSectionArticles(
 
@@ -910,6 +1199,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
             );
 
+
+            /* LOCAL + HOMEPAGE LATEST */
+
             const allLatest = removeDuplicates([
 
                 ...localNational,
@@ -917,6 +1209,9 @@ document.addEventListener("DOMContentLoaded", function () {
                 ...homeLatest
 
             ]);
+
+
+            /* TOP NEWS */
 
             const topNews = getSectionArticles(
 
@@ -942,6 +1237,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
             );
 
+
+            /* TRENDING NEWS */
+
             const trending = getSectionArticles(
 
                 home,
@@ -963,6 +1261,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
             );
 
+
+            /* MAIN LATEST GRID */
+
             show(
 
                 "nationalGrid",
@@ -974,6 +1275,9 @@ document.addEventListener("DOMContentLoaded", function () {
                     : '<div class="loading">తాజా వార్తలు దొరకలేదు.</div>'
 
             );
+
+
+            /* TOP NEWS SIDEBAR */
 
             show(
 
@@ -987,6 +1291,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
             );
 
+
+            /* TRENDING SIDEBAR */
+
             show(
 
                 "trendingSidebar",
@@ -999,11 +1306,30 @@ document.addEventListener("DOMContentLoaded", function () {
 
             );
 
+
+            /* SIDEBAR HEIGHT */
+
             requestAnimationFrame(function () {
 
                 matchSidebarToNationalHeight();
 
             });
+
+
+            console.log("BS360 Latest News Loaded", {
+
+                localArticles: localNational.length,
+
+                homepageLatest: homeLatest.length,
+
+                totalLatest: allLatest.length,
+
+                topNews: topNews.length,
+
+                trending: trending.length
+
+            });
+
 
         } catch (error) {
 
@@ -1011,6 +1337,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 "BS360 Homepage Error:",
                 error
             );
+
 
             show(
 
@@ -1020,6 +1347,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             );
 
+
             show(
 
                 "topNewsSidebar",
@@ -1027,6 +1355,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 '<div class="loading">Top News లోడ్ కాలేదు.</div>'
 
             );
+
 
             show(
 
@@ -1040,19 +1369,30 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
+
+    /* =====================================
+       LOAD NATIONAL SIDEBAR
+    ===================================== */
+
     async function loadNationalSidebar() {
 
         const target = document.getElementById(
             "nationalSidebarArticles"
         );
 
+
         if (!target) return;
+
 
         try {
 
             let articles = [...localNational];
 
+
+            /* NATIONAL PAGE */
+
             let nationalDoc = null;
+
 
             try {
 
@@ -1075,6 +1415,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             }
 
+
             if (nationalDoc) {
 
                 let found = getArticles(
@@ -1082,6 +1423,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     nationalDoc.getElementById("localNationalSource")
 
                 );
+
 
                 if (!found.length) {
 
@@ -1101,6 +1443,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 }
 
+
                 if (!found.length) {
 
                     found = getArticlesByHeading(
@@ -1117,13 +1460,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 }
 
+
                 articles = articles.concat(found);
 
             }
 
+
+            /* HOMEPAGE NATIONAL ARTICLES */
+
             try {
 
                 const home = await getHomepageDocument();
+
 
                 const homeNational = getSectionArticles(
 
@@ -1145,7 +1493,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 );
 
+
                 articles = articles.concat(homeNational);
+
 
             } catch (homeError) {
 
@@ -1156,7 +1506,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
             }
 
+
+            /* REMOVE DUPLICATES */
+
             articles = removeDuplicates(articles);
+
+
+            /* SHOW ALL NATIONAL ARTICLES */
 
             target.innerHTML = articles.length
 
@@ -1164,11 +1520,19 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 : '<p class="loading">జాతీయ వార్తలు దొరకలేదు.</p>';
 
+
             requestAnimationFrame(function () {
 
                 matchSidebarToNationalHeight();
 
             });
+
+
+            console.log(
+                "BS360 National Sidebar:",
+                articles.length
+            );
+
 
         } catch (error) {
 
@@ -1177,12 +1541,18 @@ document.addEventListener("DOMContentLoaded", function () {
                 error
             );
 
+
             target.innerHTML =
                 '<p class="loading">జాతీయ వార్తలు లోడ్ కాలేదు.</p>';
 
         }
 
     }
+
+
+    /* =====================================
+       PREVENT IMAGE DRAG
+    ===================================== */
 
     document.querySelectorAll("img").forEach(function (img) {
 
@@ -1194,18 +1564,22 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
+
+    /* =====================================
+       START
+    ===================================== */
+
     loadHomepageNews();
 
     loadNationalSidebar();
 
+
 });
 
 
-/* =====================================
-   NAVIGATION SPACER SYNC
-===================================== */
 
-(function () {
+
+  (function () {
     const nav = document.querySelector('.bs-navigation');
     if (!nav) return;
 
@@ -1214,9 +1588,9 @@ document.addEventListener("DOMContentLoaded", function () {
     nav.insertAdjacentElement('afterend', spacer);
 
     function syncNavSpace() {
-        spacer.style.height = nav.offsetHeight + 'px';
+      spacer.style.height = nav.offsetHeight + 'px';
     }
 
     syncNavSpace();
     window.addEventListener('resize', syncNavSpace);
-})();
+  })();
