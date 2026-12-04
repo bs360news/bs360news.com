@@ -3806,3 +3806,104 @@ body.dark-mode #aptsSection .section-heading {
   }
 }
 
+
+
+
+/* =========================================================
+   MOBILE (max-width: 768px):
+   4TH ARTICLE ONWARDS -> LEFT SIDE TEXT | RIGHT SIDE IMAGE
+   (Placed at the very end of style.css to win cascade)
+========================================================= */
+@media screen and (max-width: 768px) {
+
+  #moviesGrid.movies-grid > .news-item:nth-child(n+4),
+  .movies-main #moviesGrid.movies-grid > .news-item:nth-child(n+4),
+  .sports-main #moviesGrid.movies-grid > .news-item:nth-child(n+4) {
+    display: flex !important;
+    flex-direction: row-reverse !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 12px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+    margin: 0 !important;
+    padding: 10px 0 !important;
+    border-bottom: 1px solid #e5e5e5 !important;
+    border-top: none !important;
+    border-left: none !important;
+    border-right: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+  }
+
+  /* If article children are wrapped inside an <a> tag */
+  #moviesGrid.movies-grid > .news-item:nth-child(n+4) > a,
+  .movies-main #moviesGrid.movies-grid > .news-item:nth-child(n+4) > a {
+    display: flex !important;
+    flex-direction: row-reverse !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 12px !important;
+    width: 100% !important;
+    text-decoration: none !important;
+  }
+
+  /* Right side image (fixed width so it stays on the right) */
+  #moviesGrid.movies-grid > .news-item:nth-child(n+4) img,
+  .movies-main #moviesGrid.movies-grid > .news-item:nth-child(n+4) img {
+    flex: 0 0 110px !important;
+    width: 110px !important;
+    min-width: 110px !important;
+    max-width: 110px !important;
+    height: 76px !important;
+    aspect-ratio: auto !important;
+    object-fit: cover !important;
+    border-radius: 5px !important;
+    margin: 0 !important;
+    display: block !important;
+  }
+
+  /* Left side text container */
+  #moviesGrid.movies-grid > .news-item:nth-child(n+4) .news-content,
+  .movies-main #moviesGrid.movies-grid > .news-item:nth-child(n+4) .news-content {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    width: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    text-align: left !important;
+  }
+
+  /* Text inside 4th+ articles */
+  #moviesGrid.movies-grid > .news-item:nth-child(n+4) .news-content p,
+  #moviesGrid.movies-grid > .news-item:nth-child(n+4) .news-content p a,
+  .movies-main #moviesGrid.movies-grid > .news-item:nth-child(n+4) .news-content p,
+  .movies-main #moviesGrid.movies-grid > .news-item:nth-child(n+4) .news-content p a {
+    display: -webkit-box !important;
+    -webkit-line-clamp: 3 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    margin: 0 !important;
+    font-size: 14px !important;
+    line-height: 1.45 !important;
+    font-weight: 500 !important;
+    text-align: left !important;
+  }
+
+  /* Dark mode */
+  body.dark-mode #moviesGrid.movies-grid > .news-item:nth-child(n+4) {
+    border-bottom-color: #374151 !important;
+  }
+
+  body.dark-mode #moviesGrid.movies-grid > .news-item:nth-child(n+4) .news-content p,
+  body.dark-mode #moviesGrid.movies-grid > .news-item:nth-child(n+4) .news-content p a {
+    color: #f9fafb !important;
+  }
+}
