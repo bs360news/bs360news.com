@@ -17,7 +17,58 @@
 
 <link rel="stylesheet" href="/style.css?v=20261111">
 <script src="/script.js?v=20261111" defer></script>
+<style>
+/* MOBILE MAIN ARTICLES - LEFT IMAGE RIGHT TEXT */
+@media screen and (max-width: 767px) {
 
+    #moviesGrid {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+    }
+
+    #moviesGrid .news-item {
+        display: block;
+        width: 100%;
+        margin: 0;
+        padding: 12px 0;
+        border-bottom: 1px solid #ddd;
+    }
+
+    #moviesGrid .news-item > a {
+        display: flex;
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 12px;
+        width: 100%;
+        text-decoration: none;
+    }
+
+    #moviesGrid .news-item img {
+        width: 115px;
+        min-width: 115px;
+        height: 80px;
+        object-fit: cover;
+        border-radius: 5px;
+        display: block;
+    }
+
+    #moviesGrid .news-content {
+        flex: 1;
+        min-width: 0;
+        padding: 0;
+        margin: 0;
+    }
+
+    #moviesGrid .news-content p {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.5;
+        font-weight: 600;
+        text-align: left;
+    }
+}
+</style>
 </head>
 <body>
 <!-- HEADER -->
