@@ -1450,6 +1450,50 @@ function initSidebarEndSync() {
 }
 
 document.addEventListener('DOMContentLoaded', initSidebarEndSync);
+
+
+    function trimSidebarToMainEnd() {
+    const mainCol = document.querySelector('.movies-main');
+    const sidebar = document.querySelector('.article-sidebar');
+    if (!mainCol || !sidebar) return;
+
+    // ఎప్పుడూ scrollbar రాకుండా లాక్ చేయడం
+    sidebar.style.maxHeight = 'none';
+    sidebar.style.overflow = 'hidden';
+    sidebar.style.overflowY = 'hidden';
+
+    const sidebarBoxes = Array.from(sidebar.querySelectorAll('.sidebar-box'));
+    const sidebarItems = Array.from(sidebar.querySelectorAll('.sidebar-article-item, .trending-news-list .news-item'));
+
+    sidebarBoxes.forEach((box) => {
+        box.style.display = '';
+        box.style.overflow = 'hidden';
+        box.style.overflowY = 'hidden';
+    });
+
+    sidebarItems.forEach((item) => {
+        item.style.display = '';
+    });
+
+    if (window.innerWidth <= 768) return;
+
+    const mainHeight = mainCol.offsetHeight;
+    if (!mainHeight) return;
+
+    for (let i = sidebarItems.length - 1; i >= 0; i--) {
+        if (sidebar.offsetHeight <= mainHeight) break;
+        sidebarItems[i].style.display = 'none';
+    }
+
+    sidebarBoxes.forEach((box) => {
+        const visibleItems = box.querySelectorAll(
+            '.sidebar-article-item:not([style*="display: none"]), .trending-news-list .news-item:not([style*="display: none"])'
+        );
+        if (visibleItems.length === 0) {
+            box.style.display = 'none';
+        }
+    });
+}
 </script>
 </body>
 </html>
