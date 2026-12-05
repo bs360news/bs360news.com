@@ -877,6 +877,34 @@ body.dark-theme .sidebar-article-link a {
         height: auto;
     }
 }
+
+
+    /* Articles Text - Slightly Darker for Clear Readability */
+.movie-card-content p,
+.sidebar-article-text p,
+.sidebar-article-link a,
+.news-content p,
+.news-content a {
+    color: #222222;
+    font-weight: 600;
+}
+
+.movie-card-content p:hover,
+.sidebar-article-text p:hover,
+.sidebar-article-link a:hover,
+.news-content p:hover,
+.news-content a:hover {
+    color: #000000;
+}
+
+/* Light Card Background లో Dark Text స్పష్టంగా కనిపించేలా */
+body.dark-theme .movie-card-content p,
+body.dark-theme .sidebar-article-text p,
+body.dark-theme .sidebar-article-link a,
+body.dark-theme .news-content p,
+body.dark-theme .news-content a {
+    color: #1a202c;
+} 
     
 </style>
 <body>
@@ -1290,6 +1318,66 @@ body.dark-theme .sidebar-article-link a {
 }
 
 document.addEventListener('DOMContentLoaded', loadSidebarArticlesFromHome);
+
+
+    function trimSidebarToMainEnd() {
+    const mainCol = document.querySelector('.movies-main');
+    const sidebar = document.querySelector('.article-sidebar');
+    if (!mainCol || !sidebar) return;
+
+    const sidebarBoxes = Array.from(sidebar.querySelectorAll('.sidebar-box'));
+    const sidebarItems = Array.from(sidebar.querySelectorAll('.sidebar-article-item'));
+
+    // ముందుగా అన్నీ తిరిగి చూపించి అసలు హైట్ లెక్కించడం
+    sidebarBoxes.forEach((box) => {
+        box.style.display = '';
+    });
+    sidebarItems.forEach((item) => {
+        item.style.display = '';
+    });
+
+    if (window.innerWidth <= 768) return;
+
+    const mainHeight = mainCol.offsetHeight;
+    if (!mainHeight) return;
+
+    // 1. ముందుగా సైడ్‌బార్ ఐటెమ్స్‌ని కింది నుండి పైకి దాచడం
+    for (let i = sidebarItems.length - 1; i >= 0; i--) {
+        if (sidebar.offsetHeight <= mainHeight) break;
+        sidebarItems[i].style.display = 'none';
+    }
+
+    // 2. ఐటెమ్స్ దాచినా ఇంకా సైడ్‌బార్ బాక్స్ పొడవు ఎక్కువైతే బాక్స్‌ని కూడా దాచడం
+    for (let j = sidebarBoxes.length - 1; j >= 0; j--) {
+        if (sidebar.offsetHeight <= mainHeight) break;
+        const visibleInBox = sidebarBoxes[j].querySelectorAll('.sidebar-article-item:not([style*="display: none"])');
+        if (visibleInBox.length === 0) {
+            sidebarBoxes[j].style.display = 'none';
+        }
+    }
+}
+
+function initSidebarEndSync() {
+    trimSidebarToMainEnd();
+
+    window.addEventListener('load', trimSidebarToMainEnd);
+    window.addEventListener('resize', trimSidebarToMainEnd);
+
+    const mainCol = document.querySelector('.movies-main');
+    if (mainCol && typeof ResizeObserver !== 'undefined') {
+        const observer = new ResizeObserver(() => {
+            trimSidebarToMainEnd();
+        });
+        observer.observe(mainCol);
+    }
+
+    // హోమ్ పేజీ నుండి డేటా లోడ్ అయిన తర్వాత మళ్లీ సరిచేయడానికి చిన్న ఆలస్యం
+    setTimeout(trimSidebarToMainEnd, 400);
+    setTimeout(trimSidebarToMainEnd, 1200);
+}
+
+document.addEventListener('DOMContentLoaded', initSidebarEndSync);
+    
 </script>
 </body>
 </html>
