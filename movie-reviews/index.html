@@ -892,7 +892,33 @@ body.dark-theme .news-content p,
 body.dark-theme .news-content a {
     color: #1a202c;
 } 
-    
+    /* సైడ్‌బార్‌లో స్క్రోలర్ (గీత) అస్సలు రాకుండా పూర్తిగా ఆపడానికి */
+.article-sidebar,
+.sidebar-box,
+#trendingSidebar,
+#latestSidebar,
+#topNewsSidebar,
+.trending-news-list,
+.sidebar-articles-list {
+    overflow: hidden !important;
+    overflow-x: hidden !important;
+    overflow-y: hidden !important;
+    max-height: none !important;
+    scrollbar-width: none !important; /* Firefox */
+    -ms-overflow-style: none !important; /* IE/Edge */
+}
+
+.article-sidebar::-webkit-scrollbar,
+.sidebar-box::-webkit-scrollbar,
+#trendingSidebar::-webkit-scrollbar,
+#latestSidebar::-webkit-scrollbar,
+#topNewsSidebar::-webkit-scrollbar,
+.trending-news-list::-webkit-scrollbar,
+.sidebar-articles-list::-webkit-scrollbar {
+    display: none !important; /* Chrome / Edge / Safari */
+    width: 0 !important;
+    height: 0 !important;
+}
 </style>
 <body>
 
