@@ -1422,48 +1422,6 @@ document.addEventListener('DOMContentLoaded', initSidebarEndSync);
     sidebarBoxes.forEach((box) => {
         const visibleItems = box.querySelectorAll('.sidebar-article-item:not([style*="display: none"])');
         
-        // ఒకవేళ ఆ బాక్స్‌లో ఒక్క ఆర్టికల్ కూడా కనిపించకపోతే, ఆ బాక్స్ (మరియు దానికి ఉన్న హెడ్డింగ్) మొత్తం దాగిపోతుంది
-        if (visibleItems.length === 0) {
-            box.style.display = 'none';
-        }
-    });
-}
-
-// పేజీ లోడ్, రీసైజ్ మరియు ఆర్టికల్స్ వచ్చిన తర్వాత సింక్ చేయడం
-function initSidebarEndSync() {
-    trimSidebarToMainEnd();
-
-    window.addEventListener('load', trimSidebarToMainEnd);
-    window.addEventListener('resize', trimSidebarToMainEnd);
-
-    const mainCol = document.querySelector('.movies-main');
-    if (mainCol && typeof ResizeObserver !== 'undefined') {
-        const observer = new ResizeObserver(() => {
-            trimSidebarToMainEnd();
-        });
-        observer.observe(mainCol);
-    }
-
-    // ఆర్టికల్స్ డైనమిక్‌గా లోడ్ అయిన తర్వాత సరిచేయడానికి టైమర్లు
-    setTimeout(trimSidebarToMainEnd, 300);
-    setTimeout(trimSidebarToMainEnd, 800);
-}
-
-document.addEventListener('DOMContentLoaded', initSidebarEndSync);
-
-
-    function trimSidebarToMainEnd() {
-    const mainCol = document.querySelector('.movies-main');
-    const sidebar = document.querySelector('.article-sidebar');
-    if (!mainCol || !sidebar) return;
-
-    // ఎప్పుడూ scrollbar రాకుండా లాక్ చేయడం
-    sidebar.style.maxHeight = 'none';
-    sidebar.style.overflow = 'hidden';
-    sidebar.style.overflowY = 'hidden';
-
-    const sidebarBoxes = Array.from(sidebar.querySelectorAll('.sidebar-box'));
-    const sidebarItems = Array.from(sidebar.querySelectorAll('.sidebar-article-item, .trending-news-list .news-item'));
 
     sidebarBoxes.forEach((box) => {
         box.style.display = '';
