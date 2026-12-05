@@ -1315,6 +1315,115 @@ document.addEventListener('DOMContentLoaded', loadSidebarArticlesFromHome);
     const sidebarBoxes = Array.from(sidebar.querySelectorAll('.sidebar-box'));
     const sidebarItems = Array.from(sidebar.querySelectorAll('.sidebar-article-item'));
 
+    // ముందుగా అన్నీ తిరిగి చూపించి అసలు హైట్ లెక్కించడం
+    sidebarBoxes.forEach((box) => {
+        box.style.display = '';
+    });
+    sidebarItems.forEach((item) => {
+        item.style.display = '';
+    });
+
+    if (window.innerWidth <= 768) return;
+
+    const mainHeight = mainCol.offsetHeight;
+    if (!mainHeight) return;
+
+    // 1. ముందుగా సైడ్‌బార్ ఐటెమ్స్‌ని కింది నుండి పైకి దాచడం
+    for (let i = sidebarItems.length - 1; i >= 0; i--) {
+        if (sidebar.offsetHeight <= mainHeight) break;
+        sidebarItems[i].style.display = 'none';
+    }
+
+    // 2. ఐటెమ్స్ దాచినా ఇంకా సైడ్‌బార్ బాక్స్ పొడవు ఎక్కువైతే బాక్స్‌ని కూడా దాచడం
+    for (let j = sidebarBoxes.length - 1; j >= 0; j--) {
+        if (sidebar.offsetHeight <= mainHeight) break;
+        const visibleInBox = sidebarBoxes[j].querySelectorAll('.sidebar-article-item:not([style*="display: none"])');
+        if (visibleInBox.length === 0) {
+            sidebarBoxes[j].style.display = 'none';
+        }
+    }
+}
+
+function initSidebarEndSync() {
+    trimSidebarToMainEnd();
+
+    window.addEventListener('load', trimSidebarToMainEnd);
+    window.addEventListener('resize', trimSidebarToMainEnd);
+
+    const mainCol = document.querySelector('.movies-main');
+    if (mainCol && typeof ResizeObserver !== 'undefined') {
+        const observer = new ResizeObserver(() => {
+            trimSidebarToMainEnd();
+        });
+        observer.observe(mainCol);
+    }
+
+    // హోమ్ పేజీ నుండి డేటా లోడ్ అయిన తర్వాత మళ్లీ సరిచేయడానికి చిన్న ఆలస్యం
+    setTimeout(trimSidebarToMainEnd, 400);
+    setTimeout(trimSidebarToMainEnd, 1200);
+}
+
+document.addEventListener('DOMContentLoaded', initSidebarEndSync);
+    function trimSidebarToMainEnd() {
+    const mainCol = document.querySelector('.movies-main');
+    const sidebar = document.querySelector('.article-sidebar');
+    if (!mainCol || !sidebar) return;
+
+    const sidebarBoxes = Array.from(sidebar.querySelectorAll('.sidebar-box'));
+    const sidebarItems = Array.from(sidebar.querySelectorAll('.sidebar-article-item'));
+
+    // 1. ముందుగా అన్ని బాక్సులు మరియు ఆర్టికల్స్‌ని తిరిగి చూపించి ఒరిజినల్ హైట్ లెక్కించడం
+    sidebarBoxes.forEach((box) => {
+        box.style.display = '';
+    });
+    sidebarItems.forEach((item) => {
+        item.style.display = '';
+    });
+
+    // మొబైల్ వ్యూ (768px లోపు) లో సైడ్‌బార్ దాచకూడదు కాబట్టి రిటర్న్ అవుతుంది
+    if (window.innerWidth <= 768) return;
+
+    const mainHeight = mainCol.offsetHeight;
+    if (!mainHeight) return;
+
+    // 2. మెయిన్ ఆర్టికల్స్ ఎత్తు మించితే, సైడ్‌బార్ ఐటెమ్స్‌ని కింద నుండి పైకి దాచడం (display: none)
+    for (let i = sidebarItems.length - 1; i >= 0; i--) {
+        if (sidebar.offsetHeight <= mainHeight) break;
+        sidebarItems[i].style.display = 'none';
+    }
+
+    // 3. ఆర్టికల్స్ లేని / ఖాళీగా ఉన్న బాక్సులను మరియు వాటి హెడ్డింగ్స్‌ని పూర్తిగా దాచడం
+    sidebarBoxes.forEach((box) => {
+        const visibleItems = box.querySelectorAll('.sidebar-article-item:not([style*="display: none"])');
+        
+        // ఒకవేళ ఆ బాక్స్‌లో ఒక్క ఆర్టికల్ కూడా కనిపించకపోతే, ఆ బాక్స్ (మరియు దానికి ఉన్న హెడ్డింగ్) మొత్తం దాగిపోతుంది
+        if (visibleItems.length === 0) {
+            box.style.display = 'none';
+        }
+    });
+}
+
+// పేజీ లోడ్, రీసైజ్ మరియు ఆర్టికల్స్ వచ్చిన తర్వాత సింక్ చేయడం
+function initSidebarEndSync() {
+    trimSidebarToMainEnd();
+
+    window.addEventListener('load', trimSidebarToMainEnd);
+    window.addEventListener('resize', trimSidebarToMainEnd);
+
+    const mainCol = document.querySelector('.movies-main');
+    if (mainCol && typeof ResizeObserver !== 'undefined') {
+        const observer = new ResizeObserver(() => {
+            trimSidebarToMainEnd();
+        });
+        observer.observe(mainCol);
+    }
+
+    // ఆర్టికల్స్ డైనమిక్‌గా లోడ్ అయిన తర్వాత సరిచేయడానికి టైమర్లు
+    setTimeout(trimSidebarToMainEnd, 300);
+    setTimeout(trimSidebarToMainEnd, 800);
+}
+
+document.addEventListener('DOMContentLoaded', initSidebarEndSync);
 </script>
 </body>
 </html>
