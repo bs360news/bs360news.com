@@ -756,7 +756,65 @@ button {
     border-radius: 5px;
     flex-shrink: 0;
 }
+/* Headings - Dark / Black */
+h1,
+h2,
+h3,
+h4,
+.section-head h2,
+.section-heading,
+.sidebar-title {
+    color: #111111;
+    font-weight: 700;
+}
 
+/* Articles - Light Card & Light/Clean Surface */
+.movie-card,
+.sidebar-article-item,
+.sidebar-box {
+    background-color: #ffffff;
+    color: #333333;
+    border-color: #e6e8ec;
+}
+
+.movie-card-content p,
+.sidebar-article-text p,
+.sidebar-article-link a {
+    color: #4a5568;
+    font-weight: 500;
+}
+
+.movie-card-content p:hover,
+.sidebar-article-text p:hover,
+.sidebar-article-link a:hover {
+    color: #111111;
+}
+
+/* Dark Theme లో కూడా Headings Dark/Black & Articles Light Contrast ఉండేలా */
+body.dark-theme h1,
+body.dark-theme h2,
+body.dark-theme h3,
+body.dark-theme .section-head h2,
+body.dark-theme .section-heading,
+body.dark-theme .sidebar-title {
+    color: #000000;
+    background-color: #e2e8f0;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+body.dark-theme .movie-card,
+body.dark-theme .sidebar-article-item,
+body.dark-theme .sidebar-box {
+    background-color: #f8fafc;
+    color: #334155;
+}
+
+body.dark-theme .movie-card-content p,
+body.dark-theme .sidebar-article-text p,
+body.dark-theme .sidebar-article-link a {
+    color: #475569;
+}
 </style>
 <body>
 
