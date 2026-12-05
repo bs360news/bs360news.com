@@ -14,259 +14,95 @@
 
    
 </head>
-<style>
-/* --- Global Styles --- */
-:root {
-    --bg-color: #f4f6f9;
-    --text-color: #222222;
-    --card-bg: #ffffff;
-    --primary-color: #d32f2f;
-    --secondary-color: #1976d2;
-    --border-color: #e0e0e0;
-}
-
-body.dark-theme {
-    --bg-color: #121212;
-    --text-color: #e0e0e0;
-    --card-bg: #1e1e1e;
-    --border-color: #333333;
-}
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: var(--bg-color);
-    color: var(--text-color);
-    line-height: 1.6;
-}
-
-a {
-    text-decoration: none;
-    color: inherit;
-}
-
-/* --- Header & Nav --- */
-.bs-header {
-    background: var(--card-bg);
-    border-bottom: 2px solid var(--primary-color);
-    padding: 10px 20px;
-}
-
-.bs-header-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-.bs-brand {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-.bs-logo {
-    height: 50px;
-}
-
-.bs-brand-title {
-    font-size: 24px;
-    font-weight: bold;
-}
-
-.brand-bs { color: var(--primary-color); }
-.brand-360 { color: #ff9800; }
-.brand-news { color: var(--secondary-color); }
-
-.bs-tagline {
-    display: block;
-    font-size: 12px;
-    color: #777;
-}
-
-.bs-header-actions {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-.bs-dark-btn {
-    background: none;
-    border: 1px solid var(--border-color);
-    padding: 6px 12px;
-    cursor: pointer;
-    border-radius: 4px;
-    color: var(--text-color);
-}
-
-.bs-live {
-    color: red;
-    font-weight: bold;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-}
-
-.bs-live-dot {
-    width: 8px;
-    height: 8px;
-    background-color: red;
-    border-radius: 50%;
-    display: inline-block;
-}
-
-.bs-navigation {
-    display: flex;
-    gap: 15px;
-    overflow-x: auto;
-    padding: 10px 0;
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-.bs-navigation a {
-    white-space: nowrap;
-    font-weight: 600;
-    padding: 5px 10px;
-}
-
-.bs-navigation a.active, .bs-navigation a:hover {
-    color: var(--primary-color);
-}
-
-/* --- Breaking Bar --- */
-.breaking {
-    background: var(--primary-color);
-    color: #fff;
-    padding: 10px 20px;
-    display: flex;
-    gap: 15px;
-    max-width: 1200px;
-    margin: 10px auto;
-    border-radius: 4px;
-}
-
-.breaking-title {
-    font-weight: bold;
-    white-space: nowrap;
-}
-
-/* --- Layout --- */
+<style>/* --- Layout (Laptop / Desktop & Mobile) --- */
 .page {
     max-width: 1200px;
     margin: 20px auto;
-    padding: 0 10px;
+    padding: 0 12px;
 }
 
 .main-layout {
-    display: grid;
-    grid-template-columns: 2.5fr 1fr;
-    gap: 20px;
+    display: flex;
+    align-items: flex-start; /* సైడ్‌బార్ మెయిన్ కంటెంట్ అంత పొడవు సాగకుండా ఎక్కడైతే ఆర్టికల్స్ ఎండ్ అవుతాయో అక్కడే ఆగిపోతుంది */
+    gap: 24px;
 }
 
-@media (max-width: 768px) {
-    .main-layout {
-        grid-template-columns: 1fr;
+.movies-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.article-sidebar {
+    width: 300px;
+    flex-shrink: 0;
+}
+
+/* --- Movies Grid (Laptop: 4 per row) --- */
+.movies-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* లాప్‌టాప్‌లో ఒక లైన్‌కి 4 ఆర్టికల్స్ సమానంగా వస్తాయి */
+    gap: 16px;
+}
+
+/* --- Tablet (Optional middle screen) --- */
+@media (max-width: 1024px) {
+    .movies-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .article-sidebar {
+        width: 260px;
     }
 }
 
-/* --- Movies Grid --- */
-.section-head h2 {
-    margin-bottom: 15px;
-    font-size: 20px;
-    border-left: 4px solid var(--primary-color);
-    padding-left: 10px;
+/* --- Mobile Layout (2 articles per row + sidebar stops with main articles) --- */
+@media (max-width: 768px) {
+    .main-layout {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+    }
+
+    .article-sidebar {
+        width: 100%;
+    }
+
+    .movies-grid {
+        grid-template-columns: repeat(2, 1fr); /* మొబైల్‌లో ఒక లైన్‌కి 2 ఆర్టికల్స్ సమానంగా వస్తాయి */
+        gap: 12px;
+    }
+
+    .movie-card img {
+        height: 130px; /* మొబైల్‌లో కార్డ్ హైట్ తక్కువగా ఉండి 2 కార్డ్స్ నీట్‌గా కనిపిస్తాయి */
+    }
+
+    .movie-card-content {
+        padding: 10px;
+    }
+
+    .movie-card-content p {
+        font-size: 13px;
+        line-height: 1.4;
+    }
 }
 
-.movies-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 20px;
+    /* సైడ్‌బార్ మెయిన్ కంటెంట్ హైట్ దాటి వెళ్లకుండా ఉంచడానికి */
+@media (min-width: 769px) {
+    .movies-main {
+        position: relative;
+    }
 }
 
-.movie-card {
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    overflow: hidden;
-    transition: transform 0.2s, box-shadow 0.2s;
-    cursor: pointer;
-}
-
-.movie-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-}
-
-.movie-card img {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
-}
-
-.movie-card-content {
-    padding: 15px;
-}
-
-.movie-card-content p {
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--text-color);
-}
-
-/* --- Sidebar --- */
 .sidebar-box {
     background: var(--card-bg);
     border: 1px solid var(--border-color);
-    padding: 15px;
-    margin-bottom: 20px;
+    padding: 14px;
+    margin-bottom: 16px;
     border-radius: 8px;
 }
 
-.sidebar-title {
-    font-weight: bold;
-    margin-bottom: 10px;
-    border-bottom: 2px solid var(--primary-color);
-    padding-bottom: 5px;
+.sidebar-box:last-child {
+    margin-bottom: 0;
 }
-
-/* --- Footer --- */
-.site-footer {
-    background: #1e1e1e;
-    color: #fff;
-    padding: 30px 20px 10px;
-    margin-top: 40px;
-}
-
-.footer-inner {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 20px;
-}
-
-.footer-links {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-}
-
-.copyright {
-    text-align: center;
-    margin-top: 20px;
-    border-top: 1px solid #333;
-    padding-top: 10px;
-    font-size: 14px;
-}
-    
 </style>
 <body>
 
@@ -439,53 +275,114 @@ a {
     </footer>
 <script>
 
-    document.addEventListener('DOMContentLoaded', () => {
-    // 1. HIDDEN SOURCE DIV నుండి మూవీ రివ్యూలను తీసుకొని GRID లో ప్రాసెస్ చేయడం
+  document.addEventListener('DOMContentLoaded', () => {
     const sourceDiv = document.getElementById('localMovieReviewsSource');
     const moviesGrid = document.getElementById('moviesGrid');
 
-    if (sourceDiv && moviesGrid) {
+    // 1. HIDDEN SOURCE DIV నుండి మూవీ రివ్యూలను తీసుకొని GRID లో లోడ్ చేయడం
+    function renderMovieReviews() {
+        if (!sourceDiv || !moviesGrid) return;
+
         const articles = sourceDiv.querySelectorAll('article.news-item');
 
-        if (articles.length > 0) {
-            moviesGrid.innerHTML = ''; // లోడింగ్ మెసేజ్ తీసివేయడానికి
+        if (articles.length === 0) {
+            moviesGrid.innerHTML = '<p class="loading">ఏమీ మూవీ రివ్యూస్ లభించలేదు.</p>';
+            return;
+        }
 
-            articles.forEach(article => {
-                const url = article.getAttribute('data-url');
-                const imgTag = article.querySelector('img');
-                const imgSrc = imgTag ? imgTag.getAttribute('src') : '';
-                const imgAlt = imgTag ? imgTag.getAttribute('alt') : '';
-                const text = article.querySelector('.news-content p')?.innerHTML || '';
+        const fragment = document.createDocumentFragment();
 
-                // కొత్త కార్డ్ HTML నిర్మాణం
-                const card = document.createElement('div');
-                card.className = 'movie-card';
+        articles.forEach((article) => {
+            const url = article.getAttribute('data-url') || '#';
+            const imgTag = article.querySelector('img');
+            const imgSrc = imgTag ? (imgTag.getAttribute('src') || '') : '';
+            const imgAlt = imgTag ? (imgTag.getAttribute('alt') || 'మూవీ రివ్యూ') : 'మూవీ రివ్యూ';
+            const textEl = article.querySelector('.news-content p');
+            const titleText = textEl ? textEl.textContent.trim() : '';
 
-                card.innerHTML = `
-                    <a href="${url}">
-                        <img src="${imgSrc}" alt="${imgAlt}" loading="lazy">
-                        <div class="movie-card-content">
-                            <p>${text}</p>
-                        </div>
-                    </a>
-                `;
+            const card = document.createElement('article');
+            card.className = 'movie-card';
 
-                moviesGrid.appendChild(card);
-            });
+            const link = document.createElement('a');
+            link.href = url;
+
+            if (imgSrc) {
+                const img = document.createElement('img');
+                img.src = imgSrc;
+                img.alt = imgAlt;
+                img.loading = 'lazy';
+                link.appendChild(img);
+            }
+
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'movie-card-content';
+
+            const p = document.createElement('p');
+            p.textContent = titleText;
+
+            contentDiv.appendChild(p);
+            link.appendChild(contentDiv);
+            card.appendChild(link);
+            fragment.appendChild(card);
+        });
+
+        moviesGrid.innerHTML = '';
+        moviesGrid.appendChild(fragment);
+    }
+
+    // 2. సైడ్‌బార్ డేటా లేనప్పుడు లేదా ఖాళీగా ఉన్నప్పుడు హైట్ సాగకుండా బ్యాలెన్స్ చేయడం
+    function balanceSidebarHeight() {
+        const mainCol = document.querySelector('.movies-main');
+        const sidebar = document.querySelector('.article-sidebar');
+        if (!mainCol || !sidebar) return;
+
+        // డెస్క్‌టాప్/లాప్‌టాప్‌లో మెయిన్ ఆర్టికల్స్ ఎత్తును మించకుండా చూస్తుంది
+        if (window.innerWidth > 768) {
+            const mainHeight = mainCol.offsetHeight;
+            sidebar.style.maxHeight = mainHeight > 0 ? `${mainHeight}px` : 'none';
+            sidebar.style.overflowY = 'auto';
         } else {
-            moviesGrid.innerHTML = '<p>ఏమీ మూవీ రివ్యూస్ లభించలేదు.</p>';
+            sidebar.style.maxHeight = 'none';
+            sidebar.style.overflowY = 'visible';
         }
     }
 
-    // 2. DARK MODE TOGGLE FUNCTIONALITY
-    const themeToggleBtn = document.getElementById('themeToggle');
-    if (themeToggleBtn) {
+    // సైడ్‌బార్ సెక్షన్లలో డేటా లోడ్ అయ్యే వరకు లేదా ఖాళీగా ఉన్నప్పుడు క్లీన్ మెసేజ్ చూపించడం
+    function initSidebarPlaceholders() {
+        const sidebarIds = ['trendingSidebar', 'latestSidebar', 'topNewsSidebar'];
+        sidebarIds.forEach((id) => {
+            const box = document.getElementById(id);
+            if (box && box.textContent.includes('లోడ్ అవుతున్నాయి')) {
+                box.innerHTML = '<p style="font-size: 13px; color: #888;">త్వరలో అప్‌డేట్ అవుతాయి.</p>';
+            }
+        });
+    }
+
+    // 3. DARK MODE TOGGLE FUNCTIONALITY
+    function initThemeToggle() {
+        const themeToggleBtn = document.getElementById('themeToggle');
+        if (!themeToggleBtn) return;
+
+        const savedTheme = localStorage.getItem('bs360_theme');
+        if (savedTheme === 'dark') {
+            document.body.classList.add('dark-theme');
+            themeToggleBtn.innerText = '☀️ Light';
+        }
+
         themeToggleBtn.addEventListener('click', () => {
             document.body.classList.toggle('dark-theme');
             const isDark = document.body.classList.contains('dark-theme');
             themeToggleBtn.innerText = isDark ? '☀️ Light' : '🌙 Dark';
+            localStorage.setItem('bs360_theme', isDark ? 'dark' : 'light');
         });
     }
+
+    renderMovieReviews();
+    initSidebarPlaceholders();
+    initThemeToggle();
+    balanceSidebarHeight();
+
+    window.addEventListener('resize', balanceSidebarHeight);
 });
 </script>
 </body>
