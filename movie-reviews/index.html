@@ -717,34 +717,44 @@ button {
 .footer-links a{color:#eee;font-size:14px}
 .footer-contact p{margin:6px 0}
 .copyright{padding:14px 3%;text-align:center;border-top:1px solid #444;color:#ccc;font-size:13px}
-
-/* Sidebar Articles List Style */
-.sidebar-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+.sidebar-articles-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
-.sidebar-list li {
-    padding: 8px 0;
+.sidebar-article-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 8px;
     border-bottom: 1px dashed var(--border);
 }
 
-.sidebar-list li:last-child {
+.sidebar-article-item:last-child .sidebar-article-link {
     border-bottom: none;
+    padding-bottom: 0;
 }
 
-.sidebar-list a {
+.sidebar-article-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.sidebar-article-text p {
     font-size: 13px;
     font-weight: 600;
-    color: var(--text);
-    transition: color 0.2s;
-    display: block;
     line-height: 1.4;
+    color: var(--text);
 }
 
-.sidebar-list a:hover {
-    color: var(--accent);
+.sidebar-article-link img {
+    width: 76px;
+    height: 54px;
+    object-fit: cover;
+    border-radius: 5px;
+    flex-shrink: 0;
 }
 
 </style>
@@ -1030,111 +1040,135 @@ button {
 });
 
 
-    document.addEventListener('DOMContentLoaded', () => {
+    async function loadSidebarArticlesFromHome() {
+    const trendingBox = document.getElementById('trendingSidebar');
+    const latestBox = document.getElementById('latestSidebar');
+    const topNewsBox = document.getElementById('topNewsSidebar');
 
-    // 1. HIDDEN SOURCE DIV నుండి మూవీ రివ్యూలను తీసుకొని GRID లోకి మార్చడం
-    function renderMovieReviews() {
-        const sourceDiv = document.getElementById('localMovieReviewsSource');
-        const moviesGrid = document.getElementById('moviesGrid');
+    if (!trendingBox && !latestBox && !topNewsBox) return;
 
-        if (!sourceDiv || !moviesGrid) return;
+    try {
+        const res = await fetch('/index.html', { cache: 'no-store' });
+        const fallbackRes = res.ok ? res : await fetch('/', { cache: 'no-store' });
+        if (!fallbackRes.ok) throw new Error('Homepage fetch failed');
 
-        const articles = sourceDiv.querySelectorAll('article.news-item');
+        const html = await fallbackRes.text();
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(html, 'text/html');
 
-        if (articles.length === 0) {
-            moviesGrid.innerHTML = '<p class="loading">ఏమీ మూవీ రివ్యూస్ లభించలేదు.</p>';
-            return;
-        }
+        // హోమ్ పేజీలోని ఒక container నుండి అన్ని articles (url, title, img) తీసే helper function
+        function extractArticles(containerSelector) {
+            const container = doc.querySelector(containerSelector);
+            if (!container) return [];
 
-        const fragment = document.createDocumentFragment();
+            const results = [];
+            const seenUrls = new Set();
+            const articles = container.querySelectorAll('article');
 
-        articles.forEach((article) => {
-            const url = article.getAttribute('data-url') || '#';
-            const imgTag = article.querySelector('img');
-            const imgSrc = imgTag ? imgTag.getAttribute('src') : '';
-            const imgAlt = imgTag ? imgTag.getAttribute('alt') : '';
-            const textContent = article.querySelector('.news-content p')?.innerHTML || '';
+            articles.forEach((art) => {
+                const link = art.querySelector('a[href]');
+                const url = art.getAttribute('data-url') || (link ? link.getAttribute('href') : '');
 
-            const card = document.createElement('article');
-            card.className = 'movie-card';
+                const titleEl =
+                    art.querySelector('.news-content p a') ||
+                    art.querySelector('.news-content p') ||
+                    art.querySelector('.news-content h3 a') ||
+                    art.querySelector('.news-content h3') ||
+                    art.querySelector('h3 a') ||
+                    art.querySelector('h3') ||
+                    link;
 
-            card.innerHTML = `
-                <a href="${url}">
-                    <img src="${imgSrc}" alt="${imgAlt}" loading="lazy">
-                    <div class="movie-card-content">
-                        <p>${textContent}</p>
-                    </div>
-                </a>
-            `;
+                const title = titleEl ? titleEl.textContent.replace(/\s+/g, ' ').trim() : '';
 
-            fragment.appendChild(card);
-        });
+                const imgEl = art.querySelector('img');
+                const imgSrc = imgEl ? (imgEl.getAttribute('src') || '') : '';
+                const imgAlt = imgEl ? (imgEl.getAttribute('alt') || title) : title;
 
-        moviesGrid.innerHTML = '';
-        moviesGrid.appendChild(fragment);
-    }
-
-    // 2. సైడ్‌బార్‌లలో వార్తలు నింపడం (Trending, Latest, Top News)
-    function renderSidebarNews() {
-        const trendingBox = document.getElementById('trendingSidebar');
-        const latestBox = document.getElementById('latestSidebar');
-        const topNewsBox = document.getElementById('topNewsSidebar');
-
-        // సైడ్‌బార్ డమ్మీ / లోకల్ వార్తల డేటా
-        const trendingNews = [
-            { title: "పుష్ప 2 బాక్సాఫీస్ సునామీ.. 5 రోజుల కలెక్షన్లు ఇవే!", url: "/entertainment/" },
-            { title: "ఏపీ అసెంబ్లీ సమావేశాలు: కీలక బిల్లులపై చర్చ", url: "/andhra-pradesh/" }
-        ];
-
-        const latestNews = [
-            { title: "తెలంగాణలో కొత్త ఐటీ ప్రాజెక్టులకు శ్రీకారం", url: "/telangana/" },
-            { title: "టీమిండియా వర్సెస్ ఆస్ట్రేలియా టెస్ట్ సిరీస్ అప్‌డేట్", url: "/sports/" }
-        ];
-
-        const topNews = [
-            { title: "బంగారం ధరలు మళ్లీ తగ్గాయి.. నేటి రేట్లు ఇవే", url: "/business/" },
-            { title: "కేంద్ర బడ్జెట్ 2026: ప్రజల ప్రధాన అంచనాలు", url: "/national/" }
-        ];
-
-        // సైడ్‌బార్ HTML జనరేట్ చేసే హెల్పర్ ఫంక్షన్
-        const createSidebarList = (newsArray) => {
-            let html = '<ul class="sidebar-list">';
-            newsArray.forEach(item => {
-                html += `<li><a href="${item.url}">${item.title}</a></li>`;
+                if (url && title && !seenUrls.has(url)) {
+                    seenUrls.add(url);
+                    results.push({ url, title, imgSrc, imgAlt });
+                }
             });
-            html += '</ul>';
-            return html;
-        };
 
-        if (trendingBox) trendingBox.innerHTML = createSidebarList(trendingNews);
-        if (latestBox) latestBox.innerHTML = createSidebarList(latestNews);
-        if (topNewsBox) topNewsBox.innerHTML = createSidebarList(topNews);
-    }
-
-    // 3. DARK MODE TOGGLE
-    function initThemeToggle() {
-        const themeToggleBtn = document.getElementById('themeToggle');
-        if (!themeToggleBtn) return;
-
-        const savedTheme = localStorage.getItem('bs360_theme');
-        if (savedTheme === 'dark') {
-            document.body.classList.add('dark-theme');
-            themeToggleBtn.innerText = '☀️ Light';
+            return results;
         }
 
-        themeToggleBtn.addEventListener('click', () => {
-            document.body.classList.toggle('dark-theme');
-            const isDark = document.body.classList.contains('dark-theme');
-            themeToggleBtn.innerText = isDark ? '☀️ Light' : '🌙 Dark';
-            localStorage.setItem('bs360_theme', isDark ? 'dark' : 'light');
-        });
-    }
+        // హోమ్ పేజీలోని అన్ని వార్తలను కలిపి కూడా తీసుకోవచ్చు
+        function extractAllHomepageArticles() {
+            const all = [];
+            const seen = new Set();
+            doc.querySelectorAll('main article').forEach((art) => {
+                const link = art.querySelector('a[href]');
+                const url = art.getAttribute('data-url') || (link ? link.getAttribute('href') : '');
+                const titleEl =
+                    art.querySelector('.news-content p a') ||
+                    art.querySelector('.news-content p') ||
+                    art.querySelector('h3 a') ||
+                    art.querySelector('h3') ||
+                    link;
+                const title = titleEl ? titleEl.textContent.replace(/\s+/g, ' ').trim() : '';
+                const imgEl = art.querySelector('img');
+                const imgSrc = imgEl ? (imgEl.getAttribute('src') || '') : '';
+                const imgAlt = imgEl ? (imgEl.getAttribute('alt') || title) : title;
 
-    // ఫంక్షన్స్ పిలవడం
-    renderMovieReviews();
-    renderSidebarNews();
-    initThemeToggle();
-});
+                if (url && title && !seen.has(url)) {
+                    seen.add(url);
+                    all.push({ url, title, imgSrc, imgAlt });
+                }
+            });
+            return all;
+        }
+
+        const topNewsList = extractArticles('#topNewsSource');
+        const latestNewsList = extractArticles('#latestSection');
+        const trendingNewsList = extractArticles('#trendingSidebar');
+        const allHomeList = extractAllHomepageArticles();
+
+        function renderSidebarItems(targetEl, items) {
+            if (!targetEl) return;
+            if (!items || items.length === 0) {
+                targetEl.innerHTML = '<p class="loading">వార్తలు అందుబాటులో లేవు.</p>';
+                return;
+            }
+
+            const wrapper = document.createElement('div');
+            wrapper.className = 'sidebar-articles-list';
+
+            items.forEach((item) => {
+                const card = document.createElement('article');
+                card.className = 'sidebar-article-item';
+
+                card.innerHTML = `
+                    <a href="${item.url}" class="sidebar-article-link">
+                        <div class="sidebar-article-text">
+                            <p>${item.title}</p>
+                        </div>
+                        ${item.imgSrc ? `<img src="${item.imgSrc}" alt="${item.imgAlt}" loading="lazy">` : ''}
+                    </a>
+                `;
+                wrapper.appendChild(card);
+            });
+
+            targetEl.innerHTML = '';
+            targetEl.appendChild(wrapper);
+        }
+
+        // ఒక్కో సైడ్‌బార్ బాక్స్‌లోకి హోమ్ పేజీ ఆర్టికల్స్ నింపడం
+        // అన్ని ఆర్టికల్స్ కావాలంటే .slice(...) తీసేసి నేరుగా list పాస్ చేయండి
+        renderSidebarItems(trendingBox, trendingNewsList.length ? trendingNewsList : allHomeList);
+        renderSidebarItems(latestBox, latestNewsList.length ? latestNewsList : allHomeList);
+        renderSidebarItems(topNewsBox, topNewsList.length ? topNewsList : allHomeList);
+
+    } catch (error) {
+        console.error('Error loading sidebar from homepage:', error);
+        const errMsg = '<p class="loading">వార్తలు లోడ్ కాలేదు.</p>';
+        if (trendingBox) trendingBox.innerHTML = errMsg;
+        if (latestBox) latestBox.innerHTML = errMsg;
+        if (topNewsBox) topNewsBox.innerHTML = errMsg;
+    }
+}
+
+document.addEventListener('DOMContentLoaded', loadSidebarArticlesFromHome);
 </script>
 </body>
 </html>
