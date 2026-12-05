@@ -815,6 +815,69 @@ body.dark-theme .sidebar-article-text p,
 body.dark-theme .sidebar-article-link a {
     color: #475569;
 }
+
+
+
+    .article-sidebar,
+.sidebar-box,
+#trendingSidebar,
+#latestSidebar,
+#topNewsSidebar,
+.sidebar-articles-list {
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+    overflow-x: visible !important;
+    overflow-y: visible !important;
+}
+
+    /* --- 16:9 ASPECT RATIO FOR ALL ARTICLE IMAGES --- */
+
+/* Main Movies Grid Card Images */
+.movie-card img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto; /* ఫిక్స్డ్ హైట్ తీసేసి 16:9 తో ఆటో మేనేజ్ చేస్తుంది */
+    object-fit: cover;
+    display: block;
+}
+
+/* Sidebar Link Images (Right Side Images) */
+.sidebar-article-link img {
+    width: 90px;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    object-fit: cover;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+/* Local Hidden Div to Grid Images (If styled directly) */
+.news-item img,
+.bigboss-card img,
+.top-side-article img,
+.entertainment-featured img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    object-fit: cover;
+}
+
+/* Mobile Adjustments for 16:9 Aspect Ratio */
+@media (max-width: 768px) {
+    .movie-card img {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        height: auto;
+    }
+
+    .sidebar-article-link img {
+        width: 80px;
+        aspect-ratio: 16 / 9;
+        height: auto;
+    }
+}
+    
 </style>
 <body>
 
