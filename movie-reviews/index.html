@@ -15,7 +15,7 @@
     <style>
         :root {
             --bg-color: #f3f5f7;
-            --header-bg: #ffffff;
+            --card-bg: #ffffff;
             --text-color: #111827;
             --muted-color: #4a5568;
             --border-color: #e5e7eb;
@@ -24,11 +24,11 @@
         }
 
         body.dark-theme {
-            --bg-color: #18181b;
-            --header-bg: #1e1e22;
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
             --text-color: #f3f4f6;
             --muted-color: #cbd5e1;
-            --border-color: #333338;
+            --border-color: #333333;
         }
 
         *, *::before, *::after {
@@ -68,7 +68,7 @@
         .bs-header {
             position: relative;
             width: 100%;
-            background: var(--header-bg);
+            background: var(--card-bg);
             border-bottom: 1px solid var(--border-color);
         }
 
@@ -143,7 +143,7 @@
 
         .bs-dark-btn {
             border: 1px solid var(--border-color);
-            background: var(--header-bg);
+            background: var(--card-bg);
             color: var(--text-color);
             border-radius: 5px;
             padding: 7px 10px;
@@ -222,6 +222,36 @@
             color: #fff;
         }
 
+        /* BREAKING NEWS */
+        .breaking {
+            width: min(1400px, 96%);
+            margin: 12px auto 0;
+            background: var(--card-bg);
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+
+        .breaking-title {
+            background: var(--accent-red);
+            color: #fff;
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: 900;
+            white-space: nowrap;
+        }
+
+        .breaking-text {
+            padding: 8px 15px;
+            font-size: 14px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: var(--text-color);
+        }
+
         /* MAIN LAYOUT */
         .page {
             max-width: 1320px;
@@ -245,7 +275,7 @@
         }
 
         .section-head {
-            margin-bottom: 14px;
+            margin-bottom: 12px;
             border-bottom: 2px solid var(--accent-red);
             padding-bottom: 6px;
         }
@@ -260,19 +290,9 @@
             margin: 0;
         }
 
-        body.dark-theme h1,
-        body.dark-theme h2,
-        body.dark-theme h3,
-        body.dark-theme h4,
-        body.dark-theme .section-head h2,
-        body.dark-theme .section-heading,
-        body.dark-theme .sidebar-title {
-            color: #f3f4f6;
-        }
-
         .sidebar-title {
             font-size: 16px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             padding-bottom: 6px;
             border-bottom: 2px solid var(--accent-red);
         }
@@ -284,29 +304,35 @@
             gap: 16px;
         }
 
-        /* NO WHITE BACKGROUND BOXES OR BORDERS ON ARTICLES */
+        /* ARTICLES - LIGHT SURFACE & DARK TEXT */
         .movie-card,
-        .sidebar-box,
-        .sidebar-article-item {
-            background: transparent !important;
-            background-color: transparent !important;
-            border: none !important;
-            box-shadow: none !important;
-            border-radius: 0 !important;
+        .sidebar-article-item,
+        .sidebar-box {
+            background-color: #ffffff;
+            color: #222222;
+            border: 1px solid #e6e8ec;
+            border-radius: 8px;
         }
 
         .movie-card {
             overflow: hidden;
             display: flex;
             flex-direction: column;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .movie-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
         }
 
         .movie-card-content {
-            padding: 8px 2px 0;
+            padding: 10px 12px;
         }
 
         .movie-card-content p,
-        .sidebar-article-text p {
+        .sidebar-article-text p,
+        .sidebar-article-link a {
             color: #222222;
             font-weight: 600;
             font-size: 14px;
@@ -314,19 +340,60 @@
             margin: 0;
         }
 
-        body.dark-theme .movie-card-content p,
-        body.dark-theme .sidebar-article-text p {
-            color: #e5e7eb;
-        }
-
         .movie-card-content p:hover,
-        .sidebar-article-text p:hover {
+        .sidebar-article-text p:hover,
+        .sidebar-article-link a:hover {
             color: #000000;
         }
 
-        body.dark-theme .movie-card-content p:hover,
-        body.dark-theme .sidebar-article-text p:hover {
-            color: #ffffff;
+        /* SIDEBAR */
+        .article-sidebar {
+            width: 310px;
+            max-width: 100%;
+            overflow: hidden !important;
+            overflow-y: hidden !important;
+            max-height: none !important;
+        }
+
+        .sidebar-box {
+            padding: 12px;
+            margin-bottom: 16px;
+            overflow: hidden !important;
+        }
+
+        .sidebar-box:last-child {
+            margin-bottom: 0;
+        }
+
+        .sidebar-articles-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            overflow: hidden !important;
+        }
+
+        .sidebar-article-item {
+            border: none !important;
+            background: transparent !important;
+            padding: 0;
+        }
+
+        .sidebar-article-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-bottom: 8px;
+            border: none !important;
+        }
+
+        .sidebar-article-text {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .sidebar-article-text p {
+            font-size: 13px;
         }
 
         /* 16:9 ASPECT RATIO FOR ALL ARTICLE IMAGES */
@@ -335,75 +402,15 @@
             aspect-ratio: 16 / 9;
             height: auto;
             object-fit: cover;
-            border-radius: 6px;
-        }
-
-        /* SIDEBAR - NO SCROLLBARS OR LINES */
-        .article-sidebar {
-            width: 310px;
-            max-width: 100%;
-            overflow: visible !important;
-            max-height: none !important;
-            scrollbar-width: none !important;
-            -ms-overflow-style: none !important;
-        }
-
-        .article-sidebar::-webkit-scrollbar {
-            display: none !important;
-            width: 0 !important;
-            height: 0 !important;
-        }
-
-        .sidebar-box {
-            padding: 0 !important;
-            margin-bottom: 20px !important;
-            overflow: visible !important;
-        }
-
-        .sidebar-box:last-child {
-            margin-bottom: 0 !important;
-        }
-
-        .sidebar-articles-list {
-            display: flex !important;
-            flex-direction: column !important;
-            gap: 14px !important;
-            overflow: visible !important;
-        }
-
-        .sidebar-article-item {
-            padding: 0 !important;
-        }
-
-        .sidebar-article-link {
-            display: flex !important;
-            align-items: stretch !important;
-            justify-content: space-between !important;
-            gap: 12px !important;
-            min-height: 75px !important;
-            padding: 0 !important;
-            border: none !important;
-        }
-
-        .sidebar-article-text {
-            flex: 1 !important;
-            min-width: 0 !important;
-            display: flex !important;
-            align-items: center !important;
-        }
-
-        .sidebar-article-text p {
-            font-size: 13.5px !important;
-            line-height: 1.45 !important;
         }
 
         .sidebar-article-link img {
-            width: 105px !important;
-            height: 100% !important;
-            min-height: 75px !important;
-            object-fit: cover !important;
-            border-radius: 5px !important;
-            flex-shrink: 0 !important;
+            width: 88px;
+            aspect-ratio: 16 / 9;
+            height: auto;
+            object-fit: cover;
+            border-radius: 4px;
+            flex-shrink: 0;
         }
 
         /* TABLET */
@@ -438,7 +445,7 @@
             }
 
             .movie-card-content {
-                padding: 6px 2px 0;
+                padding: 8px 10px;
             }
 
             .movie-card-content p {
@@ -446,18 +453,14 @@
                 line-height: 1.35;
             }
 
-            .sidebar-article-link {
-                min-height: 70px !important;
-                gap: 10px !important;
-            }
-
-            .sidebar-article-text p {
-                font-size: 13.5px !important;
-            }
-
             .sidebar-article-link img {
-                width: 95px !important;
-                min-height: 70px !important;
+                width: 78px;
+            }
+
+            .breaking {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
             }
         }
 
@@ -513,6 +516,191 @@
                 grid-template-columns: 1fr;
             }
         }
+
+
+
+       
+.sidebar-articles-list {
+    gap: 14px !important;
+}
+
+.sidebar-article-link {
+    padding: 6px 0 !important;
+    gap: 12px !important;
+    min-height: 64px;
+    align-items: center;
+}
+
+.sidebar-article-text p {
+    font-size: 13.5px !important;
+    line-height: 1.5 !important;
+}
+
+.sidebar-article-link img {
+    width: 98px !important;
+    aspect-ratio: 16 / 9 !important;
+    height: auto !important;
+    border-radius: 5px;
+}
+
+@media (max-width: 768px) {
+    .sidebar-articles-list {
+        gap: 14px !important;
+    }
+
+    .sidebar-article-link {
+        padding: 8px 0 !important;
+        min-height: 68px;
+    }
+
+    .sidebar-article-text p {
+        font-size: 13.5px !important;
+        line-height: 1.5 !important;
+    }
+
+    .sidebar-article-link img {
+        width: 92px !important;
+        aspect-ratio: 16 / 9 !important;
+        height: auto !important;
+    }
+}
+
+
+
+.sidebar-articles-list {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+}
+
+.sidebar-article-link {
+    display: flex !important;
+    align-items: stretch !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    min-height: 75px !important; 
+    padding: 0 !important;
+    border: none !important;
+}
+
+.sidebar-article-text {
+    flex: 1 !important;
+    min-width: 0 !important;
+    display: flex !important;
+    align-items: center !important; 
+}
+
+.sidebar-article-text p {
+    font-size: 14px !important;
+    line-height: 1.45 !important;
+    margin: 0 !important;
+    font-weight: 600 !important;
+}
+
+
+.sidebar-article-link img {
+    width: 105px !important; 
+    height: 100% !important; 
+    min-height: 75px !important;
+    object-fit: cover !important;
+    border-radius: 5px !important;
+    flex-shrink: 0 !important;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+    .sidebar-article-link {
+        min-height: 70px !important;
+        gap: 10px !important;
+    }
+
+    .sidebar-article-text p {
+        font-size: 13.5px !important;
+    }
+
+    .sidebar-article-link img {
+        width: 95px !important;
+        min-height: 70px !important;
+    }
+}
+.movie-card,
+.sidebar-box,
+.sidebar-article-item {
+    background-color: transparent !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+}
+.movie-card:hover {
+    transform: translateY(-2px);
+    box-shadow: none !important;
+    background: transparent !important;
+}
+
+
+.sidebar-box {
+    padding: 0 !important;
+    margin-bottom: 20px !important;
+}
+
+body.dark-theme .movie-card,
+body.dark-theme .sidebar-box,
+body.dark-theme .sidebar-article-item {
+    background-color: transparent !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+
+        /* MOBILE (max-width: 768px) — సైడ్‌బార్ ఆర్టికల్స్ పెద్ద సైజులో రావడానికి */
+@media (max-width: 768px) {
+    .article-sidebar {
+        width: 100% !important;
+    }
+
+    .sidebar-box {
+        margin-bottom: 24px !important;
+    }
+
+    .sidebar-title {
+        font-size: 18px !important;
+        margin-bottom: 14px !important;
+        padding-bottom: 8px !important;
+    }
+
+    .sidebar-articles-list {
+        gap: 18px !important;
+    }
+
+    .sidebar-article-link {
+        align-items: stretch !important;
+        gap: 14px !important;
+        min-height: 84px !important;
+        padding: 4px 0 !important;
+    }
+
+    .sidebar-article-text {
+        display: flex !important;
+        align-items: center !important;
+    }
+
+    .sidebar-article-text p {
+        font-size: 15px !important;
+        line-height: 1.5 !important;
+        font-weight: 600 !important;
+    }
+
+    .sidebar-article-link img {
+        width: 115px !important;
+        height: 100% !important;
+        min-height: 84px !important;
+        object-fit: cover !important;
+        border-radius: 6px !important;
+        flex-shrink: 0 !important;
+    }
+}
     </style>
 </head>
 
@@ -563,6 +751,8 @@
             <a href="/inter-national/">అంతర్జాతీయ వార్తలు</a>
         </nav>
     </header>
+
+   
 
     <!-- MAIN CONTENT -->
     <main class="page">
@@ -634,8 +824,7 @@
                 <p>O.M Movie Review: ధనుష్, మమ్ముట్టి, సాయి పల్లవి నటించిన O.M సినిమా ఎలా ఉంది?</p>
             </div>
         </article>
-
-        <article class="news-item post" data-url="/movie-reviews/ene-repeat-movie-review-vishwak-sen-tharun-bhascker-telugu-movie-story-rating-review-cast-crew-public-talk-box-office-bs-360-news.html">
+      <article class="news-item post" data-url="/movie-reviews/ene-repeat-movie-review-vishwak-sen-tharun-bhascker-telugu-movie-story-rating-review-cast-crew-public-talk-box-office-bs-360-news.html">
             <img src="/ene-repeat-movie-review.jpg" alt="ENE Repeat మూవీ రివ్యూ - విశ్వక్ సేన్, అభినవ్ గోమటం" loading="lazy">
             <div class="news-content">
                 <p>ENE Repeat Movie Review: విశ్వక్ సేన్, అభినవ్ గోమటం నటించిన సినిమా ఎలా ఉంది?</p>
@@ -808,9 +997,10 @@
                 boxEl.appendChild(listWrap);
             }
 
-            function syncSidebarItems() {
+            function trimSidebarToMainEnd() {
+                const mainCol = document.querySelector('.movies-main');
                 const sidebar = document.querySelector('.article-sidebar');
-                if (!sidebar) return;
+                if (!mainCol || !sidebar) return;
 
                 const sidebarBoxes = Array.from(sidebar.querySelectorAll('.sidebar-box'));
                 const sidebarItems = Array.from(sidebar.querySelectorAll('.sidebar-article-item'));
@@ -821,6 +1011,16 @@
                 sidebarItems.forEach((item) => {
                     item.style.display = '';
                 });
+
+                if (window.innerWidth <= 768) return;
+
+                const mainHeight = mainCol.offsetHeight;
+                if (!mainHeight) return;
+
+                for (let i = sidebarItems.length - 1; i >= 0; i--) {
+                    if (sidebar.offsetHeight <= mainHeight) break;
+                    sidebarItems[i].style.display = 'none';
+                }
 
                 sidebarBoxes.forEach((box) => {
                     const visibleItems = box.querySelectorAll('.sidebar-article-item:not([style*="display: none"])');
@@ -857,7 +1057,9 @@
                     fillSidebarBox(latestBox, latestNewsList.length ? latestNewsList : allHomeList);
                     fillSidebarBox(topNewsBox, topNewsList.length ? topNewsList : allHomeList);
 
-                    syncSidebarItems();
+                    trimSidebarToMainEnd();
+                    setTimeout(trimSidebarToMainEnd, 350);
+                    setTimeout(trimSidebarToMainEnd, 1000);
                 } catch (error) {
                     console.error('Error loading sidebar from homepage:', error);
                     const errMsg = '<p class="loading">వార్తలు లోడ్ కాలేదు.</p>';
@@ -887,12 +1089,20 @@
             renderMovieReviews();
             loadSidebarArticlesFromHome();
             initThemeToggle();
+
+            window.addEventListener('load', trimSidebarToMainEnd);
+            window.addEventListener('resize', trimSidebarToMainEnd);
+
+            const mainCol = document.querySelector('.movies-main');
+            if (mainCol && typeof ResizeObserver !== 'undefined') {
+                new ResizeObserver(trimSidebarToMainEnd).observe(mainCol);
+            }
         });
 
+
         function trimSidebarToMainEnd() {
-    const mainCol = document.querySelector('.movies-main');
     const sidebar = document.querySelector('.article-sidebar');
-    if (!mainCol || !sidebar) return;
+    if (!sidebar) return;
 
     const sidebarBoxes = Array.from(sidebar.querySelectorAll('.sidebar-box'));
     const sidebarItems = Array.from(sidebar.querySelectorAll('.sidebar-article-item'));
@@ -903,45 +1113,7 @@
     sidebarItems.forEach((item) => {
         item.style.display = '';
     });
-    if (window.innerWidth <= 768) return;
-
-    const mainHeight = mainCol.offsetHeight;
-    if (!mainHeight) return;
-ం
-    for (let i = sidebarItems.length - 1; i >= 0; i--) {
-        if (sidebar.offsetHeight <= mainHeight) break;
-        sidebarItems[i].style.display = 'none';
-    }
-
-    sidebarBoxes.forEach((box) => {
-        const visibleItems = box.querySelectorAll('.sidebar-article-item:not([style*="display: none"])');
-        if (visibleItems.length === 0) {
-            box.style.display = 'none';
-        }
-    });
 }
-
-function initSidebarEndSync() {
-    trimSidebarToMainEnd();
-
-    window.addEventListener('load', trimSidebarToMainEnd);
-    window.addEventListener('resize', trimSidebarToMainEnd);
-
-    const mainCol = document.querySelector('.movies-main');
-    if (mainCol && typeof ResizeObserver !== 'undefined') {
-        new ResizeObserver(trimSidebarToMainEnd).observe(mainCol);
-    }
-
-    setTimeout(trimSidebarToMainEnd, 350);
-    setTimeout(trimSidebarToMainEnd, 1000);
-}
-
-renderMovieReviews();
-loadSidebarArticlesFromHome().then(() => {
-    trimSidebarToMainEnd();
-});
-initThemeToggle();
-initSidebarEndSync();
     </script>
 </body>
 
