@@ -625,6 +625,39 @@
         min-height: 70px !important;
     }
 }
+        /* మెయిన్ మరియు సైడ్‌బార్ ఆర్టికల్స్ వైట్ బ్యాక్‌గ్రౌండ్ బాక్స్ & బోర్డర్స్ తీసివేయడం */
+.movie-card,
+.sidebar-box,
+.sidebar-article-item {
+    background-color: transparent !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+}
+
+/* హోవర్ చేసినప్పుడు కూడా బాక్స్/షాడో రాకుండా లాక్ చేయడం */
+.movie-card:hover {
+    transform: translateY(-2px);
+    box-shadow: none !important;
+    background: transparent !important;
+}
+
+/* సైడ్‌బార్ బాక్స్ ప్యాడింగ్ సవరణ */
+.sidebar-box {
+    padding: 0 !important;
+    margin-bottom: 20px !important;
+}
+
+/* డార్క్ థీమ్‌లో కూడా బాక్సులు రాకుండా టారే చేయడం */
+body.dark-theme .movie-card,
+body.dark-theme .sidebar-box,
+body.dark-theme .sidebar-article-item {
+    background-color: transparent !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
     </style>
 </head>
 
@@ -676,13 +709,7 @@
         </nav>
     </header>
 
-    <!-- BREAKING NEWS / TITLE SECTION -->
-    <div class="breaking">
-        <div class="breaking-title">సినిమా రివ్యూస్</div>
-        <div class="breaking-text">
-            తెలుగు సినిమా రివ్యూస్, కొత్త సినిమాల సమీక్షలు, హీరో హీరోయిన్ల నటన, సినిమా విశేషాలు...
-        </div>
-    </div>
+   
 
     <!-- MAIN CONTENT -->
     <main class="page">
