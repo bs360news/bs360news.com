@@ -1,406 +1,989 @@
-
 <!DOCTYPE html>
 <html lang="te">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ఎంటర్టైన్మెంట్ | Telugu Entertainment News | BS 360 NEWS</title>
+    <meta name="description" content="BS 360 NEWS ఎంటర్టైన్మెంట్ - తెలుగు సినిమా వార్తలు, హీరో హీరోయిన్ల అప్‌డేట్స్, OTT, టీవీ షోలు, బిగ్ బాస్ మరియు సినీ పరిశ్రమ తాజా విశేషాలు.">
+    <meta name="robots" content="index, follow, max-image-preview:large">
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="canonical" href="https://bs360news.com/entertainment/">
+    <link rel="icon" type="image/png" href="/dp.png.png">
+    <link rel="apple-touch-icon" href="/dp.png.png">
 
-<title>ఎంటర్టైన్మెంట్ | Telugu Entertainment News | BS 360 NEWS</title>
+    <style>
+        :root {
+            --bg-color: #f3f5f7;
+            --header-bg: #ffffff;
+            --text-color: #111827;
+            --muted-color: #4a5568;
+            --border-color: #e5e7eb;
+            --accent-red: #e50914;
+            --accent-blue: #0759a5;
+        }
 
-<meta name="description"
-content="BS 360 NEWS ఎంటర్టైన్మెంట్ - తెలుగు సినిమా వార్తలు, హీరో హీరోయిన్ల అప్‌డేట్స్, OTT, టీవీ షోలు, బిగ్ బాస్ మరియు సినీ పరిశ్రమ తాజా విశేషాలు.">
+        body.dark-theme {
+            --bg-color: #18181b;
+            --header-bg: #1e1e22;
+            --text-color: #f3f4f6;
+            --muted-color: #cbd5e1;
+            --border-color: #333338;
+        }
 
-<meta name="robots" content="index, follow, max-image-preview:large">
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
 
-<link rel="canonical" href="https://bs360news.com/entertainment/">
+        html {
+            scroll-behavior: smooth;
+        }
 
-<link rel="icon" type="image/png" href="/dp.png.png">
-<link rel="apple-touch-icon" href="/dp.png.png">
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-family: Arial, "Noto Sans Telugu", "Segoe UI", sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
 
-<link rel="stylesheet" href="/style.css?v=20261111">
+        img {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+        }
 
-<script src="/script.js?v=20261111" defer></script>
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
 
+        button {
+            font: inherit;
+        }
+
+        /* HEADER */
+        .bs-header {
+            position: relative;
+            width: 100%;
+            background: var(--header-bg);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .bs-header-top {
+            width: min(1400px, 96%);
+            min-height: 78px;
+            margin: 0 auto;
+            padding: 9px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .bs-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .bs-brand > a {
+            display: block;
+            flex: 0 0 auto;
+        }
+
+        .bs-logo {
+            width: 58px;
+            height: 58px;
+            object-fit: contain;
+        }
+
+        .bs-brand-name {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .bs-brand-title {
+            display: inline-flex;
+            align-items: center;
+            font-size: 27px;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            white-space: nowrap;
+        }
+
+        .brand-bs,
+        .brand-news {
+            color: var(--text-color);
+        }
+
+        .brand-360 {
+            color: #e60000;
+            margin-left: 3px;
+        }
+
+        .bs-tagline {
+            margin-top: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--muted-color);
+            letter-spacing: 0.5px;
+        }
+
+        .bs-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-shrink: 0;
+        }
+
+        .bs-dark-btn {
+            border: 1px solid var(--border-color);
+            background: var(--header-bg);
+            color: var(--text-color);
+            border-radius: 5px;
+            padding: 7px 10px;
+            cursor: pointer;
+            white-space: nowrap;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .bs-live {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            white-space: nowrap;
+            font-size: 13px;
+            font-weight: 900;
+            color: var(--text-color);
+        }
+
+        .bs-live-dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #e60000;
+            animation: livePulse 1.2s infinite;
+        }
+
+        @keyframes livePulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.35; }
+        }
+
+        /* NAVIGATION */
+        .bs-navigation {
+            display: flex;
+            align-items: center;
+            flex-wrap: nowrap;
+            gap: 8px;
+            width: 100%;
+            max-width: 100%;
+            padding: 6px 10px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            white-space: nowrap;
+            background: var(--accent-blue);
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-x: contain;
+            scroll-behavior: smooth;
+        }
+
+        .bs-navigation::-webkit-scrollbar {
+            display: none;
+        }
+
+        .bs-navigation a {
+            flex: 0 0 auto;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            padding: 6px 9px;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.3;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+        }
+
+        .bs-navigation a:hover,
+        .bs-navigation a.active {
+            background: #06477f;
+            border-bottom-color: #e60000;
+            color: #fff;
+        }
+
+        /* BREAKING NEWS */
+        .breaking {
+            width: min(1400px, 96%);
+            margin: 12px auto 0;
+            background: var(--header-bg);
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+
+        .breaking-title {
+            background: var(--accent-red);
+            color: #fff;
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: 900;
+            white-space: nowrap;
+        }
+
+        .breaking-text {
+            padding: 8px 15px;
+            font-size: 14px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: var(--text-color);
+        }
+
+        /* MAIN LAYOUT */
+        .page {
+            max-width: 1320px;
+            margin: 20px auto 35px;
+            padding: 0 12px;
+        }
+
+        .main-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 310px;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .movies-main {
+            min-width: 0;
+        }
+
+        .section {
+            margin-bottom: 24px;
+        }
+
+        .section-head {
+            margin-bottom: 14px;
+            border-bottom: 2px solid var(--accent-red);
+            padding-bottom: 6px;
+        }
+
+        /* HEADINGS - DARK / BLACK */
+        h1, h2, h3, h4,
+        .section-head h2,
+        .section-heading,
+        .sidebar-title {
+            color: #111111;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        body.dark-theme h1,
+        body.dark-theme h2,
+        body.dark-theme h3,
+        body.dark-theme h4,
+        body.dark-theme .section-head h2,
+        body.dark-theme .section-heading,
+        body.dark-theme .sidebar-title {
+            color: #f3f4f6;
+        }
+
+        .sidebar-title {
+            font-size: 16px;
+            margin-bottom: 12px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid var(--accent-red);
+        }
+
+        /* ARTICLES GRID (LAPTOP: 4 PER ROW) */
+        .movies-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        /* NO WHITE BACKGROUND BOXES OR BORDERS ON ARTICLES */
+        .movie-card,
+        .sidebar-box,
+        .sidebar-article-item {
+            background: transparent !important;
+            background-color: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            border-radius: 0 !important;
+        }
+
+        .movie-card {
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .movie-card-content {
+            padding: 8px 2px 0;
+        }
+
+        .movie-card-content p,
+        .sidebar-article-text p {
+            color: #222222;
+            font-weight: 600;
+            font-size: 14px;
+            line-height: 1.45;
+            margin: 0;
+        }
+
+        body.dark-theme .movie-card-content p,
+        body.dark-theme .sidebar-article-text p {
+            color: #e5e7eb;
+        }
+
+        .movie-card-content p:hover,
+        .sidebar-article-text p:hover {
+            color: #000000;
+        }
+
+        body.dark-theme .movie-card-content p:hover,
+        body.dark-theme .sidebar-article-text p:hover {
+            color: #ffffff;
+        }
+
+        /* 16:9 ASPECT RATIO FOR ALL ARTICLE IMAGES */
+        .movie-card img {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            height: auto;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        /* SIDEBAR - NO SCROLLBARS OR LINES */
+        .article-sidebar {
+            width: 310px;
+            max-width: 100%;
+            overflow: visible !important;
+            max-height: none !important;
+            scrollbar-width: none !important;
+            -ms-overflow-style: none !important;
+        }
+
+        .article-sidebar::-webkit-scrollbar {
+            display: none !important;
+            width: 0 !important;
+            height: 0 !important;
+        }
+
+        .sidebar-box {
+            padding: 0 !important;
+            margin-bottom: 20px !important;
+            overflow: visible !important;
+        }
+
+        .sidebar-box:last-child {
+            margin-bottom: 0 !important;
+        }
+
+        .sidebar-articles-list {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 14px !important;
+            overflow: visible !important;
+        }
+
+        .sidebar-article-item {
+            padding: 0 !important;
+        }
+
+        .sidebar-article-link {
+            display: flex !important;
+            align-items: stretch !important;
+            justify-content: space-between !important;
+            gap: 12px !important;
+            min-height: 75px !important;
+            padding: 0 !important;
+            border: none !important;
+        }
+
+        .sidebar-article-text {
+            flex: 1 !important;
+            min-width: 0 !important;
+            display: flex !important;
+            align-items: center !important;
+        }
+
+        .sidebar-article-text p {
+            font-size: 13.5px !important;
+            line-height: 1.45 !important;
+        }
+
+        .sidebar-article-link img {
+            width: 105px !important;
+            height: 100% !important;
+            min-height: 75px !important;
+            object-fit: cover !important;
+            border-radius: 5px !important;
+            flex-shrink: 0 !important;
+        }
+
+        /* TABLET */
+        @media (max-width: 1024px) {
+            .movies-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .main-layout {
+                grid-template-columns: minmax(0, 1fr) 260px;
+            }
+
+            .article-sidebar {
+                width: 260px;
+            }
+        }
+
+        /* MOBILE (2 ARTICLES PER ROW + SIDEBAR BELOW MAIN) */
+        @media (max-width: 768px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .article-sidebar {
+                width: 100% !important;
+            }
+
+            .movies-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+
+            .movie-card-content {
+                padding: 6px 2px 0;
+            }
+
+            .movie-card-content p {
+                font-size: 13px;
+                line-height: 1.35;
+            }
+
+            .sidebar-box {
+                margin-bottom: 24px !important;
+            }
+
+            .sidebar-title {
+                font-size: 18px !important;
+                margin-bottom: 14px !important;
+                padding-bottom: 8px !important;
+            }
+
+            .sidebar-articles-list {
+                gap: 18px !important;
+            }
+
+            .sidebar-article-link {
+                min-height: 84px !important;
+                gap: 14px !important;
+                padding: 4px 0 !important;
+            }
+
+            .sidebar-article-text p {
+                font-size: 15px !important;
+                line-height: 1.5 !important;
+            }
+
+            .sidebar-article-link img {
+                width: 115px !important;
+                min-height: 84px !important;
+            }
+
+            .breaking {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+            }
+        }
+
+        /* FOOTER */
+        .site-footer {
+            margin-top: 40px;
+            padding: 28px 16px 0;
+            background: #171717;
+            color: #fff;
+        }
+
+        .footer-inner {
+            max-width: 1320px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            padding-bottom: 24px;
+        }
+
+        .footer-column h3,
+        .footer-contact h3 {
+            margin: 0 0 12px;
+            font-size: 18px;
+            color: #ffffff;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 16px;
+        }
+
+        .footer-links a {
+            color: #eee;
+            font-size: 14px;
+        }
+
+        .footer-contact p {
+            margin: 6px 0;
+        }
+
+        .copyright {
+            padding: 14px 3%;
+            text-align: center;
+            border-top: 1px solid #444;
+            color: #ccc;
+            font-size: 13px;
+        }
+
+        @media (max-width: 640px) {
+            .footer-inner {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<!-- HEADER -->
-
-<header class="bs-header">
-
-    <div class="bs-header-top">
-
-        <div class="bs-brand">
-
-            <a href="/" aria-label="BS 360 NEWS Home">
-                <img src="/dp.png.png" alt="BS 360 NEWS" class="bs-logo">
-            </a>
-
-            <div class="bs-brand-name">
-
-                <a href="/" class="bs-brand-title">
-                    <span class="brand-bs">BS</span>
-                    <span class="brand-360">360</span>
-                    <span class="brand-news">NEWS</span>
+    <!-- HEADER -->
+    <header class="bs-header">
+        <div class="bs-header-top">
+            <div class="bs-brand">
+                <a href="/" aria-label="BS 360 NEWS Home">
+                    <img src="/dp.png.png" alt="BS 360 NEWS" class="bs-logo">
                 </a>
-
-                <span class="bs-tagline">Fast | Fair | Fearless</span>
-
-            </div>
-
-        </div>
-
-        <div class="bs-header-actions">
-
-            <button type="button" id="themeToggle" class="bs-dark-btn">
-                🌙 Dark
-            </button>
-
-            <div class="bs-live">
-                <span class="bs-live-dot"></span>
-                LIVE
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <!-- NAVIGATION -->
-
-    <nav class="bs-navigation" aria-label="ప్రధాన నావిగేషన్">
-
-        <a href="/">
-            <span>⌂</span>
-            <span>హోమ్</span>
-        </a>
-
-        <a href="/latest-news/">తాజా వార్తలు</a>
-
-        <a href="/entertainment/" class="active">ఎంటర్టైన్మెంట్</a>
-
-        <a href="/sports/">స్పోర్ట్స్</a>
-
-        <a href="/andhra-pradesh/">ఆంధ్రప్రదేశ్</a>
-
-        <a href="/telangana/">తెలంగాణ</a>
-
-        <a href="/business/">బిజినెస్</a>
-
-        <a href="/movie-reviews/">మూవీ రివ్యూస్</a>
-
-        <a href="/national/">జాతీయ వార్తలు</a>
-
-        <a href="/inter-national/">అంతర్జాతీయ వార్తలు</a>
-
-    </nav>
-
-</header>
-
-
-<!-- BREAKING NEWS -->
-
-<div class="breaking">
-
-    <div class="breaking-title"> ఎంటర్టైన్మెంట్ వార్తలు </div>
-
-    <div class="breaking-text">
-        తెలుగు సినిమా వార్తలు, బిగ్ బాస్, OTT, హీరో హీరోయిన్ల అప్‌డేట్స్ మరియు సినీ విశేషాలు...
-    </div>
-
-</div>
-
-<!-- MAIN CONTENT -->
-<main class="page">
-
-    
-
-    <div class="main-layout">
-
-        <div class="movies-main">
-
-            <section class="section">
-
-                <div class="section-head">
-                    <h2>
-                       
-                    </h2>
-                </div>
-
-                <div id="moviesGrid" class="movies-grid">
-
-                    <div class="loading">
-                        ఎంటర్టైన్మెంట్ వార్తలు లోడ్ అవుతున్నాయి...
-                    </div>
-
-                </div>
-
-            </section>
-
-        </div>
-
-        <!-- SIDEBAR -->
-        <aside class="article-sidebar">
-
-            <div class="sidebar-box">
-                <div class="sidebar-title">ట్రెండింగ్ వార్తలు</div>
-                <div id="trendingSidebar">
-                    <p class="loading">వార్తలు లోడ్ అవుతున్నాయి...</p>
+                <div class="bs-brand-name">
+                    <a href="/" class="bs-brand-title">
+                        <span class="brand-bs">BS</span>
+                        <span class="brand-360">360</span>
+                        <span class="brand-news">NEWS</span>
+                    </a>
+                    <span class="bs-tagline">Fast | Fair | Fearless</span>
                 </div>
             </div>
 
-            <div class="sidebar-box">
-                <div class="sidebar-title">తాజా వార్తలు</div>
-                <div id="latestSidebar">
-                    <p class="loading">వార్తలు లోడ్ అవుతున్నాయి...</p>
+            <div class="bs-header-actions">
+                <button type="button" id="themeToggle" class="bs-dark-btn">
+                    🌙 Dark
+                </button>
+                <div class="bs-live">
+                    <span class="bs-live-dot"></span>
+                    LIVE
+                </div>
+            </div>
+        </div>
+
+        <!-- NAVIGATION -->
+        <nav class="bs-navigation" aria-label="ప్రధాన నావిగేషన్">
+            <a href="/">
+                <span>⌂</span>
+                <span>హోమ్</span>
+            </a>
+            <a href="/latest-news/">తాజా వార్తలు</a>
+            <a href="/entertainment/" class="active">ఎంటర్టైన్మెంట్</a>
+            <a href="/sports/">స్పోర్ట్స్</a>
+            <a href="/andhra-pradesh/">ఆంధ్రప్రదేశ్</a>
+            <a href="/telangana/">తెలంగాణ</a>
+            <a href="/business/">బిజినెస్</a>
+            <a href="/movie-reviews/">మూవీ రివ్యూస్</a>
+            <a href="/national/">జాతీయ వార్తలు</a>
+            <a href="/inter-national/">అంతర్జాతీయ వార్తలు</a>
+        </nav>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="page">
+        <div class="main-layout">
+            <div class="movies-main">
+                <section class="section">
+                    <div class="section-head">
+                        <h2>ఎంటర్టైన్మెంట్ వార్తలు</h2>
+                    </div>
+
+                    <div id="moviesGrid" class="movies-grid">
+                        <div class="loading">ఎంటర్టైన్మెంట్ వార్తలు లోడ్ అవుతున్నాయి...</div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- SIDEBAR -->
+            <aside class="article-sidebar">
+                <div class="sidebar-box">
+                    <div class="sidebar-title">ట్రెండింగ్ వార్తలు</div>
+                    <div id="trendingSidebar">
+                        <p class="loading">వార్తలు లోడ్ అవుతున్నాయి...</p>
+                    </div>
+                </div>
+
+                <div class="sidebar-box">
+                    <div class="sidebar-title">తాజా వార్తలు</div>
+                    <div id="latestSidebar">
+                        <p class="loading">వార్తలు లోడ్ అవుతున్నాయి...</p>
+                    </div>
+                </div>
+
+                <div class="sidebar-box">
+                    <div class="sidebar-title">టాప్ వార్తలు</div>
+                    <div id="topNewsSidebar">
+                        <p class="loading">వార్తలు లోడ్ అవుతున్నాయి...</p>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- LOCAL ENTERTAINMENT ARTICLES SOURCE -->
+    <div id="localMovieReviewsSource" hidden>
+        <article class="news-item post" data-url="/entertainment/samantha-raj-nidimoru-baby-boy-dev-nidimoru-birth-news-november-19-2026-telugu-latest-celebrity-entertainment-bs-360-news.html">
+            <img src="/samantha-baby-boy-dev-nidimoru.jpg" alt="సమంతకు మగబిడ్డ జననం.. రాజ్ నిడిమోరుతో సమంత" loading="lazy">
+            <div class="news-content">
+                <p>సమంత ఇంట్లోకి కొత్త అతిథి.. పండంటి మగబిడ్డకు జన్మనిచ్చిన స్టార్ హీరోయిన్!</p>
+            </div>
+        </article>
+
+        <article class="news-item post" data-url="/entertainment/surya-scene-movie-9th-day-box-office-collections-127-crore-india-net-worldwide-total-earnings-tamil-hero-surya-latest-cinema-news-bs360news.html">
+            <img src="/surya-scene-movie-9th-day-collections.jpg" alt="సూర్య ‘సీన్’ మూవీకి భారీ వసూళ్లు.. తొమ్మిదో రోజు రూ.9.50 కోట్లు" loading="lazy">
+            <div class="news-content">
+                <p>సూర్య ‘సీన్’ మూవీకి భారీ వసూళ్లు.. తొమ్మిదో రోజు రూ.9.50 కోట్లు</p>
+            </div>
+        </article>
+
+        <article class="news-item post" data-url="/fahadh-faasil-dont-trouble-the-trouble/">
+            <img src="/fahadh-faasil-dont-trouble-the-trouble.png" alt="యువ టీమ్‌తో ఫహాద్ ఫాజిల్.." loading="lazy">
+            <div class="news-content">
+                <p>యువ టీమ్‌తో ఫహాద్ ఫాజిల్..</p>
+            </div>
+        </article>
+
+        <article class="news-item post" data-url="/master-bharath-venky-child-artist-doctor/">
+            <img src="/master-bharath-venky-child-artist-doctor.png" alt="తల్లి చివరి కోరిక కోసం సినిమాలకు గుడ్‌బై.. డాక్టర్‌గా మారిన వెంకీ చైల్డ్ ఆర్టిస్ట్ భరత్" loading="lazy">
+            <div class="news-content">
+                <p>తల్లి చివరి కోరిక కోసం సినిమాలకు గుడ్‌బై.. డాక్టర్‌గా మారిన ‘వెంకీ’ చైల్డ్ ఆర్టిస్ట్ భరత్!</p>
+            </div>
+        </article>
+
+        <article class="news-item post" data-url="/rajamouli-suriya-combination-update/">
+            <img src="/rajamouli-suriya-combination-update.png" alt="సూర్యతో రాజమౌళి సినిమా ఎప్పుడు? ఒక్క మాటతో ఆసక్తి పెంచిన జక్కన్న" loading="lazy">
+            <div class="news-content">
+                <p>సూర్యతో రాజమౌళి సినిమా ఎప్పుడు? ఒక్క మాటతో ఆసక్తి పెంచిన జక్కన్న</p>
+            </div>
+        </article>
+
+        <article class="news-item post" data-url="/venkatesh-aadarsha-kutumbam-press-meet/">
+            <img src="/venkatesh-aadarsha-kutumbam-press-meet..png" alt="20 ఏళ్ల తర్వాత త్రివిక్రమ్‌తో వెంకటేష్.. ‘పెళ్లికాని ప్రసాద్’ కాలం పోయింది" loading="lazy">
+            <div class="news-content">
+                <p>20 ఏళ్ల తర్వాత త్రివిక్రమ్‌తో వెంకటేష్.. ‘పెళ్లికాని ప్రసాద్’ కాలం పోయింది</p>
+            </div>
+        </article>
+
+        <article class="news-item post" data-url="/ktr-the-paradise-review/">
+            <img src="/ktr-the-paradise-review.png" alt="కేటీఆర్ ‘ది ప్యారడైజ్’పై స్పందన.. నాని నటన, శ్రీకాంత్ ఓదెలపై ప్రశంసలు" loading="lazy">
+            <div class="news-content">
+                <p>కేటీఆర్ ‘ది ప్యారడైజ్’పై స్పందన.. నాని నటన, శ్రీకాంత్ ఓదెలపై ప్రశంసలు</p>
+            </div>
+        </article>
+
+        <article class="news-item post" data-url="/entertainment/ramayana-first-week-500-crore-worldwide-box-office-collection-records-2026.html">
+            <img src="/ramayana-500-crore-box-office-records.jpg" alt="ఒక్క వారంలోనే రూ.500 కోట్లు దాటిన రామాయణ సినిమా" loading="lazy">
+            <div class="news-content">
+                <p>ఒక్క వారంలోనే రూ.500 కోట్ల మార్క్ దాటిన ‘రామాయణ’.. బాక్సాఫీస్ వద్ద రికార్డుల వేట</p>
+            </div>
+        </article>
+
+        <article class="news-item post" data-url="/entertainment/vishwak-sen-cult-ott-release-date-streaming-platform-details-movie-update-latest-telugu-cinema-news-ott-release-2026.html">
+            <img src="/vishwak-sen-cult-ott-release-date.jpg" alt="ఓటీటీలోకి విశ్వక్ సేన్ కల్ట్ సినిమా స్ట్రీమింగ్ అప్డేట్" loading="lazy">
+            <div class="news-content">
+                <p>ఓటీటీలోకి విశ్వక్ సేన్ ‘కల్ట్’.. స్ట్రీమింగ్ డేట్ కోసం ఎదురుచూస్తున్న ఫ్యాన్స్!</p>
+            </div>
+        </article>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-column">
+                <h3>ముఖ్యమైన లింకులు</h3>
+                <div class="footer-links">
+                    <a href="/advertise.html">Advertise With Us</a>
+                    <a href="/about.html">About Us</a>
+                    <a href="/contact.html">Contact Us</a>
+                    <a href="/Privacy%20Policy.html">Privacy Policy</a>
+                    <a href="/disclaimer.html">Disclaimer</a>
+                    <a href="/terms.html">Terms &amp; Conditions</a>
                 </div>
             </div>
 
-            <div class="sidebar-box">
-                <div class="sidebar-title">టాప్ వార్తలు</div>
-                <div id="topNewsSidebar">
-                    <p class="loading">వార్తలు లోడ్ అవుతున్నాయి...</p>
-                </div>
+            <div class="footer-contact">
+                <h3>Contact</h3>
+                <p>newsb386@gmail.com</p>
+                <p>Follow us for latest updates.</p>
             </div>
-
-        </aside>
-
-    </div>
-
-</main>
-
-
-
-
-<!-- LOCAL ENTERTAINMENT ARTICLES SOURCE -->
-<div id="localMovieReviewsSource" hidden>
-
-    <!-- ఇక్కడ ఎంటర్టైన్మెంట్ ఆర్టికల్స్ జోడించవచ్చు -->
-
-              <article class="news-item post"
-    data-url="/entertainment/samantha-raj-nidimoru-baby-boy-dev-nidimoru-birth-news-november-19-2026-telugu-latest-celebrity-entertainment-bs-360-news.html">
-
-    <img
-        src="/samantha-baby-boy-dev-nidimoru.jpg"
-        alt="సమంతకు మగబిడ్డ జననం.. రాజ్ నిడిమోరుతో సమంత"
-        loading="lazy"
-    >
-
-    <div class="news-content">
-
-        <p>
-            సమంత ఇంట్లోకి కొత్త అతిథి.. పండంటి మగబిడ్డకు జన్మనిచ్చిన స్టార్ హీరోయిన్!
-        </p>
-
-    </div>
-
-</article>
-<article class="news-item post"
-    data-url="/entertainment/surya-scene-movie-9th-day-box-office-collections-127-crore-india-net-worldwide-total-earnings-tamil-hero-surya-latest-cinema-news-bs360news.html">
-
-    <img
-        src="/surya-scene-movie-9th-day-collections.jpg"
-        alt="సూర్య ‘సీన్’ మూవీకి భారీ వసూళ్లు.. తొమ్మిదో రోజు రూ.9.50 కోట్లు"
-        loading="lazy"
-    >
-
-    <div class="news-content">
-
-        <p>
-            సూర్య ‘సీన్’ మూవీకి భారీ వసూళ్లు.. తొమ్మిదో రోజు రూ.9.50 కోట్లు
-        </p>
-
-    </div>
-
-</article>
-
-
-
-                <article class="news-item post" data-url="/fahadh-faasil-dont-trouble-the-trouble/">
-
-                    <img
-                        src="/fahadh-faasil-dont-trouble-the-trouble.png"
-                        alt="యువ టీమ్‌తో ఫహాద్ ఫాజిల్.."
-                    >
-
-                    <div class="news-content">
-
-                        <p>
-                            యువ టీమ్‌తో ఫహాద్ ఫాజిల్..
-                        </p>
-
-                    </div>
-
-                </article>
-
-
-                <article class="news-item post" data-url="/master-bharath-venky-child-artist-doctor/">
-
-                    <img
-                        src="/master-bharath-venky-child-artist-doctor.png"
-                        alt="తల్లి చివరి కోరిక కోసం సినిమాలకు గుడ్‌బై.. డాక్టర్‌గా మారిన వెంకీ చైల్డ్ ఆర్టిస్ట్ భరత్"
-                    >
-
-                    <div class="news-content">
-
-                        <p>
-                            తల్లి చివరి కోరిక కోసం సినిమాలకు గుడ్‌బై.. డాక్టర్‌గా మారిన ‘వెంకీ’ చైల్డ్ ఆర్టిస్ట్ భరత్!
-                        </p>
-
-                    </div>
-
-                </article>
-
-
-                <article class="news-item post" data-url="/rajamouli-suriya-combination-update/">
-
-                    <img
-                        src="/rajamouli-suriya-combination-update.png"
-                        alt="సూర్యతో రాజమౌళి సినిమా ఎప్పుడు? ఒక్క మాటతో ఆసక్తి పెంచిన జక్కన్న"
-                    >
-
-                    <div class="news-content">
-
-                        <p>
-                            సూర్యతో రాజమౌళి సినిమా ఎప్పుడు? ఒక్క మాటతో ఆసక్తి పెంచిన జక్కన్న
-                        </p>
-
-                    </div>
-
-                </article>
-
-
-                <article class="news-item post" data-url="/venkatesh-aadarsha-kutumbam-press-meet/">
-
-                    <img
-                        src="/venkatesh-aadarsha-kutumbam-press-meet..png"
-                        alt="20 ఏళ్ల తర్వాత త్రివిక్రమ్‌తో వెంకటేష్.. ‘పెళ్లికాని ప్రసాద్’ కాలం పోయింది"
-                    >
-
-                    <div class="news-content">
-
-                        <p>
-                            20 ఏళ్ల తర్వాత త్రివిక్రమ్‌తో వెంకటేష్.. ‘పెళ్లికాని ప్రసాద్’ కాలం పోయింది
-                        </p>
-
-                    </div>
-
-                </article>
-
-
-
-                <article class="news-item post" data-url="/ktr-the-paradise-review/">
-
-                    <img
-                        src="/ktr-the-paradise-review.png"
-                        alt="కేటీఆర్ ‘ది ప్యారడైజ్’పై స్పందన.. నాని నటన, శ్రీకాంత్ ఓదెలపై ప్రశంసలు"
-                    >
-
-                    <div class="news-content">
-
-                        <p>
-                            కేటీఆర్ ‘ది ప్యారడైజ్’పై స్పందన.. నాని నటన, శ్రీకాంత్ ఓదెలపై ప్రశంసలు
-                        </p>
-
-                    </div>
-
-                </article>
-
-<article class="news-item post"
-    data-url="/entertainment/ramayana-first-week-500-crore-worldwide-box-office-collection-records-2026.html">
-
-    <img
-        src="/ramayana-500-crore-box-office-records.jpg"
-        alt="ఒక్క వారంలోనే రూ.500 కోట్లు దాటిన రామాయణ సినిమా"
-        loading="lazy"
-    >
-
-    <div class="news-content">
-
-        <p>
-            ఒక్క వారంలోనే రూ.500 కోట్ల మార్క్ దాటిన ‘రామాయణ’.. బాక్సాఫీస్ వద్ద రికార్డుల వేట
-        </p>
-
-    </div>
-
-</article>
-
-
-<article class="news-item post" data-url="/entertainment/vishwak-sen-cult-ott-release-date-streaming-platform-details-movie-update-latest-telugu-cinema-news-ott-release-2026.html">
-
-    <img
-        src="/vishwak-sen-cult-ott-release-date.jpg"
-        alt="ఓటీటీలోకి విశ్వక్ సేన్ కల్ట్ సినిమా స్ట్రీమింగ్ అప్డేట్"
-    >
-
-    <div class="news-content">
-
-        <p>
-            ఓటీటీలోకి విశ్వక్ సేన్ ‘కల్ట్’.. స్ట్రీమింగ్ డేట్ కోసం ఎదురుచూస్తున్న ఫ్యాన్స్!
-        </p>
-
-    </div>
-
-</article>
-
-
-</div>
-
-
-<!-- FOOTER -->
-
-<footer class="site-footer">
-
-    <div class="footer-inner">
-
-        <div class="footer-column">
-
-            <h3>ముఖ్యమైన లింకులు</h3>
-
-            <div class="footer-links">
-
-                <a href="/advertise.html">Advertise With Us</a>
-
-                <a href="/about.html">About Us</a>
-
-                <a href="/contact.html">Contact Us</a>
-
-                <a href="/Privacy%20Policy.html">Privacy Policy</a>
-
-                <a href="/disclaimer.html">Disclaimer</a>
-
-                <a href="/terms.html">Terms &amp; Conditions</a>
-
-            </div>
-
         </div>
 
-
-        <div class="footer-contact">
-
-            <h3>Contact</h3>
-
-            <p>newsb386@gmail.com</p>
-
-            <p>Follow us for latest updates.</p>
-
+        <div class="copyright">
+            © 2026 BS 360 NEWS. All Rights Reserved.
         </div>
+    </footer>
 
-    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sourceDiv = document.getElementById('localMovieReviewsSource');
+            const moviesGrid = document.getElementById('moviesGrid');
 
+            function renderMainArticles() {
+                if (!sourceDiv || !moviesGrid) return;
 
-    <div class="copyright">
+                const articles = sourceDiv.querySelectorAll('article.news-item');
+                if (!articles.length) {
+                    moviesGrid.innerHTML = '<p class="loading">వార్తలు అందుబాటులో లేవు.</p>';
+                    return;
+                }
 
-        © 2026 BS 360 NEWS. All Rights Reserved.
+                const fragment = document.createDocumentFragment();
 
-    </div>
+                articles.forEach((article) => {
+                    const url = article.getAttribute('data-url') || '#';
+                    const imgTag = article.querySelector('img');
+                    const imgSrc = imgTag ? (imgTag.getAttribute('src') || '') : '';
+                    const imgAlt = imgTag ? (imgTag.getAttribute('alt') || 'వార్త') : 'వార్త';
+                    const textEl = article.querySelector('.news-content p');
+                    const titleText = textEl ? textEl.textContent.replace(/\s+/g, ' ').trim() : '';
 
-</footer>
+                    const card = document.createElement('article');
+                    card.className = 'movie-card';
 
+                    const link = document.createElement('a');
+                    link.href = url;
+
+                    if (imgSrc) {
+                        const img = document.createElement('img');
+                        img.src = imgSrc;
+                        img.alt = imgAlt;
+                        img.loading = 'lazy';
+                        link.appendChild(img);
+                    }
+
+                    const contentDiv = document.createElement('div');
+                    contentDiv.className = 'movie-card-content';
+
+                    const p = document.createElement('p');
+                    p.textContent = titleText;
+
+                    contentDiv.appendChild(p);
+                    link.appendChild(contentDiv);
+                    card.appendChild(link);
+                    fragment.appendChild(card);
+                });
+
+                moviesGrid.innerHTML = '';
+                moviesGrid.appendChild(fragment);
+            }
+
+            function parseArticlesFromDoc(doc, scopeSelector) {
+                const root = scopeSelector ? doc.querySelector(scopeSelector) : doc.querySelector('main');
+                if (!root) return [];
+
+                const list = [];
+                const seen = new Set();
+
+                root.querySelectorAll('article').forEach((art) => {
+                    const linkEl = art.querySelector('a[href]');
+                    const url = art.getAttribute('data-url') || (linkEl ? linkEl.getAttribute('href') : '');
+
+                    const titleEl =
+                        art.querySelector('.news-content p a') ||
+                        art.querySelector('.news-content p') ||
+                        art.querySelector('.news-content h3 a') ||
+                        art.querySelector('.news-content h3') ||
+                        art.querySelector('h3 a') ||
+                        art.querySelector('h3') ||
+                        linkEl;
+
+                    const title = titleEl ? titleEl.textContent.replace(/\s+/g, ' ').trim() : '';
+                    const imgEl = art.querySelector('img');
+                    const imgSrc = imgEl ? (imgEl.getAttribute('src') || '') : '';
+                    const imgAlt = imgEl ? (imgEl.getAttribute('alt') || title) : title;
+
+                    if (url && title && !seen.has(url)) {
+                        seen.add(url);
+                        list.push({ url, title, imgSrc, imgAlt });
+                    }
+                });
+
+                return list;
+            }
+
+            function fillSidebarBox(boxEl, items) {
+                if (!boxEl) return;
+
+                if (!items || !items.length) {
+                    boxEl.innerHTML = '<p class="loading">వార్తలు లేవు.</p>';
+                    return;
+                }
+
+                const listWrap = document.createElement('div');
+                listWrap.className = 'sidebar-articles-list';
+
+                items.forEach((item) => {
+                    const row = document.createElement('div');
+                    row.className = 'sidebar-article-item';
+
+                    const a = document.createElement('a');
+                    a.href = item.url;
+                    a.className = 'sidebar-article-link';
+
+                    const textBox = document.createElement('div');
+                    textBox.className = 'sidebar-article-text';
+
+                    const p = document.createElement('p');
+                    p.textContent = item.title;
+                    textBox.appendChild(p);
+                    a.appendChild(textBox);
+
+                    if (item.imgSrc) {
+                        const img = document.createElement('img');
+                        img.src = item.imgSrc;
+                        img.alt = item.imgAlt;
+                        img.loading = 'lazy';
+                        a.appendChild(img);
+                    }
+
+                    row.appendChild(a);
+                    listWrap.appendChild(row);
+                });
+
+                boxEl.innerHTML = '';
+                boxEl.appendChild(listWrap);
+            }
+
+            function trimSidebarToMainEnd() {
+                const mainCol = document.querySelector('.movies-main');
+                const sidebar = document.querySelector('.article-sidebar');
+                if (!mainCol || !sidebar) return;
+
+                const sidebarBoxes = Array.from(sidebar.querySelectorAll('.sidebar-box'));
+                const sidebarItems = Array.from(sidebar.querySelectorAll('.sidebar-article-item'));
+
+                sidebarBoxes.forEach((box) => {
+                    box.style.display = '';
+                });
+                sidebarItems.forEach((item) => {
+                    item.style.display = '';
+                });
+
+                if (window.innerWidth <= 768) return;
+
+                const mainHeight = mainCol.offsetHeight;
+                if (!mainHeight) return;
+
+                for (let i = sidebarItems.length - 1; i >= 0; i--) {
+                    if (sidebar.offsetHeight <= mainHeight) break;
+                    sidebarItems[i].style.display = 'none';
+                }
+
+                sidebarBoxes.forEach((box) => {
+                    const visibleItems = box.querySelectorAll('.sidebar-article-item:not([style*="display: none"])');
+                    if (visibleItems.length === 0) {
+                        box.style.display = 'none';
+                    }
+                });
+            }
+
+            async function loadSidebarArticlesFromHome() {
+                const trendingBox = document.getElementById('trendingSidebar');
+                const latestBox = document.getElementById('latestSidebar');
+                const topNewsBox = document.getElementById('topNewsSidebar');
+
+                if (!trendingBox && !latestBox && !topNewsBox) return;
+
+                try {
+                    let res = await fetch('/index.html', { cache: 'no-store' });
+                    if (!res.ok) {
+                        res = await fetch('/', { cache: 'no-store' });
+                    }
+                    if (!res.ok) throw new Error('Homepage fetch failed');
+
+                    const html = await res.text();
+                    const parser = new DOMParser();
+                    const doc = parser.parseFromString(html, 'text/html');
+
+                    const allHomeList = parseArticlesFromDoc(doc, null);
+                    const topNewsList = parseArticlesFromDoc(doc, '#topNewsSource');
+                    const latestNewsList = parseArticlesFromDoc(doc, '#latestSection');
+                    const trendingNewsList = parseArticlesFromDoc(doc, '#trendingSidebar');
+
+                    fillSidebarBox(trendingBox, trendingNewsList.length ? trendingNewsList : allHomeList);
+                    fillSidebarBox(latestBox, latestNewsList.length ? latestNewsList : allHomeList);
+                    fillSidebarBox(topNewsBox, topNewsList.length ? topNewsList : allHomeList);
+
+                    trimSidebarToMainEnd();
+                    setTimeout(trimSidebarToMainEnd, 350);
+                    setTimeout(trimSidebarToMainEnd, 1000);
+                } catch (error) {
+                    console.error('Error loading sidebar from homepage:', error);
+                    const errMsg = '<p class="loading">వార్తలు లోడ్ కాలేదు.</p>';
+                    if (trendingBox) trendingBox.innerHTML = errMsg;
+                    if (latestBox) latestBox.innerHTML = errMsg;
+                    if (topNewsBox) topNewsBox.innerHTML = errMsg;
+                }
+            }
+
+            function initThemeToggle() {
+                const btn = document.getElementById('themeToggle');
+                if (!btn) return;
+
+                if (localStorage.getItem('bs360_theme') === 'dark') {
+                    document.body.classList.add('dark-theme');
+                    btn.innerText = '☀️ Light';
+                }
+
+                btn.addEventListener('click', () => {
+                    document.body.classList.toggle('dark-theme');
+                    const isDark = document.body.classList.contains('dark-theme');
+                    btn.innerText = isDark ? '☀️ Light' : '🌙 Dark';
+                    localStorage.setItem('bs360_theme', isDark ? 'dark' : 'light');
+                });
+            }
+
+            renderMainArticles();
+            loadSidebarArticlesFromHome();
+            initThemeToggle();
+
+            window.addEventListener('load', trimSidebarToMainEnd);
+            window.addEventListener('resize', trimSidebarToMainEnd);
+
+            const mainCol = document.querySelector('.movies-main');
+            if (mainCol && typeof ResizeObserver !== 'undefined') {
+                new ResizeObserver(trimSidebarToMainEnd).observe(mainCol);
+            }
+        });
+    </script>
 </body>
 
 </html>
-
