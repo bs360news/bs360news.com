@@ -1,1860 +1,976 @@
-
 <!DOCTYPE html>
 <html lang="te">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title> బిజినెస్ వార్తలు | BS 360 NEWS</title>
-<meta name="description" content="BS 360 NEWS బిజినెస్ వార్తలు - భారత ఆర్థిక వ్యవస్థ, స్టాక్ మార్కెట్, బంగారం ధరలు, బ్యాంకింగ్, వ్యాపార రంగ తాజా వార్తలు.">
-<meta name="robots" content="index, follow, max-image-preview:large">
-
-<link rel="canonical" href="https://bs360news.com/business/">
-<link rel="icon" type="image/png" sizes="32x32"
-      href="https://bs360news.com/dp.png.png?v=2">
-
-<link rel="icon" type="image/png" sizes="192x192"
-      href="https://bs360news.com/dp.png.png?v=2">
-
-<link rel="apple-touch-icon"
-      href="https://bs360news.com/dp.png.png?v=2">
-<!-- Homepage Common CSS -->
-<link rel="stylesheet" href="/style.css?v=20261111">
-
-<!-- Homepage Common JavaScript -->
-<script src="/script.js?v=20261111" defer></script>
-<style>
-
-
-/* BUSINESS NEWS: MOBILE TEXT LEFT, IMAGE RIGHT */
-@media (max-width: 600px) {
-
-    #businessGrid {
-        display: grid !important;
-        grid-template-columns: 1fr !important;
-        gap: 0 !important;
-        width: 100% !important;
-    }
-
-    #businessGrid .business-card {
-        display: flex !important;
-        flex-direction: row !important;
-        align-items: center !important;
-        width: 100% !important;
-        min-width: 0 !important;
-        min-height: 95px !important;
-        padding: 9px 0 !important;
-        margin: 0 !important;
-        border: none !important;
-        border-bottom: 1px solid #e5e7eb !important;
-        border-radius: 0 !important;
-        background: #fff !important;
-        box-shadow: none !important;
-        transform: none !important;
-    }
-
-    #businessGrid .business-card img {
-        order: 2 !important;
-        display: block !important;
-        width: 105px !important;
-        min-width: 105px !important;
-        max-width: 105px !important;
-        height: 70px !important;
-        aspect-ratio: auto !important;
-        object-fit: cover !important;
-        margin: 0 0 0 10px !important;
-        border-radius: 5px !important;
-        flex-shrink: 0 !important;
-    }
-
-    #businessGrid .business-card-content {
-        order: 1 !important;
-        flex: 1 1 auto !important;
-        min-width: 0 !important;
-        padding: 0 !important;
-        margin: 0 !important;
-        background: transparent !important;
-    }
-
-    #businessGrid .business-card-title {
-        margin: 0 !important;
-        padding: 0 !important;
-        font-size: 13px !important;
-        line-height: 1.5 !important;
-        font-weight: 400 !important;
-        color: #111827 !important;
-        display: -webkit-box !important;
-        -webkit-line-clamp: 4 !important;
-        -webkit-box-orient: vertical !important;
-        overflow: hidden !important;
-    }
-}
-
-    /* NAVIGATION SIZE REDUCE */
-.bs-navigation {
-    gap: 8px !important;
-    padding: 6px 10px !important;
-}
-
-.bs-navigation a {
-    font-size: 13px !important;
-    padding: 6px 9px !important;
-    line-height: 1.3 !important;
-}
-
-/* MOBILE NAVIGATION */
-@media (max-width: 600px) {
-    .bs-navigation {
-        gap: 4px !important;
-        padding: 4px 6px !important;
-    }
-
-    .bs-navigation a {
-        font-size: 11px !important;
-        padding: 5px 7px !important;
-    }
-}
-* {
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    margin: 0;
-    padding: 0;
-    background: #f3f5f7;
-    color: #111827;
-    font-family: Arial, "Noto Sans Telugu", "Segoe UI", sans-serif;
-    line-height: 1.6;
-    overflow-x: hidden;
-}
-
-img {
-    display: block;
-    width: 100%;
-    max-width: 100%;
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-button {
-    font: inherit;
-}
-
-/* =========================
-   BS 360 NEWS HEADER
-========================= */
-
-.bs-header {
-    position: static !important;
-    top: auto !important;
-    left: auto !important;
-    right: auto !important;
-    transform: none !important;
-    z-index: 99999;
-    width: 100%;
-    background: #fff;
-    box-shadow: 0 2px 7px rgba(0, 0, 0, .08);
-}
-
-.bs-header-top {
-    width: min(1400px, 96%);
-    min-height: 78px;
-    margin: 0 auto;
-    padding: 9px 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-}
-
-.bs-brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
-}
-
-.bs-brand > a {
-    display: block;
-    flex: 0 0 auto;
-}
-
-.bs-logo {
-    width: 58px;
-    height: 58px;
-    object-fit: contain;
-}
-
-.bs-brand-name {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.2;
-}
-
-.bs-brand-title {
-    display: inline-flex;
-    align-items: center;
-    text-decoration: none;
-    font-size: 27px;
-    font-weight: 900;
-    letter-spacing: -.5px;
-    white-space: nowrap;
-}
-
-.brand-bs,
-.brand-news {
-    color: #111;
-}
-
-.brand-360 {
-    color: #e60000;
-    margin-left: 3px;
-}
-
-.bs-tagline {
-    margin-top: 4px;
-    font-size: 11px;
-    font-weight: 700;
-    color: #555;
-    letter-spacing: .5px;
-}
-
-.bs-header-actions {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    flex-shrink: 0;
-}
-
-.bs-dark-btn {
-    border: 1px solid #d1d5db;
-    background: #fff;
-    color: #111827;
-    border-radius: 5px;
-    padding: 7px 10px;
-    cursor: pointer;
-    white-space: nowrap;
-    font-size: 13px;
-    font-weight: 700;
-}
-
-.bs-live {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    white-space: nowrap;
-    font-size: 13px;
-    font-weight: 900;
-    color: #111;
-}
-
-.bs-live-dot {
-    display: inline-block;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: #e60000;
-    animation: livePulse 1.2s infinite;
-}
-
-@keyframes livePulse {
-    0%, 100% {
-        opacity: 1;
-    }
-
-    50% {
-        opacity: .35;
-    }
-}
-
-/* NAVIGATION */
-
-.bs-navigation {
-    position: sticky !important;
-    top: 0 !important;
-    z-index: 9999 !important;
-    width: 100%;
-    display: flex;
-    align-items: center;
-    flex-wrap: nowrap;
-    gap: 0;
-    overflow-x: auto;
-    overflow-y: hidden;
-    white-space: nowrap;
-    background: #0759a5;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-}
-
-.bs-navigation::-webkit-scrollbar {
-    display: none;
-}
-
-.bs-navigation a {
-    flex: 0 0 auto;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    padding: 12px 15px;
-    color: #fff;
-    font-size: 14px;
-    font-weight: 700;
-    border-bottom: 3px solid transparent;
-    white-space: nowrap;
-}
-
-.bs-navigation a:hover,
-.bs-navigation a.active {
-    background: #06477f;
-    border-bottom-color: #e60000;
-    color: #fff;
-}
-
-/* HEADER ELEMENTS SHOULD NOT BE FIXED */
-
-.bs-header .logo,
-.bs-header .themeToggle,
-.bs-header .bs-dark-btn,
-.bs-header .live-btn {
-    position: static !important;
-}
-
-/* =========================
-   BREAKING NEWS
-========================= */
-
-.breaking {
-    width: min(1400px, 96%);
-    margin: 12px auto 0;
-    background: #fff;
-    display: flex;
-    align-items: center;
-    overflow: hidden;
-    border-radius: 6px;
-    border: 1px solid #e5e7eb;
-}
-
-.breaking-title {
-    background: #e50914;
-    color: #fff;
-    padding: 8px 16px;
-    font-size: 13px;
-    font-weight: 900;
-    white-space: nowrap;
-}
-
-.breaking-text {
-    padding: 8px 15px;
-    font-size: 14px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    color: #111827;
-}
-
-/* =========================
-   PAGE LAYOUT
-========================= */
-
-.page {
-    width: min(1400px, 96%);
-    margin: 15px auto 35px;
-}
-
-.page-title {
-    background: #fff;
-    border-left: 5px solid #e50914;
-    padding: 12px 15px;
-    margin-bottom: 18px;
-    font-size: 24px;
-    font-weight: 900;
-}
-
-.main-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 320px;
-    gap: 22px;
-    align-items: start;
-}
-
-.movies-main,
-.business-main {
-    min-width: 0;
-}
-
-.section {
-    margin-bottom: 30px;
-}
-
-.section-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 12px;
-    border-bottom: 2px solid #e50914;
-    padding-bottom: 7px;
-}
-
-.section-head h2 {
-    margin: 0;
-    font-size: 21px;
-    font-weight: 900;
-    color: #111827;
-}
-
-.section-head h2 span {
-    color: #e50914;
-}
-
-/* =========================
-   MOVIES GRID
-========================= */
-
-.movies-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
-}
-
-.movie-card {
-    display: block;
-    background: #fff;
-    border-radius: 7px;
-    overflow: hidden;
-    min-width: 0;
-    transition: transform .2s ease, box-shadow .2s ease;
-}
-
-.movie-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 5px 18px rgba(0, 0, 0, .10);
-}
-
-.movie-card img {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-}
-
-.movie-card-content {
-    padding: 9px;
-}
-
-.movie-card-title {
-    margin: 0;
-    color: #111827;
-    font-size: 14px;
-    line-height: 1.45;
-    font-weight: 800;
-    display: -webkit-box;
-    -webkit-line-clamp: 4;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-
-/* =========================
-   SIDEBAR
-========================= */
-
-.article-sidebar {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    min-width: 0;
-    min-height: 0;
-}
-
-.sidebar-box {
-    background: #fff;
-    border-radius: 8px;
-    padding: 14px;
-    border: 1px solid #e5e7eb;
-    min-width: 0;
-}
-
-.sidebar-title {
-    font-size: 19px;
-    line-height: 1.3;
-    font-weight: 900;
-    color: #111827;
-    padding-bottom: 9px;
-    margin-bottom: 5px;
-    border-bottom: 3px solid #e50914;
-}
-
-.sidebar-item,
-.most-read-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 0;
-    border-bottom: 1px solid #e5e7eb;
-    text-decoration: none;
-    color: inherit;
-}
-
-.sidebar-item:last-child,
-.most-read-item:last-child {
-    border-bottom: none;
-}
-
-.sidebar-item img {
-    width: 100px;
-    height: 65px;
-    object-fit: cover;
-    border-radius: 6px;
-    flex-shrink: 0;
-}
-
-.sidebar-item-title {
-    font-size: 14px;
-    line-height: 1.4;
-    font-weight: 700;
-    color: #1f2937;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-
-.most-read-item img {
-    width: 95px;
-    height: 65px;
-    object-fit: cover;
-    border-radius: 6px;
-    flex-shrink: 0;
-}
-
-.most-read-title {
-    font-size: 14px;
-    line-height: 1.4;
-    font-weight: 700;
-    color: #1f2937;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-
-.loading {
-    grid-column: 1 / -1;
-    background: #fff;
-    padding: 25px;
-    text-align: center;
-    border-radius: 8px;
-    color: #666;
-}
-
-/* =========================
-   BUSINESS ARTICLES
-   LAPTOP: FOUR CARDS PER ROW
-========================= */
-
-@media (min-width: 1101px) {
-    #businessGrid {
-        display: grid !important;
-        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-        gap: 12px !important;
-        width: 100% !important;
-    }
-
-    #businessGrid .business-card {
-        display: block !important;
-        width: 100% !important;
-        min-width: 0 !important;
-    }
-
-    #businessGrid .business-card img {
-        display: block;
-        width: 100% !important;
-        height: auto !important;
-        aspect-ratio: 16 / 9 !important;
-        object-fit: cover !important;
-    }
-}
-
-/* BUSINESS ARTICLE TITLES: NORMAL WEIGHT */
-
-#businessGrid *,
-#topNewsSidebar *,
-#latestSidebar *,
-#trendingSidebar * {
-    -webkit-text-stroke: 0 !important;
-    text-shadow: none !important;
-}
-
-#businessGrid .business-card-title,
-#trendingSidebar .sidebar-item-title,
-#latestSidebar .sidebar-item-title,
-#topNewsSidebar .sidebar-item-title {
-    font-weight: 400 !important;
-}
-
-/* REMOVE BUSINESS ARTICLE BOX STYLING */
-
-#businessGrid .business-card,
-#businessGrid .business-card-content,
-#businessGrid .business-card-title,
-#trendingSidebar .sidebar-item,
-#latestSidebar .sidebar-item,
-#topNewsSidebar .sidebar-item {
-    outline: none !important;
-    box-shadow: none !important;
-    border-radius: 0 !important;
-}
-
-/* REMOVE MOBILE ARTICLE BOTTOM BORDER */
-
-@media (max-width: 600px) {
-    #businessGrid .business-card {
-        border: none !important;
-        border-bottom: none !important;
-        box-shadow: none !important;
-    }
-}
-
-/* =========================
-   FOOTER
-========================= */
-
-.site-footer {
-    background: #111827;
-    color: #fff;
-    margin-top: 35px;
-    padding: 30px 0 15px;
-}
-
-.footer-inner {
-    width: min(1400px, 96%);
-    margin: auto;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-}
-
-.footer-column h3,
-.footer-contact h3 {
-    margin: 0 0 12px;
-    font-size: 18px;
-}
-
-.footer-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 15px;
-}
-
-.footer-links a {
-    color: #d1d5db;
-    font-size: 14px;
-}
-
-.footer-links a:hover {
-    color: #fff;
-}
-
-.footer-contact p {
-    margin: 5px 0;
-    color: #d1d5db;
-    font-size: 14px;
-}
-
-.copyright {
-    width: min(1400px, 96%);
-    margin: 25px auto 0;
-    padding-top: 15px;
-    border-top: 1px solid #374151;
-    text-align: center;
-    color: #9ca3af;
-    font-size: 13px;
-}
-
-/* =========================
-   DARK MODE
-========================= */
-
-body.dark-mode {
-    background: #0b1120;
-    color: #f9fafb;
-}
-
-body.dark-mode .bs-header,
-body.dark-mode .breaking,
-body.dark-mode .page-title,
-body.dark-mode .movie-card,
-body.dark-mode .sidebar-box {
-    background: #111827;
-    color: #f9fafb;
-    border-color: #374151;
-}
-
-body.dark-mode .brand-bs,
-body.dark-mode .brand-news,
-body.dark-mode .bs-live,
-body.dark-mode .bs-tagline,
-body.dark-mode .breaking-text,
-body.dark-mode .section-head h2,
-body.dark-mode .movie-card-title,
-body.dark-mode .sidebar-title,
-body.dark-mode .sidebar-item-title,
-body.dark-mode .most-read-title {
-    color: #f9fafb;
-}
-
-body.dark-mode .bs-dark-btn {
-    background: #1f2937;
-    color: #f9fafb;
-    border-color: #4b5563;
-}
-
-body.dark-mode .sidebar-item,
-body.dark-mode .most-read-item {
-    border-color: #374151;
-}
-
-body.dark-mode .loading {
-    background: #111827;
-    color: #ddd;
-}
-
-/* =========================
-   TABLET
-========================= */
-
-@media (min-width: 601px) and (max-width: 1100px) {
-    .main-layout {
-        grid-template-columns: 1fr;
-    }
-
-    .movies-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .article-sidebar {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        align-items: start;
-        height: auto !important;
-        max-height: none !important;
-        overflow: visible !important;
-    }
-}
-
-/* =========================
-   MOBILE
-========================= */
-
-@media (max-width: 600px) {
-    .bs-header-top {
-        width: 94%;
-        min-height: 62px;
-        padding: 6px 0;
-        gap: 8px;
-    }
-
-    .bs-logo {
-        width: 42px;
-        height: 42px;
-    }
-
-    .bs-brand {
-        gap: 7px;
-    }
-
-    .bs-brand-title {
-        font-size: 21px;
-    }
-
-    .bs-tagline {
-        font-size: 9px;
-    }
-
-    .bs-header-actions {
-        gap: 8px;
-    }
-
-    .bs-dark-btn {
-        padding: 6px 7px;
-        font-size: 11px;
-    }
-
-    .bs-live {
-        font-size: 11px;
-        gap: 5px;
-    }
-
-    .bs-live-dot {
-        width: 8px;
-        height: 8px;
-    }
-
-    .bs-navigation a {
-        padding: 10px 11px;
-        font-size: 12px;
-    }
-
-    .breaking {
-        margin-top: 8px;
-    }
-
-    .breaking-title {
-        padding: 7px 10px;
-        font-size: 10px;
-    }
-
-    .breaking-text {
-        font-size: 12px;
-        padding: 7px 10px;
-    }
-
-    .page {
-        width: 94%;
-        margin-top: 10px;
-    }
-
-    .page-title {
-        font-size: 20px;
-        padding: 10px 12px;
-    }
-
-    .main-layout {
-        display: block;
-    }
-
-    .movies-grid {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 0;
-    }
-
-    .movie-card {
-        display: flex;
-        flex-direction: row-reverse;
-        align-items: center;
-        width: 100%;
-        min-height: 95px;
-        border-radius: 0;
-        border-bottom: 1px solid #e5e7eb;
-        background: #fff;
-        box-shadow: none;
-        transform: none;
-    }
-
-    .movie-card:hover {
-        transform: none;
-        box-shadow: none;
-    }
-
-    .movie-card img {
-        width: 105px;
-        height: 70px;
-        aspect-ratio: auto;
-        object-fit: cover;
-        border-radius: 5px;
-        flex-shrink: 0;
-        margin-left: 10px;
-    }
-
-    .movie-card-content {
-        flex: 1;
-        min-width: 0;
-        padding: 7px 0;
-    }
-
-    .movie-card-title {
-        font-size: 13px;
-        line-height: 1.45;
-        font-weight: 800;
-        -webkit-line-clamp: 4;
-    }
-
-    .article-sidebar {
-        margin-top: 22px;
-        gap: 12px;
-        display: flex;
-        height: auto !important;
-        max-height: none !important;
-        overflow: visible !important;
-    }
-
-    .sidebar-box {
-        padding: 11px;
-    }
-
-    .sidebar-title {
-        font-size: 17px;
-    }
-
-    .sidebar-item img,
-    .most-read-item img {
-        width: 90px;
-        height: 62px;
-    }
-
-    .sidebar-item-title,
-    .most-read-title {
-        font-size: 13px;
-    }
-
-    .footer-inner {
-        grid-template-columns: 1fr;
-        gap: 22px;
-    }
-
-    .footer-links {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-    }
-}
-
-@media (max-width: 380px) {
-    .bs-brand-title {
-        font-size: 18px;
-    }
-
-    .bs-logo {
-        width: 36px;
-        height: 36px;
-    }
-
-    .bs-tagline {
-        font-size: 8px;
-    }
-
-    .bs-header-actions {
-        gap: 5px;
-    }
-
-    .bs-dark-btn {
-        font-size: 10px;
-        padding: 5px;
-    }
-
-    .bs-live {
-        font-size: 10px;
-    }
-
-    .movie-card {
-        min-height: 90px;
-    }
-
-    .movie-card img {
-        width: 95px;
-        height: 64px;
-    }
-
-    .movie-card-content {
-        padding: 5px 0;
-    }
-
-    .movie-card-title {
-        font-size: 12px;
-        line-height: 1.4;
-    }
-}
-
-/* =========================
-   BUSINESS PAGE SIDEBAR
-   DESKTOP ONLY
-========================= */
-
-@media (min-width: 1101px) {
-    .main-layout {
-        display: grid !important;
-        grid-template-columns: minmax(0, 1fr) 320px !important;
-        gap: 22px !important;
-        align-items: start !important;
-    }
-
-    .business-main {
-        min-width: 0 !important;
-        height: auto !important;
-        min-height: 0 !important;
-    }
-
-    .article-sidebar {
-        display: flex !important;
-        flex-direction: column !important;
-        align-self: start !important;
-        height: auto !important;
-        min-height: 0 !important;
-        max-height: none !important;
-        overflow: visible !important;
-        gap: 12px !important;
-    }
-
-    .article-sidebar .sidebar-box {
-        flex: 0 0 auto !important;
-        min-height: 0 !important;
-    }
-}
-
-/* HIDE SIDEBAR SCROLLBAR */
-
-.article-sidebar::-webkit-scrollbar {
-    display: none !important;
-    width: 0 !important;
-}
-    html,
-body {
-    background: #ffffff !important;
-}
-
-main,
-main section,
-.page-wrapper,
-.page-container,
-.content-wrapper,
-.main-content,
-.movies-grid,
-.sidebar,
-.sidebar-section,
-section {
-    background-color: #ffffff !important;
-}
-
-    html,
-body {
-    width: 100% !important;
-    min-height: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    background: #ffffff !important;
-}
-
-body,
-body > *,
-main,
-main > *,
-.page-wrapper,
-.page-container,
-.content-wrapper,
-.main-content,
-.movies-grid,
-section {
-    background-color: #ffffff !important;
-}
-
-.container,
-.wrapper,
-.main-layout {
-    max-width: 100% !important;
-    width: 100% !important;
-    background: #ffffff !important;
-}
-
-
-    /* DARK BLACK FOOTER */
-footer,
-.site-footer,
-.bs-footer,
-.page-footer {
-    background: #000000 !important;
-    background-color: #000000 !important;
-    color: #ffffff !important;
-    width: 100% !important;
-}
-
-/* FOOTER LINKS */
-footer a,
-.site-footer a,
-.bs-footer a,
-.page-footer a {
-    color: #ffffff !important;
-}
-
-/* FOOTER HEADINGS */
-footer h1,
-footer h2,
-footer h3,
-.site-footer h3,
-.bs-footer h3 {
-    color: #ffffff !important;
-}
-    
-</style>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>బిజినెస్ వార్తలు | BS 360 NEWS</title>
+    <meta name="description" content="BS 360 NEWS బిజినెస్ వార్తలు - భారత ఆర్థిక వ్యవస్థ, స్టాక్ మార్కెట్, బంగారం ధరలు, బ్యాంకింగ్, వ్యాపార రంగ తాజా వార్తలు.">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+
+    <link rel="canonical" href="https://bs360news.com/business/">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://bs360news.com/dp.png.png?v=2">
+    <link rel="icon" type="image/png" sizes="192x192" href="https://bs360news.com/dp.png.png?v=2">
+    <link rel="apple-touch-icon" href="https://bs360news.com/dp.png.png?v=2">
+
+    <style>
+        :root {
+            --bg-color: #f3f5f7;
+            --header-bg: #ffffff;
+            --text-color: #111827;
+            --muted-color: #4a5568;
+            --border-color: #e5e7eb;
+            --accent-red: #e50914;
+            --accent-blue: #0759a5;
+        }
+
+        body.dark-theme {
+            --bg-color: #18181b;
+            --header-bg: #1e1e22;
+            --text-color: #f3f4f6;
+            --muted-color: #cbd5e1;
+            --border-color: #333338;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-family: Arial, "Noto Sans Telugu", "Segoe UI", sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        /* HEADER */
+        .bs-header {
+            position: relative;
+            width: 100%;
+            background: var(--header-bg);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .bs-header-top {
+            width: min(1400px, 96%);
+            min-height: 78px;
+            margin: 0 auto;
+            padding: 9px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .bs-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .bs-brand > a {
+            display: block;
+            flex: 0 0 auto;
+        }
+
+        .bs-logo {
+            width: 58px;
+            height: 58px;
+            object-fit: contain;
+        }
+
+        .bs-brand-name {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .bs-brand-title {
+            display: inline-flex;
+            align-items: center;
+            font-size: 27px;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            white-space: nowrap;
+        }
+
+        .brand-bs,
+        .brand-news {
+            color: var(--text-color);
+        }
+
+        .brand-360 {
+            color: #e60000;
+            margin-left: 3px;
+        }
+
+        .bs-tagline {
+            margin-top: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--muted-color);
+            letter-spacing: 0.5px;
+        }
+
+        .bs-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-shrink: 0;
+        }
+
+        .bs-dark-btn {
+            border: 1px solid var(--border-color);
+            background: var(--header-bg);
+            color: var(--text-color);
+            border-radius: 5px;
+            padding: 7px 10px;
+            cursor: pointer;
+            white-space: nowrap;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .bs-live {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            white-space: nowrap;
+            font-size: 13px;
+            font-weight: 900;
+            color: var(--text-color);
+        }
+
+        .bs-live-dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #e60000;
+            animation: livePulse 1.2s infinite;
+        }
+
+        @keyframes livePulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.35; }
+        }
+
+        /* NAVIGATION */
+        .bs-navigation {
+            display: flex;
+            align-items: center;
+            flex-wrap: nowrap;
+            gap: 8px;
+            width: 100%;
+            max-width: 100%;
+            padding: 6px 10px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            white-space: nowrap;
+            background: var(--accent-blue);
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-x: contain;
+            scroll-behavior: smooth;
+        }
+
+        .bs-navigation::-webkit-scrollbar {
+            display: none;
+        }
+
+        .bs-navigation a {
+            flex: 0 0 auto;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            padding: 6px 9px;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.3;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+        }
+
+        .bs-navigation a:hover,
+        .bs-navigation a.active {
+            background: #06477f;
+            border-bottom-color: #e60000;
+            color: #fff;
+        }
+
+        /* BREAKING NEWS */
+        .breaking {
+            width: min(1400px, 96%);
+            margin: 12px auto 0;
+            background: var(--header-bg);
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+
+        .breaking-title {
+            background: var(--accent-red);
+            color: #fff;
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: 900;
+            white-space: nowrap;
+        }
+
+        .breaking-text {
+            padding: 8px 15px;
+            font-size: 14px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: var(--text-color);
+        }
+
+        /* MAIN LAYOUT */
+        .page {
+            max-width: 1320px;
+            margin: 20px auto 35px;
+            padding: 0 12px;
+        }
+
+        .main-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 310px;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .movies-main {
+            min-width: 0;
+        }
+
+        .section {
+            margin-bottom: 24px;
+        }
+
+        .section-head {
+            margin-bottom: 14px;
+            border-bottom: 2px solid var(--accent-red);
+            padding-bottom: 6px;
+        }
+
+        /* HEADINGS - DARK / BLACK */
+        h1, h2, h3, h4,
+        .section-head h2,
+        .section-heading,
+        .sidebar-title {
+            color: #111111;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        body.dark-theme h1,
+        body.dark-theme h2,
+        body.dark-theme h3,
+        body.dark-theme h4,
+        body.dark-theme .section-head h2,
+        body.dark-theme .section-heading,
+        body.dark-theme .sidebar-title {
+            color: #f3f4f6;
+        }
+
+        .sidebar-title {
+            font-size: 16px;
+            margin-bottom: 12px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid var(--accent-red);
+        }
+
+        /* ARTICLES GRID (LAPTOP: 4 PER ROW) */
+        .movies-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        /* NO WHITE BACKGROUND BOXES OR BORDERS ON ARTICLES */
+        .movie-card,
+        .sidebar-box,
+        .sidebar-article-item {
+            background: transparent !important;
+            background-color: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            border-radius: 0 !important;
+        }
+
+        .movie-card {
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .movie-card-content {
+            padding: 8px 2px 0;
+        }
+
+        .movie-card-content p,
+        .sidebar-article-text p {
+            color: #222222;
+            font-weight: 600;
+            font-size: 14px;
+            line-height: 1.45;
+            margin: 0;
+        }
+
+        body.dark-theme .movie-card-content p,
+        body.dark-theme .sidebar-article-text p {
+            color: #e5e7eb;
+        }
+
+        .movie-card-content p:hover,
+        .sidebar-article-text p:hover {
+            color: #000000;
+        }
+
+        body.dark-theme .movie-card-content p:hover,
+        body.dark-theme .sidebar-article-text p:hover {
+            color: #ffffff;
+        }
+
+        /* 16:9 ASPECT RATIO FOR ALL ARTICLE IMAGES */
+        .movie-card img {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            height: auto;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        /* SIDEBAR - NO SCROLLBARS OR LINES */
+        .article-sidebar {
+            width: 310px;
+            max-width: 100%;
+            overflow: visible !important;
+            max-height: none !important;
+            scrollbar-width: none !important;
+            -ms-overflow-style: none !important;
+        }
+
+        .article-sidebar::-webkit-scrollbar {
+            display: none !important;
+            width: 0 !important;
+            height: 0 !important;
+        }
+
+        .sidebar-box {
+            padding: 0 !important;
+            margin-bottom: 20px !important;
+            overflow: visible !important;
+        }
+
+        .sidebar-box:last-child {
+            margin-bottom: 0 !important;
+        }
+
+        .sidebar-articles-list {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 14px !important;
+            overflow: visible !important;
+        }
+
+        .sidebar-article-item {
+            padding: 0 !important;
+        }
+
+        .sidebar-article-link {
+            display: flex !important;
+            align-items: stretch !important;
+            justify-content: space-between !important;
+            gap: 12px !important;
+            min-height: 75px !important;
+            padding: 0 !important;
+            border: none !important;
+        }
+
+        .sidebar-article-text {
+            flex: 1 !important;
+            min-width: 0 !important;
+            display: flex !important;
+            align-items: center !important;
+        }
+
+        .sidebar-article-text p {
+            font-size: 13.5px !important;
+            line-height: 1.45 !important;
+        }
+
+        .sidebar-article-link img {
+            width: 105px !important;
+            height: 100% !important;
+            min-height: 75px !important;
+            object-fit: cover !important;
+            border-radius: 5px !important;
+            flex-shrink: 0 !important;
+        }
+
+        /* TABLET */
+        @media (max-width: 1024px) {
+            .movies-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .main-layout {
+                grid-template-columns: minmax(0, 1fr) 260px;
+            }
+
+            .article-sidebar {
+                width: 260px;
+            }
+        }
+
+        /* MOBILE (2 ARTICLES PER ROW + SIDEBAR BELOW MAIN) */
+        @media (max-width: 768px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .article-sidebar {
+                width: 100% !important;
+            }
+
+            .movies-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+
+            .movie-card-content {
+                padding: 6px 2px 0;
+            }
+
+            .movie-card-content p {
+                font-size: 13px;
+                line-height: 1.35;
+            }
+
+            .sidebar-box {
+                margin-bottom: 24px !important;
+            }
+
+            .sidebar-title {
+                font-size: 18px !important;
+                margin-bottom: 14px !important;
+                padding-bottom: 8px !important;
+            }
+
+            .sidebar-articles-list {
+                gap: 18px !important;
+            }
+
+            .sidebar-article-link {
+                min-height: 84px !important;
+                gap: 14px !important;
+                padding: 4px 0 !important;
+            }
+
+            .sidebar-article-text p {
+                font-size: 15px !important;
+                line-height: 1.5 !important;
+            }
+
+            .sidebar-article-link img {
+                width: 115px !important;
+                min-height: 84px !important;
+            }
+
+            .breaking {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+            }
+        }
+
+        /* FOOTER */
+        .site-footer {
+            margin-top: 40px;
+            padding: 28px 16px 0;
+            background: #171717;
+            color: #fff;
+        }
+
+        .footer-inner {
+            max-width: 1320px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            padding-bottom: 24px;
+        }
+
+        .footer-column h3,
+        .footer-contact h3 {
+            margin: 0 0 12px;
+            font-size: 18px;
+            color: #ffffff;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 16px;
+        }
+
+        .footer-links a {
+            color: #eee;
+            font-size: 14px;
+        }
+
+        .footer-contact p {
+            margin: 6px 0;
+        }
+
+        .copyright {
+            padding: 14px 3%;
+            text-align: center;
+            border-top: 1px solid #444;
+            color: #ccc;
+            font-size: 13px;
+        }
+
+        @media (max-width: 640px) {
+            .footer-inner {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 
 <body>
-<!-- HEADER -->
-<header class="bs-header">
 
-    <div class="bs-header-top">
-
-        <div class="bs-brand">
-
-            <a href="/" aria-label="BS 360 NEWS Home">
-                <img src="/dp.png.png" alt="BS 360 NEWS" class="bs-logo">
-            </a>
-
-            <div class="bs-brand-name">
-
-                <a href="/" class="bs-brand-title">
-                    <span class="brand-bs">BS</span>
-                    <span class="brand-360">360</span>
-                    <span class="brand-news">NEWS</span>
+    <!-- HEADER -->
+    <header class="bs-header">
+        <div class="bs-header-top">
+            <div class="bs-brand">
+                <a href="/" aria-label="BS 360 NEWS Home">
+                    <img src="/dp.png.png" alt="BS 360 NEWS" class="bs-logo">
                 </a>
-
-                <span class="bs-tagline">Fast | Fair | Fearless</span>
-
-            </div>
-
-        </div>
-
-        <div class="bs-header-actions">
-
-            <button type="button" id="themeToggle" class="bs-dark-btn">
-                🌙 Dark
-            </button>
-
-            <div class="bs-live">
-                <span class="bs-live-dot"></span>
-                LIVE
-            </div>
-
-        </div>
-
-    </div>
- <!-- NAVIGATION -->
-    <nav class="bs-navigation" aria-label="ప్రధాన నావిగేషన్">
-
-        <a href="/">
-            <span>⌂</span>
-            <span>హోమ్</span>
-        </a>
-
-        <a href="/latest-news/">తాజా వార్తలు</a>
-        <a href="/entertainment/">ఎంటర్టైన్మెంట్</a>
-        <a href="/sports/">స్పోర్ట్స్</a>
-        <a href="/andhra-pradesh/">ఆంధ్రప్రదేశ్</a>
-        <a href="/telangana/">తెలంగాణ</a>
-        <a href="/business/"class="active">బిజినెస్</a>
-        <a href="/movie-reviews/" >మూవీ రివ్యూస్</a>
-        <a href="/national/">జాతీయ వార్తలు</a>
-        <a href="/inter-national/">అంతర్జాతీయ వార్తలు</a>
-
-    </nav>
-</header>
-
-<div class="breaking">
-    <div class="breaking-title"> బిజినెస్</div>
-    <div class="breaking-text">వ్యాపారం, ఆర్థిక వ్యవస్థ, బ్యాంకింగ్, బంగారం ధరలు, స్టాక్ మార్కెట్ తాజా వార్తలు...</div>
-</div>
-
-<main class="page">
-   
-
-    <div class="main-layout">
-        <div class="business-main">
-
-            <!-- LOCAL BUSINESS ARTICLES -->
-       <div id="localMovieReviewsSource" hidden>
-
-                <!-- మీ నిజమైన బిజినెస్ ఆర్టికల్స్‌ను ఇక్కడ చేర్చండి -->
-
-             
-<article class="news-item post"
-    data-url="/business/credit-card-spending-india-october-2026-245-lakh-crore-growth-rbi-data.html">
-
-    <a href="/business/credit-card-spending-india-october-2026-245-lakh-crore-growth-rbi-data.html">
-
-        <img
-            src="/credit-card-spending-india-october-2026-245-lakh-crore-growth-rbi-data.jpg"
-            alt="భారతదేశంలో అక్టోబర్ నెలలో రూ.2.45 లక్షల కోట్లకు చేరిన క్రెడిట్ కార్డు ఖర్చులు"
-            loading="lazy">
-
-        <div class="news-content">
-            <p>పండుగల కొనుగోళ్లతో క్రెడిట్ కార్డుల జోరు.. అక్టోబర్‌లో రూ.2.45 లక్షల కోట్ల ఖర్చు!</p>
-        </div>
-    </a>
-</article>
-
-             <article class="news-item post"
-    data-url="/business/india-foreign-investors-fpi-inflows-november-2026-foreign-investment-india-stock-market-fpi-buying-sensex-nifty-market-rally-banking-auto-sector-global-investors-economic-growth.html">
-
-    <a href="/business/india-foreign-investors-fpi-inflows-november-2026-foreign-investment-india-stock-market-fpi-buying-sensex-nifty-market-rally-banking-auto-sector-global-investors-economic-growth.html">
-
-        <img
-            src="/india-foreign-investors-fpi-inflows-november-2026.jpg"
-            alt="భారత స్టాక్ మార్కెట్లలో విదేశీ పెట్టుబడుల వెల్లువ"
-            loading="lazy">
-
-        <div class="news-content">
-            <p>విదేశీ ఇన్వెస్టర్ల చూపు మళ్లీ భారత్‌పైనే.. నవంబర్‌లో రూ.1.22 లక్షల కోట్ల పెట్టుబడులు!</p>
-        </div>
-    </a>
-</article>
-             <article class="news-item post"
-    data-url="/business/indian-stock-market-crash-sensex-nifty-investors-wealth-loss-november-23-2026.html">
-
-    <a href="/business/indian-stock-market-crash-sensex-nifty-investors-wealth-loss-november-23-2026.html">
-        <img
-            src="/indian-stock-market-crash-sensex-nifty-november-2026.jpg"
-            alt="స్టాక్ మార్కెట్ పతనం.. సెన్సెక్స్, నిఫ్టీ భారీ నష్టాలు.. ఇన్వెస్టర్ల సంపద ఆవిరి"
-            loading="lazy">
-
-        <div class="news-content">
-            <p>స్టాక్ మార్కెట్‌లో భారీ పతనం.. ఒక్కరోజే రూ.5.19 లక్షల కోట్ల ఇన్వెస్టర్ల సంపద ఆవిరి!</p>
-        </div>
-    </a>
-</article>
-             
-<article class="news-item post"
-    data-url="/business/indian-stock-market-crash-sensex-nifty-investors-wealth-loss-november-23-2026.html">
-
-    <img
-        src="/indian-stock-market-crash-sensex-nifty-november-2026.jpg"
-        alt="భారీగా పడిపోయిన స్టాక్ మార్కెట్లు.. సెన్సెక్స్, నిఫ్టీలో భారీ నష్టాలు"
-        loading="lazy">
-
-    <div class="news-content">
-        <p>స్టాక్ మార్కెట్‌లో భారీ పతనం.. ఒక్కరోజులో రూ.5.19 లక్షల కోట్ల సంపద ఆవిరి!</p>
-    </div>
-</article>
-
-<article class="news-item post"
-    data-url="/business/sebi-proposes-relaxation-foreign-portfolio-investors-disclosure-rules-november-2026.html">
-
-    <img
-        src="/sebi-foreign-investors-rules-relaxation-november-2026.jpg"
-        alt="విదేశీ పెట్టుబడిదారుల నిబంధనల సడలింపుపై సెబీ ప్రతిపాదన"
-        loading="lazy">
-
-    <div class="news-content">
-        <p>విదేశీ పెట్టుబడిదారులకు ఊరట.. కీలక నిబంధనల సడలింపునకు సెబీ ప్రతిపాదన!</p>
-    </div>
-</article>
-             
-<article class="news-item post"
-    data-url="/business/diageo-becomes-indias-largest-alcohol-company-fy26.html">
-
-    <img
-        src="/diageo-india-largest-alcohol-company-market-leadership.jpg"
-        alt="భారత మద్యం మార్కెట్లో పెర్నో రికార్డ్‌ను వెనక్కి నెట్టి అగ్రస్థానంలో నిలిచిన డియాజియో"
-        loading="lazy">
-
-    <div class="news-content">
-        <p>భారత మద్యం మార్కెట్లో కొత్త రికార్డు.. పెర్నో రికార్డ్‌ను వెనక్కి నెట్టి డియాజియో టాప్ ప్లేస్!</p>
-    </div>
-</article>
-
-                <article class="news-item post"
-    data-url="/business/foreign-investors-record-1-22-lakh-crore-investment-indian-stock-market-november-2026.html">
-
-    <img
-        src="/foreign-investors-indian-stock-market-1-22-lakh-crore-november-2026.jpg"
-        alt="భారత స్టాక్ మార్కెట్‌లో రూ.1.22 లక్షల కోట్ల విదేశీ పెట్టుబడులు"
-        loading="lazy">
-
-    <div class="news-content">
-        <p>భారత మార్కెట్‌పై విదేశీ ఇన్వెస్టర్ల ఫోకస్.. రూ.1.22 లక్షల కోట్ల పెట్టుబడులు!</p>
-    </div>
-</article>
-             
-<article class="news-item post"
-    data-url="/business/indian-rupee-gains-31-paise-against-us-dollar-november-17-2026.html">
-
-    <img
-        src="/indian-rupee-gains-31-paise-against-us-dollar.jpg"
-        alt="డాలర్‌తో పోలిస్తే 31 పైసలు బలపడిన భారత రూపాయి"
-        loading="lazy">
-
-    <div class="news-content">
-        <p>డాలర్‌తో పోలిస్తే బలపడిన రూపాయి.. 31 పైసలు పెరుగుదల</p>
-    </div>
-</article>
-
-
-
-            </div>
-
-              <section class="section">
-
-                <div class="section-head">
-                   
-                    
+                <div class="bs-brand-name">
+                    <a href="/" class="bs-brand-title">
+                        <span class="brand-bs">BS</span>
+                        <span class="brand-360">360</span>
+                        <span class="brand-news">NEWS</span>
+                    </a>
+                    <span class="bs-tagline">Fast | Fair | Fearless</span>
                 </div>
+            </div>
 
-                <div id="moviesGrid" class="movies-grid">
+            <div class="bs-header-actions">
+                <button type="button" id="themeToggle" class="bs-dark-btn">
+                    🌙 Dark
+                </button>
+                <div class="bs-live">
+                    <span class="bs-live-dot"></span>
+                    LIVE
+                </div>
+            </div>
+        </div>
 
-                    <div class="loading">
-                     వార్తలు  లోడ్ అవుతున్నాయి...
+        <!-- NAVIGATION -->
+        <nav class="bs-navigation" aria-label="ప్రధాన నావిగేషన్">
+            <a href="/">
+                <span>⌂</span>
+                <span>హోమ్</span>
+            </a>
+            <a href="/latest-news/">తాజా వార్తలు</a>
+            <a href="/entertainment/">ఎంటర్టైన్మెంట్</a>
+            <a href="/sports/">స్పోర్ట్స్</a>
+            <a href="/andhra-pradesh/">ఆంధ్రప్రదేశ్</a>
+            <a href="/telangana/">తెలంగాణ</a>
+            <a href="/business/" class="active">బిజినెస్</a>
+            <a href="/movie-reviews/">మూవీ రివ్యూస్</a>
+            <a href="/national/">జాతీయ వార్తలు</a>
+            <a href="/inter-national/">అంతర్జాతీయ వార్తలు</a>
+        </nav>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="page">
+        <div class="main-layout">
+            <div class="movies-main">
+                <section class="section">
+                    <div class="section-head">
+                        <h2>బిజినెస్ వార్తలు</h2>
                     </div>
 
+                    <div id="moviesGrid" class="movies-grid">
+                        <div class="loading">బిజినెస్ వార్తలు లోడ్ అవుతున్నాయి...</div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- SIDEBAR -->
+            <aside class="article-sidebar">
+                <div class="sidebar-box">
+                    <div class="sidebar-title">ట్రెండింగ్ వార్తలు</div>
+                    <div id="trendingSidebar">
+                        <p class="loading">వార్తలు లోడ్ అవుతున్నాయి...</p>
+                    </div>
                 </div>
 
-            </section>
+                <div class="sidebar-box">
+                    <div class="sidebar-title">తాజా వార్తలు</div>
+                    <div id="latestSidebar">
+                        <p class="loading">వార్తలు లోడ్ అవుతున్నాయి...</p>
+                    </div>
+                </div>
+
+                <div class="sidebar-box">
+                    <div class="sidebar-title">టాప్ వార్తలు</div>
+                    <div id="topNewsSidebar">
+                        <p class="loading">వార్తలు లోడ్ అవుతున్నాయి...</p>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- LOCAL BUSINESS ARTICLES SOURCE (HIDDEN) -->
+    <div id="localMovieReviewsSource" hidden>
+        <article class="news-item post" data-url="/business/credit-card-spending-india-october-2026-245-lakh-crore-growth-rbi-data.html">
+            <img src="/credit-card-spending-india-october-2026-245-lakh-crore-growth-rbi-data.jpg" alt="భారతదేశంలో అక్టోబర్ నెలలో రూ.2.45 లక్షల కోట్లకు చేరిన క్రెడిట్ కార్డు ఖర్చులు" loading="lazy">
+            <div class="news-content">
+                <p>పండుగల కొనుగోళ్లతో క్రెడిట్ కార్డుల జోరు.. అక్టోబర్‌లో రూ.2.45 లక్షల కోట్ల ఖర్చు!</p>
+            </div>
+        </article>
+
+        <article class="news-item post" data-url="/business/india-foreign-investors-fpi-inflows-november-2026-foreign-investment-india-stock-market-fpi-buying-sensex-nifty-market-rally-banking-auto-sector-global-investors-economic-growth.html">
+            <img src="/india-foreign-investors-fpi-inflows-november-2026.jpg" alt="భారత స్టాక్ మార్కెట్లలో విదేశీ పెట్టుబడుల వెల్లువ" loading="lazy">
+            <div class="news-content">
+                <p>విదేశీ ఇన్వెస్టర్ల చూపు మళ్లీ భారత్‌పైనే.. నవంబర్‌లో రూ.1.22 లక్షల కోట్ల పెట్టుబడులు!</p>
+            </div>
+        </article>
+
+        <article class="news-item post" data-url="/business/indian-stock-market-crash-sensex-nifty-investors-wealth-loss-november-23-2026.html">
+            <img src="/indian-stock-market-crash-sensex-nifty-november-2026.jpg" alt="స్టాక్ మార్కెట్ పతనం.. సెన్సెక్స్, నిఫ్టీ భారీ నష్టాలు.. ఇన్వెస్టర్ల సంపద ఆవిరి" loading="lazy">
+            <div class="news-content">
+                <p>స్టాక్ మార్కెట్‌లో భారీ పతనం.. ఒక్కరోజే రూ.5.19 లక్షల కోట్ల ఇన్వెస్టర్ల సంపద ఆవిరి!</p>
+            </div>
+        </article>
+
+        <article class="news-item post" data-url="/business/sebi-proposes-relaxation-foreign-portfolio-investors-disclosure-rules-november-2026.html">
+            <img src="/sebi-foreign-investors-rules-relaxation-november-2026.jpg" alt="విదేశీ పెట్టుబడిదారుల నిబంధనల సడలింపుపై సెబీ ప్రతిపాదన" loading="lazy">
+            <div class="news-content">
+                <p>విదేశీ పెట్టుబడిదారులకు ఊరట.. కీలక నిబంధనల సడలింపునకు సెబీ ప్రతిపాదన!</p>
+            </div>
+        </article>
+
+        <article class="news-item post" data-url="/business/diageo-becomes-indias-largest-alcohol-company-fy26.html">
+            <img src="/diageo-india-largest-alcohol-company-market-leadership.jpg" alt="భారత మద్యం మార్కెట్లో పెర్నో రికార్డ్‌ను వెనక్కి నెట్టి అగ్రస్థానంలో నిలిచిన డియాజియో" loading="lazy">
+            <div class="news-content">
+                <p>భారత మద్యం మార్కెట్లో కొత్త రికార్డు.. పెర్నో రికార్డ్‌ను వెనక్కి నెట్టి డియాజియో టాప్ ప్లేస్!</p>
+            </div>
+        </article>
+
+        <article class="news-item post" data-url="/business/foreign-investors-record-1-22-lakh-crore-investment-indian-stock-market-november-2026.html">
+            <img src="/foreign-investors-indian-stock-market-1-22-lakh-crore-november-2026.jpg" alt="భారత స్టాక్ మార్కెట్‌లో రూ.1.22 లక్షల కోట్ల విదేశీ పెట్టుబడులు" loading="lazy">
+            <div class="news-content">
+                <p>భారత మార్కెట్‌పై విదేశీ ఇన్వెస్టర్ల ఫోకస్.. రూ.1.22 లక్షల కోట్ల పెట్టుబడులు!</p>
+            </div>
+        </article>
+
+        <article class="news-item post" data-url="/business/indian-rupee-gains-31-paise-against-us-dollar-november-17-2026.html">
+            <img src="/indian-rupee-gains-31-paise-against-us-dollar.jpg" alt="డాలర్‌తో పోలిస్తే 31 పైసలు బలపడిన భారత రూపాయి" loading="lazy">
+            <div class="news-content">
+                <p>డాలర్‌తో పోలిస్తే బలపడిన రూపాయి.. 31 పైసలు పెరుగుదల</p>
+            </div>
+        </article>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-column">
+                <h3>ముఖ్యమైన లింకులు</h3>
+                <div class="footer-links">
+                    <a href="/advertise.html">Advertise With Us</a>
+                    <a href="/about.html">About Us</a>
+                    <a href="/contact.html">Contact Us</a>
+                    <a href="/Privacy%20Policy.html">Privacy Policy</a>
+                    <a href="/disclaimer.html">Disclaimer</a>
+                    <a href="/terms.html">Terms &amp; Conditions</a>
+                </div>
+            </div>
+
+            <div class="footer-contact">
+                <h3>Contact</h3>
+                <p>newsb386@gmail.com</p>
+                <p>Follow us for latest updates.</p>
+            </div>
         </div>
 
-        <aside class="article-sidebar">
-             <div class="sidebar-box">
-                <div class="sidebar-title">ట్రెండింగ్ వార్తలు</div>
-                <div id="trendingSidebar">
-                    <p class="loading">వార్తలు లోడ్ అవుతున్నాయి...</p>
-                </div>
-            </div>
-
-            <div class="sidebar-box">
-                <div class="sidebar-title">తాజా వార్తలు</div>
-                <div id="latestSidebar">
-                    <p class="loading">వార్తలు లోడ్ అవుతున్నాయి...</p>
-                </div>
-            </div>
-
-            <div class="sidebar-box">
-                <div class="sidebar-title">టాప్ వార్తలు</div>
-                <div id="topNewsSidebar">
-                    <p class="loading">వార్తలు లోడ్ అవుతున్నాయి...</p>
-                </div>
-            </div>
-        </aside>
-    </div>
-</main>
-
-
-<!-- FOOTER -->
-<footer class="site-footer">
-
-    <div class="footer-inner">
-
-        <div class="footer-column">
-
-            <h3>ముఖ్యమైన లింకులు</h3>
-
-            <div class="footer-links">
-
-                <a href="/advertise.html">Advertise With Us</a>
-                <a href="/about.html">About Us</a>
-                <a href="/contact.html">Contact Us</a>
-                <a href="/Privacy%20Policy.html">Privacy Policy</a>
-                <a href="/disclaimer.html">Disclaimer</a>
-                <a href="/terms.html">Terms &amp; Conditions</a>
-
-            </div>
-
+        <div class="copyright">
+            © 2026 BS 360 NEWS. All Rights Reserved.
         </div>
+    </footer>
 
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sourceDiv = document.getElementById('localMovieReviewsSource');
+            const moviesGrid = document.getElementById('moviesGrid');
 
-        <div class="footer-contact">
+            function renderMainArticles() {
+                if (!sourceDiv || !moviesGrid) return;
 
-            <h3>Contact</h3>
+                const articles = sourceDiv.querySelectorAll('article.news-item');
+                if (!articles.length) {
+                    moviesGrid.innerHTML = '<p class="loading">బిజినెస్ వార్తలు అందుబాటులో లేవు.</p>';
+                    return;
+                }
 
-            <p>newsb386@gmail.com</p>
+                const fragment = document.createDocumentFragment();
 
-            <p>Follow us for latest updates.</p>
+                articles.forEach((article) => {
+                    const url = article.getAttribute('data-url') || '#';
+                    const imgTag = article.querySelector('img');
+                    const imgSrc = imgTag ? (imgTag.getAttribute('src') || '') : '';
+                    const imgAlt = imgTag ? (imgTag.getAttribute('alt') || 'బిజినెస్ వార్త') : 'బిజినెస్ వార్త';
+                    const textEl = article.querySelector('.news-content p');
+                    const titleText = textEl ? textEl.textContent.replace(/\s+/g, ' ').trim() : '';
 
-        </div>
+                    const card = document.createElement('article');
+                    card.className = 'movie-card';
 
-    </div>
+                    const link = document.createElement('a');
+                    link.href = url;
 
+                    if (imgSrc) {
+                        const img = document.createElement('img');
+                        img.src = imgSrc;
+                        img.alt = imgAlt;
+                        img.loading = 'lazy';
+                        link.appendChild(img);
+                    }
 
-    <div class="copyright">
-        © 2026 BS 360 NEWS. All Rights Reserved.
-    </div>
+                    const contentDiv = document.createElement('div');
+                    contentDiv.className = 'movie-card-content';
 
-</footer>
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-    "use strict";
+                    const p = document.createElement('p');
+                    p.textContent = titleText;
 
-    /* 1. DARK MODE */
-    const themeToggle = document.getElementById("themeToggle");
+                    contentDiv.appendChild(p);
+                    link.appendChild(contentDiv);
+                    card.appendChild(link);
+                    fragment.appendChild(card);
+                });
 
-    if (themeToggle) {
-        if (localStorage.getItem("bs360-theme") === "dark") {
-            document.body.classList.add("dark-mode");
-            themeToggle.textContent = "☀️ Light";
-        }
-
-        themeToggle.addEventListener("click", function () {
-            document.body.classList.toggle("dark-mode");
-
-            const isDark = document.body.classList.contains("dark-mode");
-            themeToggle.textContent = isDark ? "☀️ Light" : "🌙 Dark";
-
-            localStorage.setItem("bs360-theme", isDark ? "dark" : "light");
-        });
-    }
-
-    /* 2. HELPER FUNCTIONS */
-    function cleanText(text) {
-        return String(text || "").replace(/\s+/g, " ").trim();
-    }
-
-    function escapeHTML(value) {
-        return String(value || "").replace(/[&<>"']/g, function (char) {
-            return {
-                "&": "&amp;",
-                "<": "&lt;",
-                ">": "&gt;",
-                '"': "&quot;",
-                "'": "&#39;"
-            }[char];
-        });
-    }
-
-    function resolveURL(url, baseURL) {
-        if (!url) return "";
-
-        try {
-            return new URL(url, baseURL || location.href).href;
-        } catch (error) {
-            return url;
-        }
-    }
-
-    /* 3. READ ARTICLES FROM HTML */
-    function getArticles(source, baseURL) {
-        if (!source) return [];
-
-        const selector = [
-            ".news-item.post",
-            "article",
-            ".news-card",
-            ".business-card",
-            ".movie-card",
-            ".post-card",
-            ".latest-news-card",
-            ".trending-card",
-            ".top-news-card",
-            ".news-item"
-        ].join(",");
-
-        let items = [];
-
-        if (source.matches && source.matches(selector)) {
-            items.push(source);
-        }
-
-        items.push(...Array.from(source.querySelectorAll(selector)));
-
-        if (!items.length) {
-            items = Array.from(source.querySelectorAll("a[href]")).filter(function (a) {
-                return !!a.querySelector("img");
-            });
-        }
-
-        const articles = items.map(function (item) {
-            const image = item.querySelector("img");
-
-            const link = item.matches("a[href]")
-                ? item
-                : item.querySelector("a[href]");
-
-            const titleNode = item.querySelector(
-                ".news-content p, .news-content h3, .news-title, " +
-                ".article-title, .business-card-title, h1, h2, h3, h4, p, .title"
-            );
-
-            const title = cleanText(
-                titleNode ? titleNode.textContent :
-                link ? link.textContent :
-                image ? image.getAttribute("alt") : ""
-            );
-
-            let imageURL = "";
-
-            if (image) {
-                imageURL =
-                    image.getAttribute("src") ||
-                    image.getAttribute("data-src") ||
-                    image.getAttribute("data-lazy-src") ||
-                    image.getAttribute("data-original") ||
-                    "";
+                moviesGrid.innerHTML = '';
+                moviesGrid.appendChild(fragment);
             }
 
-            let articleURL =
-                item.getAttribute("data-url") ||
-                (link ? link.getAttribute("href") || "" : "");
+            function parseArticlesFromDoc(doc, scopeSelector) {
+                const root = scopeSelector ? doc.querySelector(scopeSelector) : doc.querySelector('main');
+                if (!root) return [];
 
-            imageURL = resolveURL(imageURL, baseURL);
-            articleURL = resolveURL(articleURL, baseURL);
+                const list = [];
+                const seen = new Set();
 
-            return {
-                title: title,
-                image: imageURL,
-                alt: image ? image.getAttribute("alt") || "" : "",
-                url: articleURL
-            };
-        }).filter(function (article) {
-            return article.title &&
-                article.image &&
-                article.url &&
-                !/^javascript:/i.test(article.url);
-        });
+                root.querySelectorAll('article').forEach((art) => {
+                    const linkEl = art.querySelector('a[href]');
+                    const url = art.getAttribute('data-url') || (linkEl ? linkEl.getAttribute('href') : '');
 
-        return uniqueArticles(articles);
-    }
+                    const titleEl =
+                        art.querySelector('.news-content p a') ||
+                        art.querySelector('.news-content p') ||
+                        art.querySelector('.news-content h3 a') ||
+                        art.querySelector('.news-content h3') ||
+                        art.querySelector('h3 a') ||
+                        art.querySelector('h3') ||
+                        linkEl;
 
-    /* 4. REMOVE DUPLICATES */
-    function uniqueArticles(articles) {
-        const seen = new Set();
+                    const title = titleEl ? titleEl.textContent.replace(/\s+/g, ' ').trim() : '';
+                    const imgEl = art.querySelector('img');
+                    const imgSrc = imgEl ? (imgEl.getAttribute('src') || '') : '';
+                    const imgAlt = imgEl ? (imgEl.getAttribute('alt') || title) : title;
 
-        return articles.filter(function (article) {
-            if (!article.url || seen.has(article.url)) return false;
+                    if (url && title && !seen.has(url)) {
+                        seen.add(url);
+                        list.push({ url, title, imgSrc, imgAlt });
+                    }
+                });
 
-            seen.add(article.url);
-            return true;
-        });
-    }
-
-    /* 5. FIND HOME PAGE ARTICLES */
-    function getByIds(home, ids, baseURL) {
-        for (const id of ids) {
-            const element = home.getElementById(id);
-            const articles = getArticles(element, baseURL);
-
-            if (articles.length) return articles;
-        }
-
-        return [];
-    }
-
-    function getByHeading(home, labels, baseURL) {
-        const wanted = labels.map(function (label) {
-            return cleanText(label).toLowerCase();
-        });
-
-        const headings = Array.from(home.querySelectorAll(
-            "h1,h2,h3,h4,.section-title,.section-head,.sidebar-title,.category-title"
-        ));
-
-        for (const heading of headings) {
-            const headingText = cleanText(heading.textContent).toLowerCase();
-
-            if (!wanted.some(function (label) {
-                return headingText === label || headingText.includes(label);
-            })) {
-                continue;
+                return list;
             }
 
-            let parent = heading;
+            function fillSidebarBox(boxEl, items) {
+                if (!boxEl) return;
 
-            for (let level = 0; level < 5 && parent; level++, parent = parent.parentElement) {
-                const articles = getArticles(parent, baseURL);
+                if (!items || !items.length) {
+                    boxEl.innerHTML = '<p class="loading">వార్తలు లేవు.</p>';
+                    return;
+                }
 
-                if (articles.length) return articles;
-            }
-        }
+                const listWrap = document.createElement('div');
+                listWrap.className = 'sidebar-articles-list';
 
-        return [];
-    }
+                items.forEach((item) => {
+                    const row = document.createElement('div');
+                    row.className = 'sidebar-article-item';
 
-    function getSectionArticles(home, ids, labels, baseURL) {
-        const articles = getByIds(home, ids, baseURL);
-        return articles.length ? articles : getByHeading(home, labels, baseURL);
-    }
+                    const a = document.createElement('a');
+                    a.href = item.url;
+                    a.className = 'sidebar-article-link';
 
-    /* 6. ARTICLE CARD HTML */
-    function businessCardHTML(article) {
-        return `
-            <a href="${escapeHTML(article.url)}" class="business-card">
-                <img
-                    src="${escapeHTML(article.image)}"
-                    alt="${escapeHTML(article.alt || article.title)}"
-                    loading="lazy"
-                >
-                <div class="business-card-content">
-                    <h3 class="business-card-title">${escapeHTML(article.title)}</h3>
-                </div>
-            </a>
-        `;
-    }
+                    const textBox = document.createElement('div');
+                    textBox.className = 'sidebar-article-text';
 
-    function sidebarHTML(article) {
-        return `
-            <a href="${escapeHTML(article.url)}" class="sidebar-item">
-                <img
-                    src="${escapeHTML(article.image)}"
-                    alt="${escapeHTML(article.alt || article.title)}"
-                    loading="lazy"
-                >
-                <div class="sidebar-item-title">${escapeHTML(article.title)}</div>
-            </a>
-        `;
-    }
+                    const p = document.createElement('p');
+                    p.textContent = item.title;
+                    textBox.appendChild(p);
+                    a.appendChild(textBox);
 
-    function show(id, html) {
-        const element = document.getElementById(id);
-        if (element) element.innerHTML = html;
-    }
+                    if (item.imgSrc) {
+                        const img = document.createElement('img');
+                        img.src = item.imgSrc;
+                        img.alt = item.imgAlt;
+                        img.loading = 'lazy';
+                        a.appendChild(img);
+                    }
 
-    /* 7. SIDEBAR DATA */
-    let trendingArticles = [];
-    let latestArticles = [];
-    let topNewsArticles = [];
+                    row.appendChild(a);
+                    listWrap.appendChild(row);
+                });
 
-    function renderSidebar() {
-        show(
-            "trendingSidebar",
-            trendingArticles.length
-                ? trendingArticles.slice(0, 8).map(sidebarHTML).join("")
-                : '<p>ట్రెండింగ్ వార్తలు అందుబాటులో లేవు.</p>'
-        );
-
-        show(
-            "latestSidebar",
-            latestArticles.length
-                ? latestArticles.slice(0, 5).map(sidebarHTML).join("")
-                : '<p>తాజా వార్తలు అందుబాటులో లేవు.</p>'
-        );
-
-        show(
-            "topNewsSidebar",
-            topNewsArticles.length
-                ? topNewsArticles.slice(0, 5).map(sidebarHTML).join("")
-                : '<p>టాప్ వార్తలు అందుబాటులో లేవు.</p>'
-        );
-    }
-
-    /* 8. SIDEBAR HEIGHT FIX
-       Desktop: sidebar height matches business-main.
-       Tablet/mobile: sidebar remains normal.
-    */
-    let sidebarFitFrame = 0;
-
-    function fitSidebarToMain() {
-        const main = document.querySelector(".business-main");
-        const sidebar = document.querySelector(".article-sidebar");
-
-        if (!main || !sidebar) return;
-
-        if (sidebarFitFrame) {
-            cancelAnimationFrame(sidebarFitFrame);
-        }
-
-        sidebarFitFrame = requestAnimationFrame(function () {
-            if (window.innerWidth <= 1100) {
-                sidebar.style.removeProperty("height");
-                sidebar.style.removeProperty("max-height");
-                sidebar.style.removeProperty("overflow");
-                return;
+                boxEl.innerHTML = '';
+                boxEl.appendChild(listWrap);
             }
 
-            const mainHeight = Math.ceil(main.getBoundingClientRect().height);
+            function trimSidebarToMainEnd() {
+                const mainCol = document.querySelector('.movies-main');
+                const sidebar = document.querySelector('.article-sidebar');
+                if (!mainCol || !sidebar) return;
 
-            if (mainHeight <= 0) return;
+                const sidebarBoxes = Array.from(sidebar.querySelectorAll('.sidebar-box'));
+                const sidebarItems = Array.from(sidebar.querySelectorAll('.sidebar-article-item'));
 
-            sidebar.style.setProperty("height", mainHeight + "px", "important");
-            sidebar.style.setProperty("max-height", mainHeight + "px", "important");
-            sidebar.style.setProperty("overflow", "hidden", "important");
-            sidebar.style.setProperty("align-self", "start", "important");
-        });
-    }
+                sidebarBoxes.forEach((box) => {
+                    box.style.display = '';
+                });
+                sidebarItems.forEach((item) => {
+                    item.style.display = '';
+                });
 
-    /* 9. REMOVE CARD BOXES / LIGHT TITLES */
-    function removeBusinessBoxes() {
-        document.querySelectorAll(
-            "#businessGrid .business-card, " +
-            "#businessGrid .business-card-content, " +
-            "#trendingSidebar .sidebar-item, " +
-            "#latestSidebar .sidebar-item, " +
-            "#topNewsSidebar .sidebar-item"
-        ).forEach(function (card) {
-            card.style.setProperty("border", "none", "important");
-            card.style.setProperty("outline", "none", "important");
-            card.style.setProperty("box-shadow", "none", "important");
-            card.style.setProperty("border-radius", "0", "important");
-            card.style.setProperty("background", "transparent", "important");
-        });
+                if (window.innerWidth <= 768) return;
 
-        document.querySelectorAll(
-            "#businessGrid .business-card-title, " +
-            "#trendingSidebar .sidebar-item-title, " +
-            "#latestSidebar .sidebar-item-title, " +
-            "#topNewsSidebar .sidebar-item-title"
-        ).forEach(function (title) {
-            title.style.setProperty("font-weight", "400", "important");
-            title.style.setProperty("text-shadow", "none", "important");
-            title.style.setProperty("-webkit-text-stroke", "0", "important");
-        });
-    }
+                const mainHeight = mainCol.offsetHeight;
+                if (!mainHeight) return;
 
-    /* 10. LOAD HOME PAGE AND BUSINESS NEWS */
-    const homeURL = new URL("index.html", location.href);
+                for (let i = sidebarItems.length - 1; i >= 0; i--) {
+                    if (sidebar.offsetHeight <= mainHeight) break;
+                    sidebarItems[i].style.display = 'none';
+                }
 
-    fetch(homeURL.href + "?v=" + Date.now(), {
-        cache: "no-store"
-    })
-    .then(function (response) {
-        if (!response.ok) {
-            throw new Error("index.html load failed");
-        }
+                sidebarBoxes.forEach((box) => {
+                    const visibleItems = box.querySelectorAll('.sidebar-article-item:not([style*="display: none"])');
+                    if (visibleItems.length === 0) {
+                        box.style.display = 'none';
+                    }
+                });
+            }
 
-        return response.text();
-    })
-    .then(function (html) {
-        const home = new DOMParser().parseFromString(html, "text/html");
-        const homeBaseURL = homeURL.href;
+            async function loadSidebarArticlesFromHome() {
+                const trendingBox = document.getElementById('trendingSidebar');
+                const latestBox = document.getElementById('latestSidebar');
+                const topNewsBox = document.getElementById('topNewsSidebar');
 
-        const localBusiness = getArticles(
-            document.getElementById("localBusinessSource"),
-            location.href
-        );
+                if (!trendingBox && !latestBox && !topNewsBox) return;
 
-        const homeBusiness = getSectionArticles(
-            home,
-            [
-                "businessSource",
-                "businessGrid",
-                "businessNewsSource",
-                "businessNewsGrid",
-                "businessSection",
-                "businessNewsSection"
-            ],
-            [
-                "Business News",
-                "బిజినెస్ వార్తలు",
-                "బిజినెస్"
-            ],
-            homeBaseURL
-        );
+                try {
+                    let res = await fetch('/index.html', { cache: 'no-store' });
+                    if (!res.ok) {
+                        res = await fetch('/', { cache: 'no-store' });
+                    }
+                    if (!res.ok) throw new Error('Homepage fetch failed');
 
-        const allBusiness = uniqueArticles([
-            ...localBusiness,
-            ...homeBusiness
-        ]);
+                    const html = await res.text();
+                    const parser = new DOMParser();
+                    const doc = parser.parseFromString(html, 'text/html');
 
-        trendingArticles = getSectionArticles(
-            home,
-            [
-                "trendingSource",
-                "trendingGrid",
-                "trendingSection",
-                "trendingNews",
-                "trendingTrack"
-            ],
-            [
-                "Trending News",
-                "Trending",
-                "ట్రెండింగ్ వార్తలు",
-                "ట్రెండింగ్"
-            ],
-            homeBaseURL
-        );
+                    const allHomeList = parseArticlesFromDoc(doc, null);
+                    const topNewsList = parseArticlesFromDoc(doc, '#topNewsSource');
+                    const latestNewsList = parseArticlesFromDoc(doc, '#latestSection');
+                    const trendingNewsList = parseArticlesFromDoc(doc, '#trendingSidebar');
 
-        latestArticles = getSectionArticles(
-            home,
-            [
-                "latestNewsSource",
-                "latestGrid",
-                "latestSection",
-                "latestNews",
-                "latestNewsList"
-            ],
-            [
-                "Latest News",
-                "తాజా వార్తలు",
-                "తాజా వార్త"
-            ],
-            homeBaseURL
-        );
+                    fillSidebarBox(trendingBox, trendingNewsList.length ? trendingNewsList : allHomeList);
+                    fillSidebarBox(latestBox, latestNewsList.length ? latestNewsList : allHomeList);
+                    fillSidebarBox(topNewsBox, topNewsList.length ? topNewsList : allHomeList);
 
-        topNewsArticles = getSectionArticles(
-            home,
-            [
-                "topNewsSource",
-                "topNewsGrid",
-                "topNews",
-                "topStory",
-                "topStoryGrid",
-                "topStorySection",
-                "topNewsSection"
-            ],
-            [
-                "Top News",
-                "Top Story",
-                "టాప్ వార్తలు",
-                "ముఖ్య వార్తలు",
-                "ప్రధాన వార్తలు"
-            ],
-            homeBaseURL
-        );
+                    trimSidebarToMainEnd();
+                    setTimeout(trimSidebarToMainEnd, 350);
+                    setTimeout(trimSidebarToMainEnd, 1000);
+                } catch (error) {
+                    console.error('Error loading sidebar from homepage:', error);
+                    const errMsg = '<p class="loading">వార్తలు లోడ్ కాలేదు.</p>';
+                    if (trendingBox) trendingBox.innerHTML = errMsg;
+                    if (latestBox) latestBox.innerHTML = errMsg;
+                    if (topNewsBox) topNewsBox.innerHTML = errMsg;
+                }
+            }
 
-        show(
-            "businessGrid",
-            allBusiness.length
-                ? allBusiness.map(businessCardHTML).join("")
-                : '<div class="loading">బిజినెస్ వార్తలు దొరకలేదు. localBusinessSource లేదా index.html లోని business source ID చెక్ చేయండి.</div>'
-        );
+            function initThemeToggle() {
+                const btn = document.getElementById('themeToggle');
+                if (!btn) return;
 
-        renderSidebar();
-        removeBusinessBoxes();
+                if (localStorage.getItem('bs360_theme') === 'dark') {
+                    document.body.classList.add('dark-theme');
+                    btn.innerText = '☀️ Light';
+                }
 
-        fitSidebarToMain();
+                btn.addEventListener('click', () => {
+                    document.body.classList.toggle('dark-theme');
+                    const isDark = document.body.classList.contains('dark-theme');
+                    btn.innerText = isDark ? '☀️ Light' : '🌙 Dark';
+                    localStorage.setItem('bs360_theme', isDark ? 'dark' : 'light');
+                });
+            }
 
-        /* Recheck after images finish loading */
-        document.querySelectorAll(".business-main img").forEach(function (img) {
-            if (!img.complete) {
-                img.addEventListener("load", fitSidebarToMain, { once: true });
-                img.addEventListener("error", fitSidebarToMain, { once: true });
+            renderMainArticles();
+            loadSidebarArticlesFromHome();
+            initThemeToggle();
+
+            window.addEventListener('load', trimSidebarToMainEnd);
+            window.addEventListener('resize', trimSidebarToMainEnd);
+
+            const mainCol = document.querySelector('.movies-main');
+            if (mainCol && typeof ResizeObserver !== 'undefined') {
+                new ResizeObserver(trimSidebarToMainEnd).observe(mainCol);
             }
         });
-
-        console.log("BS360 BUSINESS PAGE LOADED", {
-            localBusiness: localBusiness.length,
-            homeBusiness: homeBusiness.length,
-            totalBusiness: allBusiness.length,
-            trending: trendingArticles.length,
-            latest: latestArticles.length,
-            topNews: topNewsArticles.length
-        });
-    })
-    .catch(function (error) {
-        console.error("BS360 BUSINESS ERROR:", error);
-
-        show(
-            "businessGrid",
-            '<div class="loading">బిజినెస్ వార్తలు లోడ్ కాలేదు. index.html ఫైల్‌ను తనిఖీ చేయండి.</div>'
-        );
-    });
-
-    /* 11. RECHECK WHEN NEEDED */
-    window.addEventListener("resize", fitSidebarToMain);
-    window.addEventListener("load", fitSidebarToMain);
-
-    document.addEventListener("load", function (event) {
-        if (
-            event.target &&
-            event.target.tagName === "IMG" &&
-            event.target.closest(".business-main")
-        ) {
-            fitSidebarToMain();
-        }
-    }, true);
-
-    /* Update height if the business article column changes size */
-    const businessMain = document.querySelector(".business-main");
-
-    if (businessMain && "ResizeObserver" in window) {
-        const mainResizeObserver = new ResizeObserver(function () {
-            fitSidebarToMain();
-        });
-
-        mainResizeObserver.observe(businessMain);
-    }
-
-    /* Prevent images from being dragged */
-    document.querySelectorAll("img").forEach(function (img) {
-        img.addEventListener("dragstart", function (event) {
-            event.preventDefault();
-        });
-    });
-
-    removeBusinessBoxes();
-});
-</script>
-
-
-
+    </script>
 </body>
+
 </html>
