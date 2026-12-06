@@ -565,6 +565,66 @@
         height: auto !important;
     }
 }
+
+
+
+        /* సైడ్‌బార్ ఆర్టికల్ ఐటెమ్‌కి ఎత్తు పెంచి ఇమేజ్ & టెక్స్ట్ సమానంగా ఉంచడం */
+.sidebar-articles-list {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+}
+
+.sidebar-article-link {
+    display: flex !important;
+    align-items: stretch !important; /* టెక్స్ట్ మరియు ఇమేజ్ సమాన ఎత్తులోకి సాగుతాయి */
+    justify-content: space-between !important;
+    gap: 12px !important;
+    min-height: 75px !important; /* ఎత్తు కొంచెం పెంచబడింది */
+    padding: 0 !important;
+    border: none !important;
+}
+
+.sidebar-article-text {
+    flex: 1 !important;
+    min-width: 0 !important;
+    display: flex !important;
+    align-items: center !important; /* టెక్స్ట్‌ని వర్టికల్‌గా మధ్యలోకి తెస్తుంది */
+}
+
+.sidebar-article-text p {
+    font-size: 14px !important;
+    line-height: 1.45 !important;
+    margin: 0 !important;
+    font-weight: 600 !important;
+}
+
+/* ఇమేజ్ మరియు టెక్స్ట్ సమాన ఎత్తు ఉండటానికి */
+.sidebar-article-link img {
+    width: 105px !important; /* ఇమేజ్ విడ్త్ పెరిగింది */
+    height: 100% !important;  /* టెక్స్ట్ బాక్స్ ఎత్తుతో సమానంగా మారుతుంది */
+    min-height: 75px !important;
+    object-fit: cover !important;
+    border-radius: 5px !important;
+    flex-shrink: 0 !important;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+    .sidebar-article-link {
+        min-height: 70px !important;
+        gap: 10px !important;
+    }
+
+    .sidebar-article-text p {
+        font-size: 13.5px !important;
+    }
+
+    .sidebar-article-link img {
+        width: 95px !important;
+        min-height: 70px !important;
+    }
+}
     </style>
 </head>
 
