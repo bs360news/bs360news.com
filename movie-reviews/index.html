@@ -920,6 +920,22 @@
                 new ResizeObserver(trimSidebarToMainEnd).observe(mainCol);
             }
         });
+
+
+        function trimSidebarToMainEnd() {
+    const sidebar = document.querySelector('.article-sidebar');
+    if (!sidebar) return;
+
+    const sidebarBoxes = Array.from(sidebar.querySelectorAll('.sidebar-box'));
+    const sidebarItems = Array.from(sidebar.querySelectorAll('.sidebar-article-item'));
+
+    sidebarBoxes.forEach((box) => {
+        box.style.display = '';
+    });
+    sidebarItems.forEach((item) => {
+        item.style.display = '';
+    });
+}
     </script>
 </body>
 
