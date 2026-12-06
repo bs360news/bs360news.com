@@ -516,6 +516,55 @@
                 grid-template-columns: 1fr;
             }
         }
+
+
+
+        /* సైడ్‌బార్ ఆర్టికల్స్ హైట్ (Laptop & Mobile) కొంచెం పెంచడానికి */
+.sidebar-articles-list {
+    gap: 14px !important;
+}
+
+.sidebar-article-link {
+    padding: 6px 0 !important;
+    gap: 12px !important;
+    min-height: 64px;
+    align-items: center;
+}
+
+.sidebar-article-text p {
+    font-size: 13.5px !important;
+    line-height: 1.5 !important;
+}
+
+.sidebar-article-link img {
+    width: 98px !important;
+    aspect-ratio: 16 / 9 !important;
+    height: auto !important;
+    border-radius: 5px;
+}
+
+/* Mobile లో సైడ్‌బార్ ఆర్టికల్స్ హైట్ కొంచెం పెంచడానికి */
+@media (max-width: 768px) {
+    .sidebar-articles-list {
+        gap: 14px !important;
+    }
+
+    .sidebar-article-link {
+        padding: 8px 0 !important;
+        min-height: 68px;
+    }
+
+    .sidebar-article-text p {
+        font-size: 13.5px !important;
+        line-height: 1.5 !important;
+    }
+
+    .sidebar-article-link img {
+        width: 92px !important;
+        aspect-ratio: 16 / 9 !important;
+        height: auto !important;
+    }
+}
     </style>
 </head>
 
@@ -645,7 +694,19 @@
                 <p>O.M Movie Review: ధనుష్, మమ్ముట్టి, సాయి పల్లవి నటించిన O.M సినిమా ఎలా ఉంది?</p>
             </div>
         </article>
+      <article class="news-item post" data-url="/movie-reviews/ene-repeat-movie-review-vishwak-sen-tharun-bhascker-telugu-movie-story-rating-review-cast-crew-public-talk-box-office-bs-360-news.html">
+            <img src="/ene-repeat-movie-review.jpg" alt="ENE Repeat మూవీ రివ్యూ - విశ్వక్ సేన్, అభినవ్ గోమటం" loading="lazy">
+            <div class="news-content">
+                <p>ENE Repeat Movie Review: విశ్వక్ సేన్, అభినవ్ గోమటం నటించిన సినిమా ఎలా ఉంది?</p>
+            </div>
+        </article>
 
+        <article class="news-item post" data-url="/movie-reviews/itlu-arjuna-movie-review-aneesh-anaswara-rajan-telugu-movie-story-review-rating-cast-crew-thaman-music-release-date-public-talk-box-office-analysis-bs-360-news.html">
+            <img src="/itlu-arjuna-movie-review.jpg" alt="ఇట్లు అర్జున మూవీ రివ్యూ - అనీష్, అనస్వర రాజన్" loading="lazy">
+            <div class="news-content">
+                <p>ఇట్లు అర్జున మూవీ రివ్యూ: కొత్త హీరో అనీష్ ఆకట్టుకున్నాడా?</p>
+            </div>
+        </article>
     </div>
 
     <!-- FOOTER -->
