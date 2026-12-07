@@ -869,3 +869,17 @@ body.dark-mode .more-articles {
         min-width: 0;
     }
 }
+
+
+
+/* ================= LAPTOP MAIN LAYOUT (BIGGER SIDEBAR) ================= */
+.top-content-layout,
+.sports-apts-trending-layout,
+.business-world-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(330px, 1fr) !important; /* సైడ్‌బార్ వెడల్పు 330px కి పెంచబడింది */
+    gap: 24px;
+    align-items: start;
+    width: 100%;
+    min-width: 0;
+}
