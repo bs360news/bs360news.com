@@ -1,499 +1,8 @@
-/* =========================================
-   LATEST SIDEBAR - EXACT TOP NEWS TEXT SIZE
-========================================= */
-
-#latestSidebar .sidebar-item-title,
-#latestSidebar .news-content p,
-#latestSidebar .news-content h2,
-#latestSidebar .news-content h3,
-#latestSidebar .news-item h2,
-#latestSidebar .news-item h3,
-#latestSidebar .news-item a {
-    font-size: 14px !important;
-    line-height: 1.4 !important;
-    font-weight: 400 !important;
-    margin: 0 !important;
-}
-
-/* BS 360 NEWS - COMPLETE DARK MODE FIX */
-
-body.dark-mode {
-    background: #121212 !important;
-    color: #f1f1f1 !important;
-}
-
-body.dark-mode .bs-header,
-body.dark-mode .page,
-body.dark-mode .homepage-news-layout,
-body.dark-mode .movie-reviews-section,
-body.dark-mode .business-national-world-row,
-body.dark-mode .sidebar-box,
-body.dark-mode .movie-card,
-body.dark-mode .page-title,
-body.dark-mode .breaking,
-body.dark-mode .top-content-layout,
-body.dark-mode .sports-apts-trending-layout {
-    background-color: #1e1e1e !important;
-    color: #f1f1f1 !important;
-}
-
-body.dark-mode .section-heading,
-body.dark-mode .section-head h2,
-body.dark-mode .sidebar-title,
-body.dark-mode .news-item,
-body.dark-mode .news-item h3,
-body.dark-mode .news-item p,
-body.dark-mode .news-item a,
-body.dark-mode .movie-card-title,
-body.dark-mode .sidebar-item-title,
-body.dark-mode .most-read-title,
-body.dark-mode .entertainment-featured h3,
-body.dark-mode .entertainment-small-grid h3,
-body.dark-mode .national-world-grid h3,
-body.dark-mode .top-side-article h3,
-body.dark-mode .bottom-news-card h3 {
-    color: #f1f1f1 !important;
-}
-
-body.dark-mode .latest-news-column,
-body.dark-mode .trending-news-column,
-body.dark-mode .top-side-article,
-body.dark-mode .sidebar-item,
-body.dark-mode .most-read-item {
-    border-color: #444 !important;
-}
-
-body.dark-mode .headlines-bar,
-body.dark-mode .ad-space {
-    background: #222 !important;
-    color: #eee !important;
-    border-color: #444 !important;
-}
-
-body.dark-mode .bs-dark-btn {
-    background: #333 !important;
-    color: #fff !important;
-    border-color: #555 !important;
-}
-
-body.dark-mode .movie-reviews-section,
-body.dark-mode #movieReviewsSection {
-    background: #1e1e1e !important;
-}
-
-body.dark-mode #movieReviewsSection article,
-body.dark-mode .movie-reviews-section article {
-    background: #292929 !important;
-}
-
-body.dark-mode .movie-reviews-section h2,
-body.dark-mode #movieReviewsSection h2 {
-    color: #fff !important;
-}
-
-/* SPORTS PAGE - LAPTOP SIDEBAR STICKY SCROLL */
-@media (min-width: 1101px) {
-
-    .main-layout {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) 320px;
-        gap: 22px;
-        align-items: start;
-        overflow: visible !important;
-    }
-
-    .sports-main {
-        min-width: 0;
-        overflow: visible !important;
-    }
-
-    .article-sidebar {
-        position: sticky !important;
-        top: 15px;
-        align-self: start;
-        height: calc(100vh - 30px);
-        max-height: calc(100vh - 30px);
-        overflow-y: auto !important;
-        overflow-x: hidden !important;
-        scrollbar-width: thin !important;
-    }
-
-    .article-sidebar::-webkit-scrollbar {
-        display: block !important;
-        width: 5px !important;
-    }
-
-}
-
-/* Remove horizontal scrolling */
-
-#trendingSidebar *,
-#latestSidebar *,
-#topNewsSidebar * {
-    max-width: 100%;
-}
-
-/* National Articles Text Color */
-#moviesGrid .news-item,
-#moviesGrid .news-item h3,
-#moviesGrid .news-item p,
-#moviesGrid .news-item a {
-    color: var(--text-color, #222);
-}
-
-/* Dark Mode */
-body.dark-mode #moviesGrid .news-item h3,
-body.dark-mode #moviesGrid .news-item p,
-body.dark-mode #moviesGrid .news-item a {
-    color: #ffffff !important;
-}
-
-/* LAPTOP ONLY - 16:9 MAIN ARTICLE IMAGES */
-@media (min-width: 769px) {
-    .movies-grid .news-item img {
-        width: 100%;
-        aspect-ratio: 16 / 9;
-        height: auto;
-        object-fit: cover;
-        display: block;
-    }
-}
-
-/* SIDEBAR - LEFT IMAGE RIGHT TEXT - ALL DEVICES */
-
-#trendingSidebar .news-item,
-#latestSidebar .news-item,
-#topNewsSidebar .news-item {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: flex-start !important;
-    gap: 12px !important;
-    width: 100% !important;
-    margin-bottom: 18px !important;
-    padding-bottom: 14px !important;
-}
-
-#trendingSidebar .news-item img,
-#latestSidebar .news-item img,
-#topNewsSidebar .news-item img {
-    width: 115px !important;
-    min-width: 115px !important;
-    height: 90px !important;
-    object-fit: cover !important;
-    display: block !important;
-}
-
-#trendingSidebar .news-item h2,
-#trendingSidebar .news-item h3,
-#latestSidebar .news-item h2,
-#latestSidebar .news-item h3,
-#topNewsSidebar .news-item h2,
-#topNewsSidebar .news-item h3 {
-    font-size: 17px !important;
-    line-height: 1.5 !important;
-    font-weight: 600 !important;
-    margin: 0 !important;
-}
-
-#trendingSidebar .news-item a,
-#latestSidebar .news-item a,
-#topNewsSidebar .news-item a {
-    font-size: 17px !important;
-    line-height: 1.5 !important;
-}
-
-.sidebar-title {
-    font-size: 21px !important;
-    margin-bottom: 15px !important;
-}
-
 /* =========================================================
-   BS 360 NEWS — HOMEPAGE STYLE.CSS
-   Based on the supplied index.html structure
-   Desktop: Top/Entertainment + Latest, Sports/AP&TS + Trending,
-   Business + National + World in three columns.
+   BS 360 NEWS — CLEAN HOMEPAGE STYLE.CSS
 ========================================================= */
 
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#fff;color:#191919;font-family:Arial,"Noto Sans Telugu",sans-serif;line-height:1.55}
-img{display:block;max-width:100%}
-a{color:inherit;text-decoration:none}
-a:hover{color:#075aaa}
-.container{width:min(1200px,94%);margin-inline:auto}
-
-/* Header */
-.bs-header{background:#fff;border-bottom:1px solid #ddd}
-.bs-header-top{width:min(1400px,96%);margin:auto;min-height:96px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:10px 0}
-.bs-brand{display:flex;align-items:center;gap:12px;min-width:0}
-.bs-logo{width:70px;height:70px;object-fit:contain}
-.bs-brand-name{display:flex;flex-direction:column}
-.bs-brand-title{display:flex;gap:4px;align-items:center;font-size:46px;line-height:1.08;font-weight:900;white-space:nowrap}
-.brand-bs,.brand-news{color:#111}.brand-360{color:#e60000}
-.bs-tagline{font-size:12px;letter-spacing:2px;color:#555}
-.bs-header-actions{display:flex;align-items:center;gap:14px}
-.bs-dark-btn{border:1px solid #ccc;background:#f5f5f5;color:#222;padding:7px 11px;border-radius:5px;cursor:pointer}
-.bs-live{display:flex;align-items:center;gap:6px;font-weight:800;color:#e00000;font-size:13px}
-.bs-live-dot{width:9px;height:9px;border-radius:50%;background:#e00000}
-.bs-navigation{display:flex;gap:0;align-items:center;padding:0 max(2%,calc((100% - 1400px)/2));background:#075aaa;overflow-x:auto;scrollbar-width:none}
-.bs-navigation::-webkit-scrollbar{display:none}
-.bs-navigation a{display:block;flex:0 0 auto;padding:11px 19px;color:#fff;font-weight:700;white-space:nowrap}
-.bs-navigation a:hover{background:#e60000;color:#fff}
-
-/* Headlines */
-.headlines-bar{background:#f3f5f7;border-bottom:1px solid #ddd}
-.headlines-bar .container{display:flex;align-items:center;gap:14px;min-height:42px}
-.headlines-label{flex:0 0 auto;color:#e00000;font-size:13px;font-weight:900}
-.headlines-text{font-size:14px;font-weight:600}
-
-/* Page layout */
-.homepage-news-layout{width:min(1400px,96%);margin:22px auto 36px;min-width:0}
-.top-content-layout,.sports-apts-trending-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,.88fr);gap:22px;align-items:stretch;width:100%;min-width:0}
-.top-content-layout{margin-bottom:26px}
-.top-left-column,.sports-apts-left-column{display:flex;flex-direction:column;gap:26px;min-width:0}
-.top-left-column>* ,.sports-apts-left-column>*{min-width:0}
-.section-heading{margin:0 0 14px;padding:0 0 8px 11px;border-left:5px solid #075aaa;border-bottom:2px solid #e2e2e2;font-size:21px;line-height:1.4;font-weight:900;color:#171717}
-
-/* Top news: main story, mini cards, side list */
-.top-news-group{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(210px,.85fr);gap:18px;align-items:start;min-width:0}
-.top-main-column,.top-side-column{min-width:0}
-.top-main-column>.news-item img{width:100%;aspect-ratio:16/9;object-fit:cover}
-.top-main-column>.news-item .news-content p{margin:8px 0 14px;font-size:22px;line-height:1.4;font-weight:800}
-.top-bottom-articles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.bottom-news-card{min-width:0}
-.bottom-news-card img{width:100%;aspect-ratio:16/10;object-fit:cover}
-.bottom-news-card h3{margin:6px 0;font-size:14px;line-height:1.45}
-.bottom-news-card p{margin:4px 0;font-size:13px;color:#777}
-.top-side-articles{display:flex;flex-direction:column;gap:0}
-.top-side-article{display:grid;grid-template-columns:minmax(0,1fr) 100px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #e5e5e5;min-width:0}
-.top-side-article h3{margin:0;font-size:14px;line-height:1.45}
-.top-side-article img{width:100px;height:70px;object-fit:cover}
-
-/* Entertainment, Sports and AP&TS common feature layout */
-.entertainment-section{width:100%;min-width:0}
-.entertainment-layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:15px;align-items:start}
-.entertainment-featured,.entertainment-small-grid{min-width:0}
-.entertainment-featured img{width:100%;aspect-ratio:16/10;object-fit:cover}
-.entertainment-featured h3{margin:7px 0;font-size:19px;line-height:1.42}
-.entertainment-small-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 11px}
-.entertainment-small-grid article{min-width:0}
-.entertainment-small-grid img{width:100%;aspect-ratio:16/10;object-fit:cover}
-.entertainment-small-grid h3{margin:5px 0 0;font-size:14px;line-height:1.42}
-.entertainment-bottom-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:15px}
-.entertainment-bottom-grid img{width:100%;aspect-ratio:16/10;object-fit:cover}
-.entertainment-bottom-grid h3{margin:5px 0;font-size:13px;line-height:1.4}
-
-/* Latest / Trending sidebar — image left, headline right */
-.latest-news-column,.trending-news-column{min-width:0;height:100%;padding-left:17px;border-left:1px solid #ddd}
-.latest-news-column>.news-item,.trending-news-list>.news-item{display:grid;grid-template-columns:105px minmax(0,1fr);gap:11px;align-items:center;margin:0;padding:11px 0;border-bottom:1px solid #e5e5e5;min-width:0}
-.latest-news-column>.news-item>a img,.trending-news-list>.news-item>a img{width:105px;height:74px;object-fit:cover}
-.latest-news-column .news-content p,.trending-news-list .news-content p{margin:0;font-size:14px;line-height:1.48;font-weight:700}
-
-/* Ad space */
-.ad-space{min-height:90px;margin:24px 0;display:flex;align-items:center;justify-content:center;background:#fafafa;border:1px solid #eee;color:#888;font-size:12px}
-
-/* Bigg Boss: retain horizontal scroll look */
-.bigboss-section{width:100%;background-image:url("bigboss-bg.png");background-size:cover;background-position:center;background-repeat:no-repeat;padding:20px 0 24px;margin:25px 0;overflow:hidden}
-.bigboss-heading,.bigboss-scroll{width:min(1400px,96%);margin-left:auto;margin-right:auto}
-.bigboss-heading{margin-bottom:15px}
-.bigboss-heading span{display:inline-block;color:#fff;font-size:22px;font-weight:800;border-left:5px solid #1976ff;padding-left:10px}
-.bigboss-scroll{display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;scroll-behavior:smooth;padding-bottom:10px;cursor:grab;scrollbar-width:thin;scrollbar-color:#1976ff #222}
-.bigboss-scroll:active{cursor:grabbing}
-.bigboss-card{flex:0 0 250px;min-width:0;cursor:pointer;transition:transform .2s ease}
-.bigboss-card:hover{transform:translateY(-3px)}
-.bigboss-card img{width:100%;height:155px;object-fit:cover;border-radius:5px}
-.bigboss-card h3{margin:8px 0 0;color:#fff;font-size:15px;line-height:1.45;font-weight:700;background:rgba(0,0,0,.78);padding:8px 9px;border-radius:6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-
-/* Movie Reviews: retain horizontal scroll */
-.movie-reviews-section{width:100%;margin:28px 0;padding:20px 0;overflow:hidden;background:#fff}
-.movie-reviews-heading,.movie-reviews-scroll{width:min(1400px,96%);margin-left:auto;margin-right:auto}
-.movie-reviews-heading{margin-bottom:15px}
-.movie-reviews-heading span{display:inline-block;padding-left:10px;border-left:5px solid #075aaa;font-size:22px;font-weight:900}
-.movie-reviews-scroll{display:flex;gap:16px;overflow-x:auto;padding-bottom:10px;scroll-behavior:smooth}
-.movie-review-card{flex:0 0 250px;min-width:0;cursor:pointer}
-.movie-review-card img{width:100%;height:150px;object-fit:cover;border-radius:5px}
-.movie-review-card h3{margin:8px 0;font-size:15px;line-height:1.5}
-
-/* Business | World | National — three adjacent sections */
-.business-national-world-row{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:22px;align-items:start;width:100%;margin:30px 0;min-width:0}
-.business-national-world-row>section{display:block!important;width:100%;min-width:0;margin:0;float:none;clear:none;grid-column:auto!important}
-.business-national-world-row #businessSection{order:1}
-.business-national-world-row #worldSection{order:2}
-.business-national-world-row #nationalSection{order:3}
-
-/* Business feature image first, two smaller stories below */
-.business-national-world-row #businessSection .entertainment-layout{display:flex;flex-direction:column;gap:12px}
-.business-national-world-row #businessSection .entertainment-featured{width:100%}
-.business-national-world-row #businessSection .entertainment-featured img{width:100%;aspect-ratio:16/9;height:auto;object-fit:cover}
-.business-national-world-row #businessSection .entertainment-featured h3{font-size:18px}
-.business-national-world-row #businessSection .entertainment-small-grid{width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.business-national-world-row #businessSection .entertainment-small-grid article:nth-child(n+3){display:none}
-.business-national-world-row #businessSection>.entertainment-bottom-grid{display:none!important}
-
-/* National and World: one lead image + two small stories */
-.business-national-world-row .national-world-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;width:100%}
-.business-national-world-row .national-world-grid article{min-width:0}
-.business-national-world-row .national-world-grid article:first-child{grid-column:1/-1}
-.business-national-world-row .national-world-grid article:first-child img{aspect-ratio:16/9}
-.business-national-world-row .national-world-grid img{width:100%;aspect-ratio:4/3;height:auto;object-fit:cover}
-.business-national-world-row .national-world-grid h3{margin:5px 0 0;font-size:14px;line-height:1.42}
-
-/* Footer */
-.site-footer{margin-top:40px;padding:28px 0 0;background:#171717;color:#fff}
-.footer-inner{display:grid;grid-template-columns:1fr 1fr;gap:30px;padding-bottom:24px}
-.footer-column h3,.footer-contact h3{margin:0 0 12px;font-size:18px}
-.footer-links{display:flex;flex-wrap:wrap;gap:10px 16px}
-.footer-links a{color:#eee;font-size:14px}
-.footer-contact p{margin:6px 0}
-.copyright{padding:14px 3%;text-align:center;border-top:1px solid #444;color:#ccc;font-size:13px}
-
-/* Dark mode */
-body.dark-mode{background:#151515;color:#eee}
-body.dark-mode .bs-header,body.dark-mode .movie-reviews-section{background:#1d1d1d}
-body.dark-mode .brand-bs,body.dark-mode .brand-news,body.dark-mode .section-heading{color:#fff}
-body.dark-mode .bs-tagline{color:#ccc}
-body.dark-mode .headlines-bar{background:#222;border-color:#444}
-body.dark-mode .headlines-text{color:#eee}
-body.dark-mode .section-heading,body.dark-mode .latest-news-column,body.dark-mode .trending-news-column{border-color:#444}
-body.dark-mode .latest-news-column>.news-item,body.dark-mode .trending-news-list>.news-item,body.dark-mode .top-side-article{border-color:#444}
-body.dark-mode .bs-dark-btn{background:#333;color:#fff;border-color:#555}
-body.dark-mode .ad-space{background:#222;border-color:#444}
-
-/* Tablet */
-@media (min-width:701px) and (max-width:1050px){
-  .bs-brand-title{font-size:38px}
-  .top-content-layout,.sports-apts-trending-layout{grid-template-columns:minmax(0,1.65fr) minmax(235px,.9fr);gap:15px}
-  .top-news-group{grid-template-columns:minmax(0,1fr)}
-  .top-side-articles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
-  .business-national-world-row{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-  .business-national-world-row #worldSection{grid-column:1/-1}
-}
-
-/* MOVIE REVIEWS - DARK BLUE BACKGROUND */
-#movieReviewsSection,
-.movie-reviews-section,
-#movieReviewsSection .movie-reviews-container {
-    background-color: #90CAF9 !important;
-}
-
-/* Section Heading */
-#movieReviewsSection h2,
-.movie-reviews-section h2 {
-    color: #003366 !important;
-}
-
-/* Movie Review Cards */
-#movieReviewsSection article,
-.movie-reviews-section article {
-    background-color: #E3F2FD !important;
-    border-radius: 8px;
-    padding: 10px;
-}
-
-/* =========================================
-   ALL SECTIONS — LIGHT NEWS HEADLINES
-   Main / Hero headlines remain unchanged
-========================================= */
-
-/* Top side small news */
-.top-side-article h3,
-.top-side-article h3 a {
-    font-weight: 400 !important;
-}
-
-/* Latest and Trending news */
-.latest-news-column .news-content p,
-.trending-news-list .news-content p {
-    font-weight: 400 !important;
-}
-
-/* Small news cards */
-.bottom-news-card h3,
-.entertainment-small-grid h3,
-.entertainment-bottom-grid h3 {
-    font-weight: 400 !important;
-}
-
-/* Sports, AP & TS, Entertainment, Business,
-   National and World sections */
-.entertainment-featured h3,
-.entertainment-small-grid article h3,
-.national-world-grid h3,
-#businessSection h3,
-#nationalSection h3,
-#worldSection h3,
-#sportsSection h3,
-#aptsSection h3 {
-    font-weight: 400 !important;
-}
-
-/* Bigg Boss and Movie Reviews */
-.bigboss-card h3,
-.movie-review-card h3 {
-    font-weight: 400 !important;
-}
-
-/* Main headline under the large image:
-   Keep existing bold appearance */
-.top-main-column > .news-item .news-content p {
-    font-weight: 800 !important;
-}
-
-/* BS 360 NEWS — Manual Scroll Navigation */
-.bs-navigation {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-
-    width: 100%;
-    max-width: 100%;
-    padding: 8px 10px;
-
-    overflow-x: auto;
-    overflow-y: hidden;
-    white-space: nowrap;
-
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior-x: contain;
-    scrollbar-width: thin;
-    scroll-behavior: smooth;
-}
-
-.bs-navigation a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-
-    flex: 0 0 auto;
-    white-space: nowrap;
-
-    padding: 9px 12px;
-    font-size: 14px;
-    line-height: 1.4;
-    text-decoration: none;
-}
-
-/* Home icon size */
-.bs-navigation .nav-home svg {
-    width: 17px;
-    height: 17px;
-    flex-shrink: 0;
-}
-
-/* NAVIGATION SIZE REDUCE */
-.bs-navigation {
-    gap: 8px !important;
-    padding: 6px 10px !important;
-}
-
-.bs-navigation a {
-    font-size: 13px !important;
-    padding: 6px 9px !important;
-    line-height: 1.3 !important;
-}
-
-* {
+*, *::before, *::after {
     box-sizing: border-box;
 }
 
@@ -507,13 +16,12 @@ body {
     background: #f3f5f7;
     color: #111827;
     font-family: Arial, "Noto Sans Telugu", "Segoe UI", sans-serif;
-    line-height: 1.6;
+    line-height: 1.55;
     overflow-x: hidden;
 }
 
 img {
     display: block;
-    width: 100%;
     max-width: 100%;
 }
 
@@ -522,20 +30,26 @@ a {
     text-decoration: none;
 }
 
+a:hover {
+    color: #075aaa;
+}
+
 button {
     font: inherit;
 }
 
-/* HEADER */
+.container {
+    width: min(1200px, 94%);
+    margin-inline: auto;
+}
 
+/* ================= HEADER & STICKY NAVIGATION ================= */
 .bs-header {
-    position: relative !important;
-    top: auto !important;
-    z-index: auto !important;
     width: 100%;
     background: #fff;
-    box-shadow: none;
+    border-bottom: 1px solid #ddd;
 }
+
 .bs-header-top {
     width: min(1400px, 96%);
     min-height: 78px;
@@ -574,10 +88,9 @@ button {
 .bs-brand-title {
     display: inline-flex;
     align-items: center;
-    text-decoration: none;
     font-size: 27px;
     font-weight: 900;
-    letter-spacing: -.5px;
+    letter-spacing: -0.5px;
     white-space: nowrap;
 }
 
@@ -592,26 +105,26 @@ button {
 }
 
 .bs-tagline {
-    margin-top: 4px;
+    margin-top: 3px;
     font-size: 11px;
     font-weight: 700;
     color: #555;
-    letter-spacing: .5px;
+    letter-spacing: 0.5px;
 }
 
 .bs-header-actions {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 14px;
     flex-shrink: 0;
 }
 
 .bs-dark-btn {
     border: 1px solid #d1d5db;
-    background: #fff;
+    background: #f5f5f5;
     color: #111827;
     border-radius: 5px;
-    padding: 7px 10px;
+    padding: 7px 11px;
     cursor: pointer;
     white-space: nowrap;
     font-size: 13px;
@@ -625,13 +138,13 @@ button {
     white-space: nowrap;
     font-size: 13px;
     font-weight: 900;
-    color: #111;
+    color: #e00000;
 }
 
 .bs-live-dot {
     display: inline-block;
-    width: 10px;
-    height: 10px;
+    width: 9px;
+    height: 9px;
     border-radius: 50%;
     background: #e60000;
     animation: livePulse 1.2s infinite;
@@ -639,21 +152,23 @@ button {
 
 @keyframes livePulse {
     0%, 100% { opacity: 1; }
-    50% { opacity: .35; }
+    50% { opacity: 0.35; }
 }
 
-/* NAVIGATION */
-
 .bs-navigation {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
     width: 100%;
     display: flex;
     align-items: center;
     flex-wrap: nowrap;
-    gap: 0;
+    gap: 6px;
+    padding: 6px max(2%, calc((100% - 1400px) / 2));
     overflow-x: auto;
     overflow-y: hidden;
     white-space: nowrap;
-    background: #0759a5;
+    background: #075aaa;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
 }
@@ -662,15 +177,29 @@ button {
     display: none;
 }
 
+.bs-navigation .nav-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.bs-navigation .nav-home svg {
+    display: block;
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
+
 .bs-navigation a {
     flex: 0 0 auto;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
-    padding: 12px 15px;
+    gap: 5px;
+    padding: 8px 11px;
     color: #fff;
-    font-size: 14px;
+    font-size: 13px;
+    line-height: 1.3;
     font-weight: 700;
     border-bottom: 3px solid transparent;
     white-space: nowrap;
@@ -683,260 +212,463 @@ button {
     color: #fff;
 }
 
-/* BREAKING NEWS */
-
-.breaking {
+/* ================= HOMEPAGE MAIN STRUCTURE ================= */
+.homepage-news-layout {
     width: min(1400px, 96%);
-    margin: 12px auto 0;
-    background: #fff;
-    display: flex;
-    align-items: center;
-    overflow: hidden;
-    border-radius: 6px;
-    border: 1px solid #e5e7eb;
-}
-
-.breaking-title {
-    background: #e50914;
-    color: #fff;
-    padding: 8px 16px;
-    font-size: 13px;
-    font-weight: 900;
-    white-space: nowrap;
-}
-
-.breaking-text {
-    padding: 8px 15px;
-    font-size: 14px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    color: #111827;
-}
-
-/* PAGE */
-
-.page {
-    width: min(1400px, 96%);
-    margin: 15px auto 35px;
-}
-
-.page-title {
-    background: #fff;
-    border-left: 5px solid #e50914;
-    padding: 12px 15px;
-    margin-bottom: 18px;
-    font-size: 24px;
-    font-weight: 900;
-}
-
-.main-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 320px;
-    gap: 22px;
-    align-items: start;
-}
-
-.movies-main {
+    margin: 22px auto 36px;
     min-width: 0;
 }
 
-.section {
-    margin-bottom: 30px;
+.top-content-layout,
+.sports-apts-trending-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 0.88fr);
+    gap: 22px;
+    align-items: start;
+    width: 100%;
+    min-width: 0;
 }
 
-.section-head {
+.top-content-layout {
+    margin-bottom: 26px;
+}
+
+.top-left-column,
+.sports-apts-left-column {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    min-width: 0;
+}
+
+.top-left-column > *,
+.sports-apts-left-column > * {
+    min-width: 0;
+}
+
+/* Section Headings */
+.section-heading {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 12px;
-    border-bottom: 2px solid #e50914;
-    padding-bottom: 7px;
-}
-
-.section-head h2 {
-    margin: 0;
+    gap: 10px;
+    margin: 0 0 14px;
+    padding: 0 0 8px 11px;
+    border-left: 5px solid #075aaa;
+    border-bottom: 2px solid #e2e2e2;
     font-size: 21px;
-    font-weight: 900;
-    color: #111827;
+    line-height: 1.4;
+    font-weight: 800;
+    color: #111111;
 }
 
-.section-head h2 span {
-    color: #e50914;
+.more-articles {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #0066cc;
+    white-space: nowrap;
 }
 
-/* MAIN NEWS GRID */
+.more-articles:hover {
+    text-decoration: underline;
+}
 
-.movies-grid {
+/* ================= TOP NEWS ================= */
+.top-news-group {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1.45fr) minmax(220px, 0.85fr);
+    gap: 18px;
+    align-items: start;
+    min-width: 0;
+}
+
+.top-main-column,
+.top-side-column {
+    min-width: 0;
+}
+
+.top-main-column > .news-item img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.top-main-column > .news-item .news-content p {
+    margin: 8px 0 14px;
+    font-size: 22px;
+    line-height: 1.4;
+    font-weight: 800;
+}
+
+.top-bottom-articles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
 }
 
-.movie-card {
-    display: block;
-    background: #fff;
-    border-radius: 7px;
-    overflow: hidden;
+.bottom-news-card {
     min-width: 0;
-    transition: transform .2s ease, box-shadow .2s ease;
 }
 
-.movie-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 5px 18px rgba(0,0,0,.10);
-}
-
-.movie-card img {
+.bottom-news-card img {
     width: 100%;
-    aspect-ratio: 16/9;
+    aspect-ratio: 16 / 10;
     object-fit: cover;
+    border-radius: 5px;
 }
 
-.movie-card-content {
-    padding: 9px;
-}
-
-.movie-card-title {
-    margin: 0;
-    color: #111827;
+.bottom-news-card h3 {
+    margin: 6px 0 0;
     font-size: 14px;
     line-height: 1.45;
-    font-weight: 400 !important;
-    display: -webkit-box;
-    -webkit-line-clamp: 4;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+    font-weight: 500;
 }
 
-/* SIDEBAR */
-
-.article-sidebar {
+.top-side-articles {
     display: flex;
     flex-direction: column;
-    gap: 18px;
-    min-width: 0;
-    min-height: 0;
 }
 
-.sidebar-box {
-    background: #fff;
-    border-radius: 8px;
-    padding: 14px;
-    border: 1px solid #e5e7eb;
-    min-width: 0;
-}
-
-.sidebar-title {
-    font-size: 19px;
-    line-height: 1.3;
-    font-weight: 900;
-    color: #111827;
-    padding-bottom: 9px;
-    margin-bottom: 5px;
-    border-bottom: 3px solid #e50914;
-}
-
-.sidebar-item,
-.most-read-item {
-    display: flex;
-    align-items: center;
+.top-side-article {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 105px;
     gap: 10px;
+    align-items: center;
     padding: 10px 0;
-    border-bottom: 1px solid #e5e7eb;
-    text-decoration: none;
-    color: inherit;
+    border-bottom: 1px solid #e5e5e5;
+    min-width: 0;
 }
 
-.sidebar-item:last-child,
-.most-read-item:last-child {
-    border-bottom: none;
+.top-side-article .article-text p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.45;
+    font-weight: 500;
 }
 
-.sidebar-item img {
-    width: 100px;
-    height: 65px;
+.top-side-article img {
+    width: 105px;
+    height: 74px;
     object-fit: cover;
-    border-radius: 6px;
+    border-radius: 4px;
+}
+
+/* ================= ENTERTAINMENT, SPORTS & AP&TS ================= */
+.entertainment-section {
+    width: 100%;
+    min-width: 0;
+}
+
+.entertainment-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+}
+
+.entertainment-featured,
+.entertainment-right-column,
+.entertainment-small-grid {
+    min-width: 0;
+}
+
+.entertainment-right-column {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.entertainment-featured img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.entertainment-featured h3 {
+    margin: 8px 0 0;
+    font-size: 18px;
+    line-height: 1.45;
+    font-weight: 600;
+}
+
+.entertainment-small-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.entertainment-small-grid article {
+    min-width: 0;
+}
+
+.entertainment-small-grid img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.entertainment-small-grid h3 {
+    margin: 6px 0 0;
+    font-size: 14px;
+    line-height: 1.42;
+    font-weight: 500;
+}
+
+.entertainment-mini-grid article a {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+}
+
+.entertainment-mini-grid article img {
+    width: 115px;
+    height: 82px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border-radius: 5px;
+}
+
+.entertainment-mini-grid article h3 {
+    flex: 1;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.45;
+    font-weight: 500;
+}
+
+.entertainment-bottom-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+}
+
+.entertainment-bottom-grid article {
+    min-width: 0;
+}
+
+.entertainment-bottom-grid img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.entertainment-bottom-grid h3 {
+    margin: 6px 0 0;
+    font-size: 14px;
+    line-height: 1.45;
+    font-weight: 500;
+}
+
+/* ================= UNIFIED SIDEBARS (LATEST, TRENDING, NATIONAL, WORLD) ================= */
+.latest-news-column,
+.trending-news-column,
+.world-news-side {
+    min-width: 0;
+    padding-left: 17px;
+    border-left: 1px solid #ddd;
+}
+
+/* Latest & Trending items */
+.latest-news-column > .news-item,
+.trending-news-list > .news-item {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr);
+    gap: 11px;
+    align-items: center;
+    margin: 0;
+    padding: 11px 0;
+    border-bottom: 1px solid #e5e5e5;
+    min-width: 0;
+}
+
+.latest-news-column > .news-item > a,
+.trending-news-list > .news-item > a {
+    display: block;
+    width: 110px;
     flex-shrink: 0;
 }
 
-.sidebar-item-title {
-    font-size: 14px;
-    line-height: 1.4;
-    font-weight: 400 !important;
-    color: #1f2937;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-
-.most-read-item img {
-    width: 95px;
-    height: 65px;
+.latest-news-column > .news-item > a img,
+.trending-news-list > .news-item > a img {
+    width: 110px;
+    height: 76px;
     object-fit: cover;
-    border-radius: 6px;
-    flex-shrink: 0;
+    border-radius: 5px;
 }
 
-.most-read-title {
+.latest-news-column .news-content p,
+.trending-news-list .news-content p {
+    margin: 0;
     font-size: 14px;
-    line-height: 1.4;
-    font-weight: 400 !important;
-    color: #1f2937;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+    line-height: 1.45;
+    font-weight: 500;
 }
 
-.loading {
-    grid-column: 1/-1;
+/* National & World sidebar items - EXACT SAME IMAGE & TEXT SIZE */
+.world-side-articles {
+    display: flex;
+    flex-direction: column;
+}
+
+.world-side-articles article {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 11px 0;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.world-side-articles article > a {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr);
+    gap: 11px;
+    align-items: center;
+    width: 100%;
+}
+
+.world-side-articles article > a img {
+    width: 110px;
+    height: 76px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.world-side-articles article > a h3 {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.45;
+    font-weight: 500;
+}
+
+/* ================= MOVIE REVIEWS HORIZONTAL SCROLL ================= */
+.movie-reviews-section {
+    width: 100%;
+    margin: 28px 0;
+    padding: 20px 0;
+    overflow: hidden;
     background: #fff;
-    padding: 25px;
-    text-align: center;
-    border-radius: 8px;
-    color: #666;
 }
 
-/* SIDEBAR SCROLLBAR */
-
-.article-sidebar,
-.article-sidebar .sidebar-box,
-#trendingSidebar,
-#latestSidebar,
-#topNewsSidebar,
-#nationalSidebarArticles {
-    scrollbar-width: none !important;
-    -ms-overflow-style: none !important;
+.movie-reviews-heading,
+.movie-reviews-scroll {
+    width: min(1400px, 96%);
+    margin-left: auto;
+    margin-right: auto;
 }
 
-.article-sidebar::-webkit-scrollbar,
-.article-sidebar .sidebar-box::-webkit-scrollbar,
-#trendingSidebar::-webkit-scrollbar,
-#latestSidebar::-webkit-scrollbar,
-#topNewsSidebar::-webkit-scrollbar,
-#nationalSidebarArticles::-webkit-scrollbar {
-    display: none !important;
-    width: 0 !important;
+.movie-reviews-heading {
+    margin-bottom: 15px;
 }
 
-/* FOOTER */
+.movie-reviews-heading span {
+    display: inline-block;
+    padding-left: 10px;
+    border-left: 5px solid #075aaa;
+    font-size: 21px;
+    font-weight: 800;
+}
 
+.movie-reviews-scroll {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    scroll-behavior: smooth;
+}
+
+.movie-review-card {
+    flex: 0 0 250px;
+    min-width: 0;
+    cursor: pointer;
+}
+
+.movie-review-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.movie-review-card h3 {
+    margin: 8px 0 0;
+    font-size: 14px;
+    line-height: 1.45;
+    font-weight: 500;
+}
+
+/* ================= TELANGANA + NATIONAL / BUSINESS + WORLD ROW ================= */
+.business-world-row {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 0.88fr);
+    gap: 22px;
+    align-items: start;
+    width: 100%;
+    margin: 30px 0;
+    min-width: 0;
+}
+
+.business-world-row > section {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+
+/* ================= LAPTOP LARGE IMAGES FOR TRENDING NEWS ================= */
+@media (min-width: 769px) {
+    #trendingSection .trending-news-list .news-item {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 9px;
+        padding: 14px 0;
+    }
+
+    #trendingSection .trending-news-list .news-item > a {
+        display: block;
+        width: 100%;
+    }
+
+    #trendingSection .trending-news-list .news-item > a img {
+        width: 100%;
+        height: 210px;
+        object-fit: cover;
+        border-radius: 6px;
+    }
+
+    #trendingSection .trending-news-list .news-content {
+        width: 100%;
+    }
+
+    #trendingSection .trending-news-list .news-content p {
+        font-size: 15px;
+        line-height: 1.45;
+        font-weight: 600;
+    }
+}
+
+/* ================= FOOTER ================= */
 .site-footer {
-    background: #111827;
+    background: #171717;
     color: #fff;
-    margin-top: 35px;
+    margin-top: 40px;
     padding: 30px 0 15px;
 }
 
 .footer-inner {
-    width: min(1400px, 96%);
-    margin: auto;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 40px;
+    gap: 30px;
+    padding-bottom: 24px;
 }
 
 .footer-column h3,
@@ -948,2789 +680,192 @@ button {
 .footer-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 15px;
+    gap: 10px 16px;
 }
 
 .footer-links a {
-    color: #d1d5db;
+    color: #eee;
     font-size: 14px;
 }
 
-.footer-links a:hover {
-    color: #fff;
-}
-
 .footer-contact p {
-    margin: 5px 0;
-    color: #d1d5db;
+    margin: 6px 0;
+    color: #ccc;
     font-size: 14px;
 }
 
 .copyright {
-    width: min(1400px, 96%);
-    margin: 25px auto 0;
-    padding-top: 15px;
-    border-top: 1px solid #374151;
+    padding: 14px 3%;
     text-align: center;
-    color: #9ca3af;
+    border-top: 1px solid #444;
+    color: #ccc;
     font-size: 13px;
 }
 
-/* DARK MODE */
-
+/* ================= DARK MODE ================= */
 body.dark-mode {
-    background: #0b1120;
-    color: #f9fafb;
+    background: #121212;
+    color: #f1f1f1;
 }
 
 body.dark-mode .bs-header,
-body.dark-mode .breaking,
-body.dark-mode .page-title,
-body.dark-mode .movie-card,
-body.dark-mode .sidebar-box {
-    background: #111827;
-    color: #f9fafb;
-    border-color: #374151;
+body.dark-mode .movie-reviews-section {
+    background: #1e1e1e;
+    color: #f1f1f1;
 }
 
 body.dark-mode .brand-bs,
 body.dark-mode .brand-news,
 body.dark-mode .bs-live,
-body.dark-mode .bs-tagline,
-body.dark-mode .breaking-text,
-body.dark-mode .section-head h2,
-body.dark-mode .movie-card-title,
-body.dark-mode .sidebar-title,
-body.dark-mode .sidebar-item-title,
-body.dark-mode .most-read-title {
-    color: #f9fafb;
+body.dark-mode .section-heading,
+body.dark-mode .section-heading a,
+body.dark-mode .movie-reviews-heading span {
+    color: #ffffff;
+}
+
+body.dark-mode .bs-tagline {
+    color: #cccccc;
 }
 
 body.dark-mode .bs-dark-btn {
-    background: #1f2937;
-    color: #f9fafb;
-    border-color: #4b5563;
+    background: #333;
+    color: #fff;
+    border-color: #555;
 }
 
-body.dark-mode .sidebar-item,
-body.dark-mode .most-read-item {
-    border-color: #374151;
+body.dark-mode .section-heading,
+body.dark-mode .latest-news-column,
+body.dark-mode .trending-news-column,
+body.dark-mode .world-news-side,
+body.dark-mode .top-side-article,
+body.dark-mode .latest-news-column > .news-item,
+body.dark-mode .trending-news-list > .news-item,
+body.dark-mode .world-side-articles article {
+    border-color: #444;
 }
 
-body.dark-mode .loading {
-    background: #111827;
-    color: #ddd;
+body.dark-mode .more-articles {
+    color: #66b3ff;
 }
 
-/* TABLET */
-
-@media (min-width: 601px) and (max-width: 1100px) {
-
-    .main-layout {
-        grid-template-columns: 1fr;
-    }
-
-    .movies-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .article-sidebar {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        align-items: start;
-    }
-
-}
-
-/* =========================================
-   BS 360 NEWS - ALL 3 SIDEBARS SAME TEXT SIZE
-   Trending | Latest | Top News
-========================================= */
-
-/* All sidebar headlines - same size */
-#trendingSidebar .news-item h2,
-#trendingSidebar .news-item h3,
-#trendingSidebar .news-item a,
-#trendingSidebar .sidebar-item-title,
-
-#latestSidebar .news-item h2,
-#latestSidebar .news-item h3,
-#latestSidebar .news-item a,
-#latestSidebar .sidebar-item-title,
-
-#topNewsSidebar .news-item h2,
-#topNewsSidebar .news-item h3,
-#topNewsSidebar .news-item a,
-#topNewsSidebar .sidebar-item-title,
-
-#trendingSidebar .news-content p,
-#latestSidebar .news-content p,
-#topNewsSidebar .news-content p {
-
-    font-size: 14px !important;
-    line-height: 1.5 !important;
-    font-weight: 400 !important;
-    margin: 0 !important;
-}
-
-/* Keep left image - right text */
-#trendingSidebar .news-item,
-#latestSidebar .news-item,
-#topNewsSidebar .news-item {
-
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: flex-start !important;
-    gap: 12px !important;
-}
-
-/* Same image size */
-#trendingSidebar .news-item img,
-#latestSidebar .news-item img,
-#topNewsSidebar .news-item img {
-
-    width: 115px !important;
-    min-width: 115px !important;
-    height: 90px !important;
-    object-fit: cover !important;
-    flex-shrink: 0 !important;
-}
-
-/* Dark Mode */
-body.dark-mode #trendingSidebar *,
-body.dark-mode #latestSidebar *,
-body.dark-mode #topNewsSidebar * {
-    color: #f1f1f1;
-}
-
-/* ARTICLE + SIDEBAR SIDE BY SIDE */
-@media (min-width: 768px) {
-
-    .article-layout {
-        display: grid !important;
-        grid-template-columns: minmax(0, 1fr) 320px !important;
-        gap: 22px !important;
-        align-items: start !important;
-        width: 100%;
-    }
-
-    .article-main {
-        min-width: 0 !important;
-        width: 100% !important;
-    }
-
-    .article-sidebar {
-        display: block !important;
-        width: 320px !important;
-        min-width: 0 !important;
-        height: auto !important;
-        align-self: start !important;
-    }
-
-    .article-sidebar .sidebar-box,
-    .article-sidebar .news-section {
-        width: 100% !important;
-        margin-bottom: 20px;
-    }
-}
-
-/* LAPTOP - SIDEBAR AUTO SCROLL WITH PAGE */
-@media (min-width: 1101px) {
-
-    .main-layout {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) 320px;
-        gap: 22px;
-        align-items: start;
-        overflow: visible !important;
-    }
-
-    .main-content,
-    .sports-main {
-        min-width: 0;
-        overflow: visible !important;
-    }
-
-    #trendingSidebar,
-    #latestSidebar,
-    #topNewsSidebar {
-        position: static !important;
-        height: auto !important;
-        max-height: none !important;
-        overflow: visible !important;
-    }
-}
-
-/* =========================================
-   BUSINESS + WORLD NEWS
-   Business Left | World News Right
-========================================= */
-
-/* MAIN TWO COLUMN LAYOUT */
-.business-world-row {
-    display: grid !important;
-    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
-    gap: 22px;
-    align-items: start;
-    width: 100%;
-    margin: 30px 0;
-    min-width: 0;
-}
-
-/* BOTH SECTIONS */
-.business-world-row > section {
-    display: block;
-    width: 100%;
-    min-width: 0;
-    margin: 0;
-}
-
-/* SECTION HEADINGS */
-#businessSection .section-heading,
-#worldSection .section-heading {
-    margin: 0 0 15px;
-    padding-bottom: 9px;
-    border-bottom: 2px solid #ddd;
-    font-size: 21px;
-    font-weight: 800;
-}
-
-#businessSection .section-heading a,
-#worldSection .section-heading a {
-    color: inherit;
-    text-decoration: none;
-}
-
-/* BUSINESS - FEATURE + 4 SMALL ARTICLES */
-#businessSection .entertainment-layout {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    gap: 14px;
-    align-items: start;
-}
-
-#businessSection .entertainment-featured {
-    width: 100%;
-    min-width: 0;
-}
-
-#businessSection .entertainment-featured img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    height: auto;
-    object-fit: cover;
-}
-
-#businessSection .entertainment-featured h3 {
-    margin: 8px 0;
-    font-size: 18px;
-    line-height: 1.45;
-}
-
-/* BUSINESS SMALL GRID */
-#businessSection .entertainment-small-grid {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    width: 100%;
-    min-width: 0;
-}
-
-#businessSection .entertainment-small-grid article {
-    display: block !important;
-    min-width: 0;
-}
-
-#businessSection .entertainment-small-grid img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    height: auto;
-    object-fit: cover;
-}
-
-#businessSection .entertainment-small-grid h3 {
-    margin: 6px 0;
-    font-size: 14px;
-    line-height: 1.4;
-}
-
-/* BUSINESS BOTTOM 4 ARTICLES */
-#businessSection .entertainment-bottom-grid {
-    display: grid !important;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
-    margin-top: 16px;
-}
-
-#businessSection .entertainment-bottom-grid article {
-    display: block !important;
-    min-width: 0;
-}
-
-#businessSection .entertainment-bottom-grid img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    height: auto;
-    object-fit: cover;
-}
-
-#businessSection .entertainment-bottom-grid h3 {
-    margin: 6px 0;
-    font-size: 14px;
-    line-height: 1.4;
-}
-
-/* WORLD NEWS - IMAGE LEFT, TITLE RIGHT */
-#worldSection {
-    width: 100%;
-    min-width: 0;
-}
-
-#worldSection .world-side-articles {
-    display: flex;
-    flex-direction: column;
-    gap: 13px;
-}
-
-#worldSection .world-side-articles article {
-    width: 100%;
-    min-width: 0;
-    padding-bottom: 12px;
-    border-bottom: 1px solid #ddd;
-}
-
-#worldSection .world-side-articles article a {
-    display: grid;
-    grid-template-columns: 105px minmax(0, 1fr);
-    gap: 10px;
-    align-items: center;
-    text-decoration: none;
-}
-
-#worldSection .world-side-articles img {
-    display: block;
-    width: 105px;
-    height: 72px;
-    object-fit: cover;
-}
-
-#worldSection .world-side-articles h3 {
-    margin: 0;
-    font-size: 14px;
-    line-height: 1.45;
-    font-weight: 500;
-    color: inherit;
-}
-
-/* REMOVE DEFAULT LINK UNDERLINES */
-#businessSection article a,
-#worldSection article a {
-    color: inherit;
-    text-decoration: none;
-}
-
-/* TABLET */
+/* ================= TABLET VIEW ================= */
 @media (min-width: 701px) and (max-width: 1050px) {
-
+    .top-content-layout,
+    .sports-apts-trending-layout,
     .business-world-row {
-        grid-template-columns: minmax(0, 1.5fr) minmax(240px, 1fr);
-        gap: 15px;
+        grid-template-columns: minmax(0, 1.55fr) minmax(240px, 1fr);
+        gap: 16px;
     }
 
-    #businessSection .entertainment-layout {
+    .top-news-group,
+    .entertainment-layout {
         grid-template-columns: minmax(0, 1fr);
     }
 
-    #businessSection .entertainment-bottom-grid {
+    .entertainment-bottom-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
-/* DARK MODE */
-body.dark-mode #businessSection .section-heading,
-body.dark-mode #worldSection .section-heading {
-    border-color: #444;
-}
-
-body.dark-mode #worldSection .world-side-articles article {
-    border-color: #444;
-}
-
-#worldSection .section-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-}
-
-#worldSection .more-articles {
-    font-size: 12px;
-    font-weight: 400;
-    color: #e53935;
-    text-decoration: none;
-    white-space: nowrap;
-}
-
-#worldSection .more-articles:hover {
-    text-decoration: underline;
-}
-
-#worldSection .more-articles {
-    font-size: 12px;
-    font-weight: 400;
-    color: #0066cc;
-    text-decoration: none;
-    white-space: nowrap;
-}
-
-/* =================================
-   TELANGANA + NATIONAL NEWS
-================================= */
-
-/* BOTH SECTION HEADINGS */
-#telanganaSection .section-heading,
-#nationalSection .section-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-}
-
-/* MORE ARTICLES LINK */
-#telanganaSection .more-articles,
-#nationalSection .more-articles {
-    color: #0066cc;
-    font-size: 12px;
-    font-weight: 400;
-    text-decoration: none;
-    white-space: nowrap;
-}
-
-#telanganaSection .more-articles:hover,
-#nationalSection .more-articles:hover {
-    text-decoration: underline;
-}
-
-/* TELANGANA BOTTOM GRID */
-#telanganaSection .entertainment-bottom-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 15px;
-}
-
-#telanganaSection .entertainment-bottom-grid article {
-    min-width: 0;
-}
-
-#telanganaSection .entertainment-bottom-grid img {
-    width: 100%;
-    height: 150px;
-    object-fit: cover;
-}
-
-#telanganaSection .entertainment-bottom-grid h3 {
-    font-size: 15px;
-    line-height: 1.5;
-    margin-top: 7px;
-}
-
-/* NATIONAL ARTICLES */
-#nationalSection .world-side-articles {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-#nationalSection .world-side-articles article {
-    width: 100%;
-    margin: 0;
-    padding-bottom: 10px;
-    border-bottom: 1px solid #ddd;
-}
-
-#nationalSection .world-side-articles article a {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    text-decoration: none;
-}
-
-#nationalSection .world-side-articles article img {
-    width: 110px;
-    height: 72px;
-    object-fit: cover;
-    flex-shrink: 0;
-}
-
-#nationalSection .world-side-articles article h3 {
-    font-size: 14px;
-    font-weight: 500;
-    line-height: 1.5;
-    margin: 0;
-}
-
-/* =========================================
-   TELANGANA + NATIONAL MAIN LAYOUT
-========================================= */
-
-.telangana-national-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 320px;
-    gap: 22px;
-    width: 100%;
-    align-items: start;
-}
-
-#telanganaSection,
-#nationalSection {
-    min-width: 0;
-    width: 100%;
-    margin: 0;
-}
-
-/* =========================================
-   SECTION HEADINGS
-========================================= */
-
-#telanganaSection .section-heading,
-#nationalSection .section-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-}
-
-/* MORE ARTICLES LINK */
-
-#telanganaSection .more-articles,
-#nationalSection .more-articles {
-    color: #0066cc;
-    font-size: 12px;
-    font-weight: 400;
-    text-decoration: none;
-    white-space: nowrap;
-}
-
-#telanganaSection .more-articles:hover,
-#nationalSection .more-articles:hover {
-    text-decoration: underline;
-}
-
-/* =========================================
-   TELANGANA TOP 5 ARTICLES
-========================================= */
-
-#telanganaSection .entertainment-top-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-}
-
-#telanganaSection .entertainment-top-grid article {
-    min-width: 0;
-}
-
-#telanganaSection .entertainment-top-grid img {
-    width: 100%;
-    height: 150px;
-    object-fit: cover;
-    display: block;
-}
-
-#telanganaSection .entertainment-top-grid h3 {
-    font-size: 14px;
-    line-height: 1.5;
-    margin: 7px 0;
-}
-
-/* =========================================
-   TELANGANA BOTTOM 4 ARTICLES
-========================================= */
-
-#telanganaSection .entertainment-bottom-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-    margin-top: 15px;
-}
-
-#telanganaSection .entertainment-bottom-grid article {
-    min-width: 0;
-}
-
-#telanganaSection .entertainment-bottom-grid img {
-    width: 100%;
-    height: 130px;
-    object-fit: cover;
-    display: block;
-}
-
-#telanganaSection .entertainment-bottom-grid h3 {
-    font-size: 14px;
-    line-height: 1.5;
-    margin: 7px 0;
-}
-
-/* =========================================
-   NATIONAL NEWS ARTICLES
-========================================= */
-
-#nationalSection .world-side-articles {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-#nationalSection .world-side-articles article {
-    width: 100%;
-    margin: 0;
-    padding-bottom: 10px;
-    border-bottom: 1px solid #ddd;
-}
-
-#nationalSection .world-side-articles article a {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    text-decoration: none;
-}
-
-#nationalSection .world-side-articles article img {
-    width: 110px;
-    height: 72px;
-    object-fit: cover;
-    flex-shrink: 0;
-    display: block;
-}
-
-#nationalSection .world-side-articles article h3 {
-    font-size: 14px;
-    font-weight: 500;
-    line-height: 1.5;
-    margin: 0;
-}
-
-/* COMMON ARTICLE LINKS */
-
-#telanganaSection article a,
-#nationalSection article a {
-    text-decoration: none;
-}
-
-/* =====================================
-   BS 360 NEWS - HOMEPAGE DARK MODE HEADINGS
-===================================== */
-
-body.dark-mode .section-heading,
-body.dark-mode .section-heading a,
-body.dark-mode .movie-reviews-heading,
-body.dark-mode .movie-reviews-heading span,
-body.dark-mode .bigboss-heading span {
-    color: #ffffff !important;
-}
-
-/* Entertainment, Sports, AP & TS */
-body.dark-mode .entertainment-section .section-heading,
-body.dark-mode #entertainmentSection .section-heading,
-body.dark-mode #sportsSection .section-heading,
-body.dark-mode #aptsSection .section-heading {
-    color: #ffffff !important;
-}
-
-/* Latest and Trending */
-body.dark-mode #latestSection .section-heading,
-body.dark-mode #trendingSection .section-heading {
-    color: #ffffff !important;
-}
-
-/* Telangana, National, Business, International */
-body.dark-mode #telanganaSection .section-heading,
-body.dark-mode #nationalSection .section-heading,
-body.dark-mode #businessSection .section-heading,
-body.dark-mode #worldSection .section-heading {
-    color: #ffffff !important;
-}
-
-body.dark-mode #telanganaSection .section-heading a,
-body.dark-mode #businessSection .section-heading a {
-    color: #ffffff !important;
-}
-
-/* More Articles link */
-body.dark-mode .more-articles {
-    color: #66b3ff !important;
-}
-
-/* Top News */
-body.dark-mode .top-main-column .section-heading,
-body.dark-mode .top-side-column .section-heading {
-    color: #ffffff !important;
-}
-
-/* =====================================
-   BS 360 NEWS - HOMEPAGE SECTION TITLES
-===================================== */
-
-/* LIGHT MODE */
-body:not(.dark-mode) .homepage-news-layout h3.section-heading,
-body:not(.dark-mode) .homepage-news-layout h3.section-heading a {
-    color: #111111 !important;
-    font-weight: 800 !important;
-    opacity: 1 !important;
-}
-
-/* DARK MODE */
-body.dark-mode .homepage-news-layout h3.section-heading,
-body.dark-mode .homepage-news-layout h3.section-heading a {
-    color: #ffffff !important;
-    font-weight: 800 !important;
-    opacity: 1 !important;
-}
-
-/* =========================================
-   BS 360 NEWS
-   ALL SECTION HEADINGS - NEW FONT SIZE
-   OLD FONT SIZE OVERRIDE
-   LIGHT + DARK MODE
-========================================= */
-
-/* ALL MAIN SECTION HEADINGS */
-.homepage-news-layout .section-heading,
-.homepage-news-layout h3.section-heading,
-.homepage-news-layout .section-head h2,
-.homepage-news-layout .sidebar-title,
-.homepage-news-layout .movie-reviews-heading span,
-.homepage-news-layout .bigboss-heading span {
-    font-size: 21px !important;
-    line-height: 1.4 !important;
-    font-weight: 700 !important;
-}
-
-/* TOP NEWS HEADINGS */
-.homepage-news-layout .top-side-article h3 {
-    font-size: 15px !important;
-    line-height: 1.5 !important;
-}
-
-/* LATEST NEWS */
-#latestSidebar .news-item h2,
-#latestSidebar .news-item h3,
-#latestSidebar .news-item a,
-#latestSidebar .news-content p,
-#latestSidebar .sidebar-item-title {
-    font-size: 14px !important;
-    line-height: 1.5 !important;
-    font-weight: 400 !important;
-}
-
-/* TRENDING NEWS */
-#trendingSidebar .news-item h2,
-#trendingSidebar .news-item h3,
-#trendingSidebar .news-item a,
-#trendingSidebar .news-content p,
-#trendingSidebar .sidebar-item-title {
-    font-size: 14px !important;
-    line-height: 1.5 !important;
-    font-weight: 400 !important;
-}
-
-/* TOP NEWS SIDEBAR */
-#topNewsSidebar .news-item h2,
-#topNewsSidebar .news-item h3,
-#topNewsSidebar .news-item a,
-#topNewsSidebar .news-content p,
-#topNewsSidebar .sidebar-item-title {
-    font-size: 14px !important;
-    line-height: 1.5 !important;
-    font-weight: 400 !important;
-}
-
-/* ENTERTAINMENT / SPORTS / AP & TS */
-.entertainment-featured h3,
-.entertainment-small-grid h3,
-.entertainment-bottom-grid h3 {
-    font-size: 15px !important;
-    line-height: 1.5 !important;
-    font-weight: 400 !important;
-}
-
-/* BUSINESS / NATIONAL / WORLD */
-#businessSection h3,
-#nationalSection h3,
-#worldSection h3,
-#telanganaSection h3 {
-    font-size: 15px !important;
-    line-height: 1.5 !important;
-    font-weight: 400 !important;
-}
-
-/* BIGG BOSS / MOVIE REVIEWS */
-.bigboss-card h3,
-.movie-review-card h3 {
-    font-size: 15px !important;
-    line-height: 1.5 !important;
-    font-weight: 400 !important;
-}
-
-/* MAIN HERO HEADLINE - UNCHANGED */
-.top-main-column > .news-item .news-content p {
-    font-size: 22px !important;
-    font-weight: 800 !important;
-}
-
-/* =========================================
-   DARK MODE - HEADINGS
-========================================= */
-
-body.dark-mode .homepage-news-layout .section-heading,
-body.dark-mode .homepage-news-layout .section-heading a,
-body.dark-mode .homepage-news-layout .section-head h2,
-body.dark-mode .homepage-news-layout .sidebar-title,
-body.dark-mode .homepage-news-layout .movie-reviews-heading span,
-body.dark-mode .homepage-news-layout .bigboss-heading span {
-    color: #ffffff !important;
-}
-
-/* Dark Mode News Headlines */
-body.dark-mode .homepage-news-layout h3,
-body.dark-mode .homepage-news-layout h3 a,
-body.dark-mode .homepage-news-layout p,
-body.dark-mode .homepage-news-layout .news-item a {
-    color: #f1f1f1 !important;
-}
-
-/* More Articles */
-body.dark-mode .more-articles {
-    color: #66b3ff !important;
-}
-
-/* NATIONAL & INTERNATIONAL HEADINGS */
-#nationalSection > .section-heading,
-#worldSection > .section-heading {
-    color: #222 !important;
-    font-size: 21px !important;
-    font-weight: 700 !important;
-}
-
-/* BUSINESS & TELANGANA HEADINGS */
-#businessSection .section-heading,
-#telanganaSection .section-heading {
-    color: #222 !important;
-    font-size: 21px !important;
-    font-weight: 700 !important;
-}
-
-/* BUSINESS & TELANGANA ARTICLE TEXT */
-#businessSection .news-item h3,
-#telanganaSection .news-item h3,
-#businessSection .news-item a,
-#telanganaSection .news-item a {
-    font-size: 16px !important;
-    line-height: 1.5 !important;
-}
-
-/* MORE ARTICLES - BLUE */
-#nationalSection .more-articles,
-#worldSection .more-articles {
-    color: #007bff !important;
-    font-size: 14px !important;
-    text-decoration: none !important;
-}
-
-/* DARK MODE */
-body.dark-mode #nationalSection > .section-heading,
-body.dark-mode #worldSection > .section-heading,
-body.dark-mode #businessSection .section-heading,
-body.dark-mode #telanganaSection .section-heading {
-    color: #222 !important;
-}
-
-/* LATEST NEWS HEADING */
-#latestSection .section-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    width: 100%;
-    color: #222;
-    font-size: 21px;
-    font-weight: 700;
-}
-
-/* MORE ARTICLES LINK */
-#latestSection .more-articles {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    color: #007bff;
-    font-size: 14px;
-    font-weight: 600;
-    text-decoration: none;
-    white-space: nowrap;
-}
-
-#latestSection .more-articles:hover {
-    color: #0056b3;
-}
-
-#latestSection .more-articles span {
-    font-size: 16px;
-}
-
-/* SPORTS & ANDHRA PRADESH HEADING COLOR */
-#sportsSection .section-heading,
-#aptsSection .section-heading {
-    color: #222 !important;
-    font-weight: 700 !important;
-}
-
-/* DARK MODE LO KUDA DARK COLOR */
-body.dark-mode #sportsSection .section-heading,
-body.dark-mode #aptsSection .section-heading {
-    color: #222 !important;
-}
-
-@media (min-width: 1024px) {
-    .entertainment-bottom-grid {
-        display: grid !important;
-        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-        gap: 15px;
-        width: 100%;
-    }
-
-    .entertainment-bottom-grid article {
-        width: 100%;
-        min-width: 0;
-    }
-
-    .entertainment-bottom-grid article img {
-        width: 100%;
-        height: 150px;
-        object-fit: cover;
-        display: block;
-    }
-}
-
-.entertainment-mini-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    width: 100%;
-}
-
-.entertainment-mini-grid article {
-    width: 100%;
-    margin: 0;
-}
-
-.entertainment-mini-grid article a {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 12px;
-    text-decoration: none;
-    color: inherit;
-}
-
-.entertainment-mini-grid article img {
-    width: 35%;
-    height: 110px;
-    object-fit: cover;
-    flex-shrink: 0;
-    border-radius: 5px;
-}
-
-.entertainment-mini-grid article h3 {
-    flex: 1;
-    margin: 0;
-    font-size: 15px;
-    line-height: 1.5;
-}
-
-.entertainment-mini-grid {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    gap: 12px;
-}
-
-.entertainment-mini-grid article {
-    width: 100%;
-    margin: 0;
-}
-
-.entertainment-mini-grid article a {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 12px;
-    text-decoration: none;
-    color: inherit;
-}
-
-.entertainment-mini-grid article img {
-    width: 35%;
-    height: 100px;
-    object-fit: cover;
-    flex-shrink: 0;
-    border-radius: 5px;
-}
-
-.entertainment-mini-grid article h3 {
-    flex: 1;
-    margin: 0;
-    font-size: 15px;
-    line-height: 1.5;
-}
-
-/* RIGHT SIDE COLUMN */
-
-.entertainment-side-column {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    min-width: 0;
-    gap: 15px;
-}
-
-/* MINI GRID BELOW TWO SMALL ARTICLES */
-
-.entertainment-mini-grid {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    margin-top: 5px;
-}
-
-.entertainment-mini-grid article {
-    width: 100%;
-}
-
-.entertainment-mini-grid article a {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 10px;
-    text-decoration: none;
-}
-
-.entertainment-mini-grid article img {
-    width: 35%;
-    height: 100px;
-    object-fit: cover;
-    flex-shrink: 0;
-}
-
-.entertainment-mini-grid article h3 {
-    flex: 1;
-    margin: 0;
-    font-size: 15px;
-    line-height: 1.5;
-}
-
-/* ENTERTAINMENT MAIN LAYOUT */
-
-#entertainmentSection .entertainment-layout {
-    display: grid !important;
-    grid-template-columns: 1.15fr 1fr !important;
-    gap: 20px;
-    align-items: start;
-}
-
-/* LEFT BIG ARTICLE */
-
-#entertainmentSection .entertainment-featured {
-    grid-column: 1;
-    grid-row: 1;
-    min-width: 0;
-}
-
-/* RIGHT COLUMN */
-
-#entertainmentSection .entertainment-right-column {
-    grid-column: 2;
-    grid-row: 1;
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 15px;
-    min-width: 0;
-    width: 100%;
-}
-
-/* TWO SMALL ARTICLES */
-
-#entertainmentSection .entertainment-small-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    width: 100%;
-}
-
-/* MINI GRID BELOW SMALL GRID */
-
-#entertainmentSection .entertainment-mini-grid {
-    display: block !important;
-    width: 100%;
-    margin-top: 5px;
-}
-
-#entertainmentSection .entertainment-mini-grid article {
-    width: 100%;
-    margin: 0;
-}
-
-#entertainmentSection .entertainment-mini-grid article a {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center;
-    gap: 10px;
-}
-
-#entertainmentSection .entertainment-mini-grid article img {
-    width: 35%;
-    height: 100px;
-    object-fit: cover;
-    flex-shrink: 0;
-}
-
-#entertainmentSection .entertainment-mini-grid article h3 {
-    flex: 1;
-    margin: 0;
-}
-
-/* TRENDING SIDEBAR - IMAGE SIZE FIX */
-
-#trendingSection #trendingSidebar .news-item {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    gap: 12px !important;
-    width: 100% !important;
-}
-
-#trendingSection #trendingSidebar .news-item > a {
-    display: block !important;
-    flex: 0 0 140px !important;
-    width: 140px !important;
-    min-width: 140px !important;
-    max-width: 140px !important;
-}
-
-#trendingSection #trendingSidebar .news-item > a img {
-    display: block !important;
-    width: 140px !important;
-    min-width: 140px !important;
-    max-width: 140px !important;
-    height: 110px !important;
-    object-fit: cover !important;
-}
-
-/* TRENDING TEXT */
-#trendingSection #trendingSidebar .news-content {
-    flex: 1 1 auto !important;
-    min-width: 0 !important;
-}
-
-
-
-
-/* =========================================================
-   TOP NEWS - MOBILE SPECIFIC LAYOUT
-========================================================= */
-
-@media screen and (max-width: 768px) {
-
-    /* Top Layout - Full Width for Mobile */
-    #topNewsSource {
-        display: flex !important;
-        flex-direction: column !important;
-        width: 100% !important;
-        gap: 0 !important;
-    }
-
-    #topNewsSource .top-main-column,
-    #topNewsSource .top-side-column {
-        width: 100% !important;
-        min-width: 0 !important;
-    }
-
-    /* ---------------------------------------------------------
-       1. 1ST ARTICLE (BIG MAIN STORY)
-       పెద్ద ఇమేజ్ పైన, కింద టెక్స్ట్
-    --------------------------------------------------------- */
-    #topNewsSource .top-main-column > .news-item {
-        display: flex !important;
-        flex-direction: column !important;
-        width: 100% !important;
-        margin-bottom: 16px !important;
-    }
-
-    #topNewsSource .top-main-column > .news-item img {
-        width: 100% !important;
-        height: 220px !important;
-        aspect-ratio: 16 / 9 !important;
-        object-fit: cover !important;
-        border-radius: 6px !important;
-    }
-
-    #topNewsSource .top-main-column > .news-item .news-content {
-        padding: 10px 0 0 !important;
-    }
-
-    #topNewsSource .top-main-column > .news-item .news-content p {
-        margin: 0 !important;
-        font-size: 18px !important;
-        line-height: 1.5 !important;
-        font-weight: 700 !important;
-    }
-
-    /* ---------------------------------------------------------
-       2. NEXT 2 ARTICLES (SIDE BY SIDE GRID)
-       అడ్డంగా 2 ఆర్టికల్స్ - పైన ఇమేజ్, కింద టెక్స్ట్
-    --------------------------------------------------------- */
-    #topNewsSource .top-bottom-articles {
-        display: grid !important;
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 12px !important;
-        width: 100% !important;
-        margin-bottom: 16px !important;
-    }
-
-    #topNewsSource .bottom-news-card {
-        width: 100% !important;
-        min-width: 0 !important;
-    }
-
-    /* 3rd article దాచేయడం (మొదటి 2 మాత్రమే పక్కపక్కనే రావడానికి) */
-    #topNewsSource .bottom-news-card:nth-child(n+3) {
-        display: none !important;
-    }
-
-    #topNewsSource .bottom-news-card img {
-        width: 100% !important;
-        height: 105px !important;
-        aspect-ratio: 16 / 10 !important;
-        object-fit: cover !important;
-        border-radius: 5px !important;
-    }
-
-    #topNewsSource .bottom-news-card h3 {
-        font-size: 13px !important;
-        line-height: 1.45 !important;
-        font-weight: 500 !important;
-        margin: 6px 0 0 !important;
-    }
-
-    /* ---------------------------------------------------------
-       3. REMAINING ARTICLES (LEFT IMAGE - RIGHT TEXT)
-       ఎడమవైపు ఇమేజ్, కుడివైపు టెక్స్ట్
-    --------------------------------------------------------- */
-    #topNewsSource .top-side-column {
-        display: block !important;
-        margin-top: 5px !important;
-    }
-
-    #topNewsSource .top-side-articles {
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 12px !important;
-    }
-
-    #topNewsSource .top-side-article {
-        display: flex !important;
-        flex-direction: row-reverse !important; /* HTML లో టెక్స్ట్ మొదట ఉన్నందున ఇమేజ్ ఎడమవైపు రావడం కోసం */
-        justify-content: space-between !important;
-        align-items: flex-start !important;
-        gap: 10px !important;
-        padding: 10px 0 !important;
-        border-bottom: 1px solid #e5e5e5 !important;
-        width: 100% !important;
-    }
-
-    /* ఎడమవైపు ఉండే ఇమేజ్ సైజ్ */
-    #topNewsSource .top-side-article > a {
-        flex: 0 0 110px !important;
-        width: 110px !important;
-        min-width: 110px !important;
-    }
-
-    #topNewsSource .top-side-article img {
-        width: 110px !important;
-        height: 78px !important;
-        object-fit: cover !important;
-        border-radius: 4px !important;
-    }
-
-    /* కుడివైపు ఉండే టెక్స్ట్ */
-    #topNewsSource .top-side-article .article-text {
-        flex: 1 !important;
-        min-width: 0 !important;
-    }
-
-    #topNewsSource .top-side-article .article-text p {
-        margin: 0 !important;
-        font-size: 14px !important;
-        line-height: 1.45 !important;
-        font-weight: 500 !important;
-    }
-}
-
-/* చిన్న ఫోన్‌లు (Small Screens <= 380px) */
-@media screen and (max-width: 380px) {
-
-    #topNewsSource .top-main-column > .news-item img {
-        height: 185px !important;
-    }
-
-    #topNewsSource .top-main-column > .news-item .news-content p {
-        font-size: 16px !important;
-    }
-
-    #topNewsSource .bottom-news-card img {
-        height: 90px !important;
-    }
-
-    #topNewsSource .top-side-article > a,
-    #topNewsSource .top-side-article img {
-        width: 100px !important;
-        min-width: 100px !important;
-        height: 72px !important;
-    }
-
-    #topNewsSource .top-side-article .article-text p {
-        font-size: 13px !important;
-    }
-}
-
-
-
-/* =========================================================
-   ENTERTAINMENT SECTION - MOBILE SPECIFIC LAYOUT
-========================================================= */
-
-@media screen and (max-width: 768px) {
-
-    #entertainmentSection,
-    #entertainmentSection .entertainment-layout,
-    #entertainmentSection .entertainment-right-column {
-        display: flex !important;
-        flex-direction: column !important;
-        width: 100% !important;
-        gap: 0 !important;
-    }
-
-    /* ---------------------------------------------------------
-       1. 1ST ARTICLE (BIG FEATURED STORY)
-       పెద్ద ఇమేజ్ పైన, కింద టెక్స్ట్
-    --------------------------------------------------------- */
-    #entertainmentSection .entertainment-featured {
-        width: 100% !important;
-        margin-bottom: 16px !important;
-    }
-
-    #entertainmentSection .entertainment-featured > a {
-        display: flex !important;
-        flex-direction: column !important;
-        width: 100% !important;
-    }
-
-    #entertainmentSection .entertainment-featured img {
-        width: 100% !important;
-        height: 220px !important;
-        aspect-ratio: 16 / 9 !important;
-        object-fit: cover !important;
-        border-radius: 6px !important;
-    }
-
-    #entertainmentSection .entertainment-featured h3 {
-        margin: 10px 0 0 !important;
-        font-size: 18px !important;
-        line-height: 1.5 !important;
-        font-weight: 700 !important;
-    }
-
-    /* ---------------------------------------------------------
-       2. NEXT 2 ARTICLES (SIDE BY SIDE GRID)
-       అడ్డంగా 2 ఆర్టికల్స్ - పైన ఇమేజ్, కింద టెక్స్ట్
-    --------------------------------------------------------- */
-    #entertainmentSection .entertainment-small-grid {
-        display: grid !important;
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 12px !important;
-        width: 100% !important;
-        margin-bottom: 14px !important;
-    }
-
-    #entertainmentSection .entertainment-small-grid article {
-        width: 100% !important;
-        min-width: 0 !important;
-    }
-
-    #entertainmentSection .entertainment-small-grid article > a {
-        display: flex !important;
-        flex-direction: column !important;
-        width: 100% !important;
-    }
-
-    #entertainmentSection .entertainment-small-grid img {
-        width: 100% !important;
-        height: 105px !important;
-        aspect-ratio: 16 / 10 !important;
-        object-fit: cover !important;
-        border-radius: 5px !important;
-    }
-
-    #entertainmentSection .entertainment-small-grid h3 {
-        font-size: 13px !important;
-        line-height: 1.45 !important;
-        font-weight: 500 !important;
-        margin: 6px 0 0 !important;
-    }
-
-    /* ---------------------------------------------------------
-       3. REMAINING ARTICLES (LEFT IMAGE - RIGHT TEXT)
-       ఎడమవైపు ఇమేజ్, కుడివైపు టెక్స్ట్
-    --------------------------------------------------------- */
-    #entertainmentSection .entertainment-mini-grid,
-    #entertainmentSection .entertainment-bottom-grid {
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 12px !important;
-        width: 100% !important;
-        margin-top: 0 !important;
-    }
-
-    #entertainmentSection .entertainment-mini-grid article,
-    #entertainmentSection .entertainment-bottom-grid article {
-        width: 100% !important;
-        min-width: 0 !important;
-        padding: 10px 0 !important;
-        border-bottom: 1px solid #e5e5e5 !important;
-    }
-
-    #entertainmentSection .entertainment-mini-grid article > a,
-    #entertainmentSection .entertainment-bottom-grid article > a {
-        display: flex !important;
-        flex-direction: row !important;
-        align-items: flex-start !important;
-        gap: 10px !important;
-        width: 100% !important;
-    }
-
-    #entertainmentSection .entertainment-mini-grid img,
-    #entertainmentSection .entertainment-bottom-grid img {
-        flex: 0 0 110px !important;
-        width: 110px !important;
-        min-width: 110px !important;
-        height: 78px !important;
-        object-fit: cover !important;
-        border-radius: 4px !important;
-    }
-
-    #entertainmentSection .entertainment-mini-grid .news-content,
-    #entertainmentSection .entertainment-bottom-grid .news-content {
-        flex: 1 !important;
-        min-width: 0 !important;
-    }
-
-    #entertainmentSection .entertainment-mini-grid h3,
-    #entertainmentSection .entertainment-bottom-grid h3 {
-        flex: 1 !important;
-        min-width: 0 !important;
-        margin: 0 !important;
-        font-size: 14px !important;
-        line-height: 1.45 !important;
-        font-weight: 500 !important;
-    }
-}
-
-/* చిన్న ఫోన్‌లు (Small Screens <= 380px) */
-@media screen and (max-width: 380px) {
-
-    #entertainmentSection .entertainment-featured img {
-        height: 185px !important;
-    }
-
-    #entertainmentSection .entertainment-featured h3 {
-        font-size: 16px !important;
-    }
-
-    #entertainmentSection .entertainment-small-grid img {
-        height: 90px !important;
-    }
-
-    #entertainmentSection .entertainment-mini-grid img,
-    #entertainmentSection .entertainment-bottom-grid img {
-        flex: 0 0 100px !important;
-        width: 100px !important;
-        min-width: 100px !important;
-        height: 72px !important;
-    }
-
-    #entertainmentSection .entertainment-mini-grid h3,
-    #entertainmentSection .entertainment-bottom-grid h3 {
-        font-size: 13px !important;
-    }
-}
-
-
-/* =========================================================
-   SPORTS & AP/TS SECTIONS - MOBILE SPECIFIC LAYOUT
-========================================================= */
-
-@media screen and (max-width: 768px) {
-
-    /* Sports & AP TS Sections Container Reset */
-    #sportsSection,
-    #aptsSection,
-    #sportsSection .entertainment-layout,
-    #aptsSection .entertainment-layout,
-    #sportsSection .entertainment-right-column,
-    #aptsSection .entertainment-right-column {
-        display: flex !important;
-        flex-direction: column !important;
-        width: 100% !important;
-        gap: 0 !important;
-    }
-
-    /* ---------------------------------------------------------
-       1. 1ST ARTICLE (BIG FEATURED STORY)
-       పెద్ద ఇమేజ్ పైన, కింద టెక్స్ట్
-    --------------------------------------------------------- */
-    #sportsSection .entertainment-featured,
-    #aptsSection .entertainment-featured {
-        width: 100% !important;
-        margin-bottom: 16px !important;
-    }
-
-    #sportsSection .entertainment-featured > a,
-    #aptsSection .entertainment-featured > a {
-        display: flex !important;
-        flex-direction: column !important;
-        width: 100% !important;
-    }
-
-    #sportsSection .entertainment-featured img,
-    #aptsSection .entertainment-featured img {
-        width: 100% !important;
-        height: 220px !important;
-        aspect-ratio: 16 / 9 !important;
-        object-fit: cover !important;
-        border-radius: 6px !important;
-    }
-
-    #sportsSection .entertainment-featured h3,
-    #aptsSection .entertainment-featured h3 {
-        margin: 10px 0 0 !important;
-        font-size: 18px !important;
-        line-height: 1.5 !important;
-        font-weight: 700 !important;
-    }
-
-    /* ---------------------------------------------------------
-       2. NEXT 2 ARTICLES (SIDE BY SIDE GRID)
-       అడ్డంగా 2 ఆర్టికల్స్ - పైన ఇమేజ్, కింద టెక్స్ట్
-    --------------------------------------------------------- */
-    #sportsSection .entertainment-small-grid,
-    #aptsSection .entertainment-small-grid {
-        display: grid !important;
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 12px !important;
-        width: 100% !important;
-        margin-bottom: 14px !important;
-    }
-
-    #sportsSection .entertainment-small-grid article,
-    #aptsSection .entertainment-small-grid article {
-        width: 100% !important;
-        min-width: 0 !important;
-    }
-
-    #sportsSection .entertainment-small-grid article > a,
-    #aptsSection .entertainment-small-grid article > a {
-        display: flex !important;
-        flex-direction: column !important;
-        width: 100% !important;
-    }
-
-    #sportsSection .entertainment-small-grid img,
-    #aptsSection .entertainment-small-grid img {
-        width: 100% !important;
-        height: 105px !important;
-        aspect-ratio: 16 / 10 !important;
-        object-fit: cover !important;
-        border-radius: 5px !important;
-    }
-
-    #sportsSection .entertainment-small-grid h3,
-    #aptsSection .entertainment-small-grid h3 {
-        font-size: 13px !important;
-        line-height: 1.45 !important;
-        font-weight: 500 !important;
-        margin: 6px 0 0 !important;
-    }
-
-    /* ---------------------------------------------------------
-       3. REMAINING ARTICLES (LEFT IMAGE - RIGHT TEXT)
-       ఎడమవైపు ఇమేజ్, కుడివైపు టెక్స్ట్
-    --------------------------------------------------------- */
-    #sportsSection .entertainment-mini-grid,
-    #sportsSection .entertainment-bottom-grid,
-    #aptsSection .entertainment-mini-grid,
-    #aptsSection .entertainment-bottom-grid {
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 12px !important;
-        width: 100% !important;
-        margin-top: 0 !important;
-    }
-
-    #sportsSection .entertainment-mini-grid article,
-    #sportsSection .entertainment-bottom-grid article,
-    #aptsSection .entertainment-mini-grid article,
-    #aptsSection .entertainment-bottom-grid article {
-        width: 100% !important;
-        min-width: 0 !important;
-        padding: 10px 0 !important;
-        border-bottom: 1px solid #e5e5e5 !important;
-    }
-
-    #sportsSection .entertainment-mini-grid article > a,
-    #sportsSection .entertainment-bottom-grid article > a,
-    #aptsSection .entertainment-mini-grid article > a,
-    #aptsSection .entertainment-bottom-grid article > a {
-        display: flex !important;
-        flex-direction: row !important;
-        align-items: flex-start !important;
-        gap: 10px !important;
-        width: 100% !important;
-    }
-
-    #sportsSection .entertainment-mini-grid img,
-    #sportsSection .entertainment-bottom-grid img,
-    #aptsSection .entertainment-mini-grid img,
-    #aptsSection .entertainment-bottom-grid img {
-        flex: 0 0 110px !important;
-        width: 110px !important;
-        min-width: 110px !important;
-        height: 78px !important;
-        object-fit: cover !important;
-        border-radius: 4px !important;
-    }
-
-    #sportsSection .entertainment-mini-grid .news-content,
-    #sportsSection .entertainment-bottom-grid .news-content,
-    #aptsSection .entertainment-mini-grid .news-content,
-    #aptsSection .entertainment-bottom-grid .news-content {
-        flex: 1 !important;
-        min-width: 0 !important;
-    }
-
-    #sportsSection .entertainment-mini-grid h3,
-    #sportsSection .entertainment-bottom-grid h3,
-    #aptsSection .entertainment-mini-grid h3,
-    #aptsSection .entertainment-bottom-grid h3 {
-        flex: 1 !important;
-        min-width: 0 !important;
-        margin: 0 !important;
-        font-size: 14px !important;
-        line-height: 1.45 !important;
-        font-weight: 500 !important;
-    }
-}
-
-/* చిన్న ఫోన్‌లు (Small Screens <= 380px) */
-@media screen and (max-width: 380px) {
-
-    #sportsSection .entertainment-featured img,
-    #aptsSection .entertainment-featured img {
-        height: 185px !important;
-    }
-
-    #sportsSection .entertainment-featured h3,
-    #aptsSection .entertainment-featured h3 {
-        font-size: 16px !important;
-    }
-
-    #sportsSection .entertainment-small-grid img,
-    #aptsSection .entertainment-small-grid img {
-        height: 90px !important;
-    }
-
-    #sportsSection .entertainment-mini-grid img,
-    #sportsSection .entertainment-bottom-grid img,
-    #aptsSection .entertainment-mini-grid img,
-    #aptsSection .entertainment-bottom-grid img {
-        flex: 0 0 100px !important;
-        width: 100px !important;
-        min-width: 100px !important;
-        height: 72px !important;
-    }
-
-    #sportsSection .entertainment-mini-grid h3,
-    #sportsSection .entertainment-bottom-grid h3,
-    #aptsSection .entertainment-mini-grid h3,
-    #aptsSection .entertainment-bottom-grid h3 {
-        font-size: 13px !important;
-    }
-}
-
-
-/* =========================================================
-   TELANGANA & BUSINESS SECTIONS - MOBILE SPECIFIC LAYOUT
-========================================================= */
-
-@media screen and (max-width: 768px) {
-
-    /* Telangana & Business Sections Reset */
-    #telanganaSection,
-    #businessSection,
-    #telanganaSection .entertainment-layout,
-    #businessSection .entertainment-layout,
-    #telanganaSection .entertainment-right-column,
-    #businessSection .entertainment-right-column {
-        display: flex !important;
-        flex-direction: column !important;
-        width: 100% !important;
-        gap: 0 !important;
-    }
-
-    /* ---------------------------------------------------------
-       1. 1ST ARTICLE (BIG FEATURED STORY)
-       పెద్ద ఇమేజ్ పైన, కింద టెక్స్ట్
-    --------------------------------------------------------- */
-    #telanganaSection .entertainment-featured,
-    #businessSection .entertainment-featured {
-        width: 100% !important;
-        margin-bottom: 16px !important;
-    }
-
-    #telanganaSection .entertainment-featured > a,
-    #businessSection .entertainment-featured > a {
-        display: flex !important;
-        flex-direction: column !important;
-        width: 100% !important;
-    }
-
-    #telanganaSection .entertainment-featured img,
-    #businessSection .entertainment-featured img {
-        width: 100% !important;
-        height: 220px !important;
-        aspect-ratio: 16 / 9 !important;
-        object-fit: cover !important;
-        border-radius: 6px !important;
-    }
-
-    #telanganaSection .entertainment-featured h3,
-    #businessSection .entertainment-featured h3 {
-        margin: 10px 0 0 !important;
-        font-size: 18px !important;
-        line-height: 1.5 !important;
-        font-weight: 700 !important;
-    }
-
-    /* ---------------------------------------------------------
-       2. NEXT 2 ARTICLES (SIDE BY SIDE GRID)
-       అడ్డంగా 2 ఆర్టికల్స్ - పైన ఇమేజ్, కింద టెక్స్ట్
-    --------------------------------------------------------- */
-    #telanganaSection .entertainment-small-grid,
-    #businessSection .entertainment-small-grid {
-        display: grid !important;
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 12px !important;
-        width: 100% !important;
-        margin-bottom: 14px !important;
-    }
-
-    #telanganaSection .entertainment-small-grid article,
-    #businessSection .entertainment-small-grid article {
-        width: 100% !important;
-        min-width: 0 !important;
-    }
-
-    #telanganaSection .entertainment-small-grid article > a,
-    #businessSection .entertainment-small-grid article > a {
-        display: flex !important;
-        flex-direction: column !important;
-        width: 100% !important;
-    }
-
-    #telanganaSection .entertainment-small-grid img,
-    #businessSection .entertainment-small-grid img {
-        width: 100% !important;
-        height: 105px !important;
-        aspect-ratio: 16 / 10 !important;
-        object-fit: cover !important;
-        border-radius: 5px !important;
-    }
-
-    #telanganaSection .entertainment-small-grid h3,
-    #businessSection .entertainment-small-grid h3 {
-        font-size: 13px !important;
-        line-height: 1.45 !important;
-        font-weight: 500 !important;
-        margin: 6px 0 0 !important;
-    }
-
-    /* ---------------------------------------------------------
-       3. REMAINING ARTICLES (LEFT IMAGE - RIGHT TEXT)
-       ఎడమవైపు ఇమేజ్, కుడివైపు టెక్స్ట్
-    --------------------------------------------------------- */
-    #telanganaSection .entertainment-mini-grid,
-    #telanganaSection .entertainment-bottom-grid,
-    #businessSection .entertainment-mini-grid,
-    #businessSection .entertainment-bottom-grid {
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 12px !important;
-        width: 100% !important;
-        margin-top: 0 !important;
-    }
-
-    #telanganaSection .entertainment-mini-grid article,
-    #telanganaSection .entertainment-bottom-grid article,
-    #businessSection .entertainment-mini-grid article,
-    #businessSection .entertainment-bottom-grid article {
-        width: 100% !important;
-        min-width: 0 !important;
-        padding: 10px 0 !important;
-        border-bottom: 1px solid #e5e5e5 !important;
-    }
-
-    #telanganaSection .entertainment-mini-grid article > a,
-    #telanganaSection .entertainment-bottom-grid article > a,
-    #businessSection .entertainment-mini-grid article > a,
-    #businessSection .entertainment-bottom-grid article > a {
-        display: flex !important;
-        flex-direction: row !important;
-        align-items: flex-start !important;
-        gap: 10px !important;
-        width: 100% !important;
-    }
-
-    #telanganaSection .entertainment-mini-grid img,
-    #telanganaSection .entertainment-bottom-grid img,
-    #businessSection .entertainment-mini-grid img,
-    #businessSection .entertainment-bottom-grid img {
-        flex: 0 0 110px !important;
-        width: 110px !important;
-        min-width: 110px !important;
-        height: 78px !important;
-        object-fit: cover !important;
-        border-radius: 4px !important;
-    }
-
-    #telanganaSection .entertainment-mini-grid .news-content,
-    #telanganaSection .entertainment-bottom-grid .news-content,
-    #businessSection .entertainment-mini-grid .news-content,
-    #businessSection .entertainment-bottom-grid .news-content {
-        flex: 1 !important;
-        min-width: 0 !important;
-    }
-
-    #telanganaSection .entertainment-mini-grid h3,
-    #telanganaSection .entertainment-bottom-grid h3,
-    #businessSection .entertainment-mini-grid h3,
-    #businessSection .entertainment-bottom-grid h3 {
-        flex: 1 !important;
-        min-width: 0 !important;
-        margin: 0 !important;
-        font-size: 14px !important;
-        line-height: 1.45 !important;
-        font-weight: 500 !important;
-    }
-}
-
-/* చిన్న ఫోన్‌లు (Small Screens <= 380px) */
-@media screen and (max-width: 380px) {
-
-    #telanganaSection .entertainment-featured img,
-    #businessSection .entertainment-featured img {
-        height: 185px !important;
-    }
-
-    #telanganaSection .entertainment-featured h3,
-    #businessSection .entertainment-featured h3 {
-        font-size: 16px !important;
-    }
-
-    #telanganaSection .entertainment-small-grid img,
-    #businessSection .entertainment-small-grid img {
-        height: 90px !important;
-    }
-
-    #telanganaSection .entertainment-mini-grid img,
-    #telanganaSection .entertainment-bottom-grid img,
-    #businessSection .entertainment-mini-grid img,
-    #businessSection .entertainment-bottom-grid img {
-        flex: 0 0 100px !important;
-        width: 100px !important;
-        min-width: 100px !important;
-        height: 72px !important;
-    }
-
-    #telanganaSection .entertainment-mini-grid h3,
-    #telanganaSection .entertainment-bottom-grid h3,
-    #businessSection .entertainment-mini-grid h3,
-    #businessSection .entertainment-bottom-grid h3 {
-        font-size: 13px !important;
-    }
-}
-
-/* =========================================================
-   WORLD, NATIONAL, TRENDING & LATEST - MOBILE SPECIFIC
-   Text Left | Image Right | Same Image Size
-========================================================= */
-
-@media screen and (max-width: 768px) {
-
-    #worldSection .world-side-articles,
-    #nationalSection .world-side-articles,
-    #trendingSection #trendingSidebar,
-    #latestSection {
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 0 !important;
-        width: 100% !important;
-    }
-
-    /* World & National Articles (<img> is before <h3> in HTML) */
-    #worldSection .world-side-articles article,
-    #nationalSection .world-side-articles article {
-        width: 100% !important;
-        margin: 0 !important;
-        padding: 10px 0 !important;
-        border-bottom: 1px solid #e5e5e5 !important;
-    }
-
-    #worldSection .world-side-articles article > a,
-    #nationalSection .world-side-articles article > a {
-        display: flex !important;
-        flex-direction: row-reverse !important; /* Text Left, Image Right */
-        justify-content: space-between !important;
-        align-items: flex-start !important;
-        gap: 10px !important;
-        width: 100% !important;
-    }
-
-    #worldSection .world-side-articles article > a img,
-    #nationalSection .world-side-articles article > a img {
-        flex: 0 0 110px !important;
-        width: 110px !important;
-        min-width: 110px !important;
-        max-width: 110px !important;
-        height: 76px !important;
-        object-fit: cover !important;
-        border-radius: 5px !important;
-    }
-
-    #worldSection .world-side-articles article > a h3,
-    #nationalSection .world-side-articles article > a h3 {
-        flex: 1 1 auto !important;
-        min-width: 0 !important;
-        margin: 0 !important;
-        font-size: 14px !important;
-        line-height: 1.45 !important;
-        font-weight: 500 !important;
-        text-align: left !important;
-    }
-
-    /* Trending & Latest Articles (<a> with <img> is before <div class="news-content">) */
-    #trendingSection .news-item,
-    #latestSection .news-item {
-        display: flex !important;
-        flex-direction: row-reverse !important; /* Text Left, Image Right */
-        justify-content: space-between !important;
-        align-items: flex-start !important;
-        gap: 10px !important;
-        width: 100% !important;
-        margin: 0 !important;
-        padding: 10px 0 !important;
-        border-bottom: 1px solid #e5e5e5 !important;
-    }
-
-    #trendingSection .news-item > a,
-    #latestSection .news-item > a {
-        display: block !important;
-        flex: 0 0 110px !important;
-        width: 110px !important;
-        min-width: 110px !important;
-        max-width: 110px !important;
-    }
-
-    #trendingSection .news-item > a img,
-    #latestSection .news-item > a img {
-        display: block !important;
-        flex: 0 0 110px !important;
-        width: 110px !important;
-        min-width: 110px !important;
-        max-width: 110px !important;
-        height: 76px !important;
-        object-fit: cover !important;
-        border-radius: 5px !important;
-    }
-
-    #trendingSection .news-item .news-content,
-    #latestSection .news-item .news-content {
-        flex: 1 1 auto !important;
-        min-width: 0 !important;
-    }
-
-    #trendingSection .news-item .news-content p,
-    #latestSection .news-item .news-content p,
-    #trendingSection .news-item .news-content p a,
-    #latestSection .news-item .news-content p a {
-        margin: 0 !important;
-        font-size: 14px !important;
-        line-height: 1.45 !important;
-        font-weight: 500 !important;
-        text-align: left !important;
-    }
-}
-
-/* చిన్న ఫోన్‌లు (Small Screens <= 380px) */
-@media screen and (max-width: 380px) {
-
-    #worldSection .world-side-articles article > a img,
-    #nationalSection .world-side-articles article > a img,
-    #trendingSection .news-item > a,
-    #latestSection .news-item > a,
-    #trendingSection .news-item > a img,
-    #latestSection .news-item > a img {
-        flex: 0 0 98px !important;
-        width: 98px !important;
-        min-width: 98px !important;
-        max-width: 98px !important;
-        height: 68px !important;
-    }
-
-    #worldSection .world-side-articles article > a h3,
-    #nationalSection .world-side-articles article > a h3,
-    #trendingSection .news-item .news-content p,
-    #latestSection .news-item .news-content p {
-        font-size: 13px !important;
-    }
-}
-
-
-
-/* =========================================================
-   TELANGANA CATEGORY PAGE (#moviesGrid & SIDEBARS) - MOBILE
-========================================================= */
-
-@media screen and (max-width: 768px) {
-
-    /* Main Layout Stack */
-    .main-layout {
-        display: flex !important;
-        flex-direction: column !important;
-        width: 100% !important;
-        gap: 20px !important;
-    }
-
-    .movies-main,
-    .article-sidebar {
-        width: 100% !important;
-        min-width: 0 !important;
-    }
-
-    /* Movies / Category Grid Container */
-    #moviesGrid.movies-grid {
-        display: flex !important;
-        flex-wrap: wrap !important;
-        justify-content: space-between !important;
-        align-items: flex-start !important;
-        gap: 0 !important;
-        width: 100% !important;
-    }
-
-    /* ---------------------------------------------------------
-       1. 1ST ARTICLE (BIG FEATURED STORY)
-       పెద్ద ఇమేజ్ పైన, కింద టెక్స్ట్
-    --------------------------------------------------------- */
-    #moviesGrid.movies-grid > .news-item:first-child {
-        display: flex !important;
-        flex-direction: column !important;
-        width: 100% !important;
-        flex: 0 0 100% !important;
-        margin-bottom: 16px !important;
-        padding: 0 !important;
-        border: none !important;
-    }
-
-    #moviesGrid.movies-grid > .news-item:first-child img {
-        width: 100% !important;
-        height: 220px !important;
-        aspect-ratio: 16 / 9 !important;
-        object-fit: cover !important;
-        border-radius: 6px !important;
-    }
-
-    #moviesGrid.movies-grid > .news-item:first-child .news-content {
-        padding: 10px 0 0 !important;
-        width: 100% !important;
-    }
-
-    #moviesGrid.movies-grid > .news-item:first-child .news-content p,
-    #moviesGrid.movies-grid > .news-item:first-child .news-content p a {
-        margin: 0 !important;
-        font-size: 18px !important;
-        line-height: 1.5 !important;
-        font-weight: 700 !important;
-        text-align: left !important;
-    }
-
-    /* ---------------------------------------------------------
-       2. NEXT 2 ARTICLES (2ND & 3RD - SIDE BY SIDE)
-       అడ్డంగా 2 ఆర్టికల్స్ - పైన ఇమేజ్, కింద టెక్స్ట్
-    --------------------------------------------------------- */
-    #moviesGrid.movies-grid > .news-item:nth-child(2),
-    #moviesGrid.movies-grid > .news-item:nth-child(3) {
-        display: flex !important;
-        flex-direction: column !important;
-        width: calc(50% - 6px) !important;
-        flex: 0 0 calc(50% - 6px) !important;
-        margin-bottom: 16px !important;
-        padding: 0 !important;
-        border: none !important;
-    }
-
-    #moviesGrid.movies-grid > .news-item:nth-child(2) img,
-    #moviesGrid.movies-grid > .news-item:nth-child(3) img {
-        width: 100% !important;
-        height: 105px !important;
-        aspect-ratio: 16 / 10 !important;
-        object-fit: cover !important;
-        border-radius: 5px !important;
-    }
-
-    #moviesGrid.movies-grid > .news-item:nth-child(2) .news-content,
-    #moviesGrid.movies-grid > .news-item:nth-child(3) .news-content {
-        padding: 6px 0 0 !important;
-        width: 100% !important;
-    }
-
-    #moviesGrid.movies-grid > .news-item:nth-child(2) .news-content p,
-    #moviesGrid.movies-grid > .news-item:nth-child(3) .news-content p,
-    #moviesGrid.movies-grid > .news-item:nth-child(2) .news-content p a,
-    #moviesGrid.movies-grid > .news-item:nth-child(3) .news-content p a {
-        margin: 0 !important;
-        font-size: 13px !important;
-        line-height: 1.45 !important;
-        font-weight: 500 !important;
-        text-align: left !important;
-    }
-
-    /* ---------------------------------------------------------
-       3. REMAINING ARTICLES (4TH ONWARDS - LEFT IMAGE, RIGHT TEXT)
-       ఎడమవైపు ఇమేజ్, కుడివైపు టెక్స్ట్
-    --------------------------------------------------------- */
-    #moviesGrid.movies-grid > .news-item:nth-child(n+4) {
-        display: flex !important;
-        flex-direction: row !important;
-        align-items: flex-start !important;
-        justify-content: flex-start !important;
-        gap: 10px !important;
-        width: 100% !important;
-        flex: 0 0 100% !important;
-        margin: 0 !important;
-        padding: 10px 0 !important;
-        border-bottom: 1px solid #e5e5e5 !important;
-    }
-
-    #moviesGrid.movies-grid > .news-item:nth-child(n+4) > a,
-    #moviesGrid.movies-grid > .news-item:nth-child(n+4) > img {
-        flex: 0 0 110px !important;
-        width: 110px !important;
-        min-width: 110px !important;
-        max-width: 110px !important;
-        height: 76px !important;
-        object-fit: cover !important;
-        border-radius: 5px !important;
-    }
-
-    #moviesGrid.movies-grid > .news-item:nth-child(n+4) > a img {
-        width: 110px !important;
-        height: 76px !important;
-        object-fit: cover !important;
-        border-radius: 5px !important;
-    }
-
-    #moviesGrid.movies-grid > .news-item:nth-child(n+4) .news-content {
-        flex: 1 1 auto !important;
-        min-width: 0 !important;
-        padding: 0 !important;
+/* ================= MOBILE VIEW ================= */
+@media (max-width: 768px) {
+    .bs-header-top {
+        min-height: 68px;
+        gap: 10px;
     }
 
-    #moviesGrid.movies-grid > .news-item:nth-child(n+4) .news-content p,
-    #moviesGrid.movies-grid > .news-item:nth-child(n+4) .news-content p a {
-        margin: 0 !important;
-        font-size: 14px !important;
-        line-height: 1.45 !important;
-        font-weight: 500 !important;
-        text-align: left !important;
+    .bs-logo {
+        width: 46px;
+        height: 46px;
     }
 
-    /* ---------------------------------------------------------
-       4. SIDEBAR NEWS ITEMS (TEXT LEFT, IMAGE RIGHT)
-       సైడ్‌బార్‌లో ఎడమవైపు టెక్స్ట్, కుడివైపు ఇమేజ్
-    --------------------------------------------------------- */
-    #trendingSidebar .news-item,
-    #latestSidebar .news-item,
-    #topNewsSidebar .news-item {
-        display: flex !important;
-        flex-direction: row-reverse !important;
-        justify-content: space-between !important;
-        align-items: flex-start !important;
-        gap: 10px !important;
-        width: 100% !important;
-        padding: 10px 0 !important;
-        border-bottom: 1px solid #e5e5e5 !important;
+    .bs-brand-title {
+        font-size: 22px;
     }
-
-    #trendingSidebar .news-item > a,
-    #latestSidebar .news-item > a,
-    #topNewsSidebar .news-item > a {
-        flex: 0 0 110px !important;
-        width: 110px !important;
-        min-width: 110px !important;
-        max-width: 110px !important;
-    }
-
-    #trendingSidebar .news-item img,
-    #latestSidebar .news-item img,
-    #topNewsSidebar .news-item img {
-        width: 110px !important;
-        height: 76px !important;
-        object-fit: cover !important;
-        border-radius: 5px !important;
-    }
-
-    #trendingSidebar .news-item .news-content,
-    #latestSidebar .news-item .news-content,
-    #topNewsSidebar .news-item .news-content {
-        flex: 1 1 auto !important;
-        min-width: 0 !important;
-    }
-
-    #trendingSidebar .news-item .news-content p,
-    #latestSidebar .news-item .news-content p,
-    #topNewsSidebar .news-item .news-content p {
-        margin: 0 !important;
-        font-size: 14px !important;
-        line-height: 1.45 !important;
-        font-weight: 500 !important;
-        text-align: left !important;
-    }
-}
-
-/* చిన్న ఫోన్‌లు (Small Screens <= 380px) */
-@media screen and (max-width: 380px) {
-
-    #moviesGrid.movies-grid > .news-item:first-child img {
-        height: 185px !important;
-    }
-
-    #moviesGrid.movies-grid > .news-item:first-child .news-content p {
-        font-size: 16px !important;
-    }
-
-    #moviesGrid.movies-grid > .news-item:nth-child(2) img,
-    #moviesGrid.movies-grid > .news-item:nth-child(3) img {
-        height: 90px !important;
-    }
-
-    #moviesGrid.movies-grid > .news-item:nth-child(n+4) > a,
-    #moviesGrid.movies-grid > .news-item:nth-child(n+4) > img,
-    #moviesGrid.movies-grid > .news-item:nth-child(n+4) > a img,
-    #trendingSidebar .news-item > a,
-    #latestSidebar .news-item > a,
-    #topNewsSidebar .news-item > a,
-    #trendingSidebar .news-item img,
-    #latestSidebar .news-item img,
-    #topNewsSidebar .news-item img {
-        flex: 0 0 98px !important;
-        width: 98px !important;
-        min-width: 98px !important;
-        max-width: 98px !important;
-        height: 68px !important;
-    }
-
-    #moviesGrid.movies-grid > .news-item:nth-child(n+4) .news-content p,
-    #trendingSidebar .news-item .news-content p,
-    #latestSidebar .news-item .news-content p,
-    #topNewsSidebar .news-item .news-content p {
-        font-size: 13px !important;
-    }
-}
-
-
-
-
-
-/* =========================================================
-   MOBILE FULL-WIDTH FIX (STOPS SIDE-BY-SIDE MIXING)
-========================================================= */
-
-@media screen and (max-width: 768px) {
 
-    /* 1. అన్ని పేరెంట్ లేఅవుట్ కంటైనర్లను నిలువుగా (Column) మరియు 100% వెడల్పుతో మార్చడం */
-    html,
-    body,
-    .page,
-    .main-layout,
     .top-content-layout,
-    .top-left-column,
-    .top-news-group,
-    .top-main-column,
-    .top-side-column,
     .sports-apts-trending-layout,
-    .sports-apts-left-column,
     .business-world-row,
-    .entertainment-section,
+    .top-news-group,
     .entertainment-layout,
     .entertainment-right-column,
-    .world-news-side,
-    .trending-news-column,
+    .footer-inner {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        width: 100%;
+    }
+
     .latest-news-column,
-    .article-sidebar,
-    .sidebar-box {
-        display: block !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        min-width: 0 !important;
-        float: none !important;
-        flex: none !important;
-        grid-template-columns: 1fr !important;
-        margin-left: 0 !important;
-        margin-right: 0 !important;
-        box-sizing: border-box !important;
-    }
-
-    /* సెక్షన్ హెడ్డింగ్స్ స్పేసింగ్ */
-    #topNewsSource .section-heading,
-    #latestSection .section-heading,
-    #trendingSection .section-heading,
-    #worldSection .section-heading,
-    #nationalSection .section-heading,
-    #entertainmentSection .section-heading,
-    #sportsSection .section-heading,
-    #aptsSection .section-heading,
-    #telanganaSection .section-heading,
-    #businessSection .section-heading {
-        width: 100% !important;
-        margin: 14px 0 10px !important;
-        font-size: 18px !important;
-    }
-
-    /* ---------------------------------------------------------
-       TOP NEWS (#topNewsSource) - FULL WIDTH LAYOUT
-    --------------------------------------------------------- */
-    #topNewsSource .top-main-column > .news-item {
-        display: flex !important;
-        flex-direction: column !important;
-        width: 100% !important;
-        margin-bottom: 14px !important;
-    }
-
-    #topNewsSource .top-main-column > .news-item > a,
-    #topNewsSource .top-main-column > .news-item img {
-        width: 100% !important;
-        max-width: 100% !important;
-        height: 210px !important;
-        object-fit: cover !important;
-        border-radius: 6px !important;
-        display: block !important;
-    }
-
-    #topNewsSource .top-main-column > .news-item .news-content {
-        width: 100% !important;
-        padding: 8px 0 0 !important;
-    }
-
-    #topNewsSource .top-main-column > .news-item .news-content p,
-    #topNewsSource .top-main-column > .news-item .news-content p a {
-        width: 100% !important;
-        margin: 0 !important;
-        font-size: 17px !important;
-        line-height: 1.45 !important;
-        font-weight: 700 !important;
-        white-space: normal !important;
-        word-break: break-word !important;
-    }
-
-    /* Top News - 2 Side-by-Side Cards */
-    #topNewsSource .top-bottom-articles {
-        display: grid !important;
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 10px !important;
-        width: 100% !important;
-        margin-bottom: 14px !important;
-    }
-
-    #topNewsSource .bottom-news-card {
-        display: flex !important;
-        flex-direction: column !important;
-        width: 100% !important;
-        min-width: 0 !important;
-    }
-
-    #topNewsSource .bottom-news-card:nth-child(n+3) {
-        display: none !important;
-    }
-
-    #topNewsSource .bottom-news-card > a,
-    #topNewsSource .bottom-news-card img {
-        width: 100% !important;
-        max-width: 100% !important;
-        height: 105px !important;
-        object-fit: cover !important;
-        border-radius: 5px !important;
-        display: block !important;
-    }
-
-    #topNewsSource .bottom-news-card h3,
-    #topNewsSource .bottom-news-card h3 a {
-        width: 100% !important;
-        margin: 6px 0 0 !important;
-        font-size: 13px !important;
-        line-height: 1.4 !important;
-        font-weight: 500 !important;
-        white-space: normal !important;
-        word-break: break-word !important;
-    }
-
-    /* Top News - Remaining Articles (Left Image, Right Text) */
-    #topNewsSource .top-side-articles {
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 0 !important;
-        width: 100% !important;
-    }
-
-    #topNewsSource .top-side-article {
-        display: flex !important;
-        flex-direction: row-reverse !important;
-        justify-content: space-between !important;
-        align-items: flex-start !important;
-        gap: 10px !important;
-        width: 100% !important;
-        padding: 10px 0 !important;
-        border-bottom: 1px solid #e5e5e5 !important;
-    }
-
-    #topNewsSource .top-side-article > a {
-        flex: 0 0 110px !important;
-        width: 110px !important;
-        min-width: 110px !important;
-        max-width: 110px !important;
-    }
-
-    #topNewsSource .top-side-article img {
-        width: 110px !important;
-        min-width: 110px !important;
-        max-width: 110px !important;
-        height: 76px !important;
-        object-fit: cover !important;
-        border-radius: 4px !important;
-        display: block !important;
-    }
-
-    #topNewsSource .top-side-article .article-text {
-        flex: 1 1 auto !important;
-        min-width: 0 !important;
-    }
-
-    #topNewsSource .top-side-article .article-text p,
-    #topNewsSource .top-side-article .article-text p a {
-        margin: 0 !important;
-        font-size: 14px !important;
-        line-height: 1.45 !important;
-        font-weight: 500 !important;
-        white-space: normal !important;
-        word-break: break-word !important;
-    }
-
-    /* ---------------------------------------------------------
-       LATEST, TRENDING, WORLD, NATIONAL (TEXT LEFT, IMAGE RIGHT)
-    --------------------------------------------------------- */
-    #latestSection .news-item,
-    #trendingSection .news-item,
-    #latestSidebar .news-item,
-    #trendingSidebar .news-item,
-    #topNewsSidebar .news-item {
-        display: flex !important;
-        flex-direction: row-reverse !important;
-        justify-content: space-between !important;
-        align-items: flex-start !important;
-        gap: 10px !important;
-        width: 100% !important;
-        padding: 10px 0 !important;
-        border-bottom: 1px solid #e5e5e5 !important;
-    }
-
-    #latestSection .news-item > a,
-    #trendingSection .news-item > a,
-    #latestSidebar .news-item > a,
-    #trendingSidebar .news-item > a,
-    #topNewsSidebar .news-item > a {
-        flex: 0 0 110px !important;
-        width: 110px !important;
-        min-width: 110px !important;
-        max-width: 110px !important;
-    }
-
-    #latestSection .news-item img,
-    #trendingSection .news-item img,
-    #latestSidebar .news-item img,
-    #trendingSidebar .news-item img,
-    #topNewsSidebar .news-item img {
-        width: 110px !important;
-        min-width: 110px !important;
-        max-width: 110px !important;
-        height: 76px !important;
-        object-fit: cover !important;
-        border-radius: 5px !important;
-        display: block !important;
-    }
-
-    #latestSection .news-item .news-content,
-    #trendingSection .news-item .news-content,
-    #latestSidebar .news-item .news-content,
-    #trendingSidebar .news-item .news-content,
-    #topNewsSidebar .news-item .news-content {
-        flex: 1 1 auto !important;
-        min-width: 0 !important;
-    }
-
-    #latestSection .news-item .news-content p,
-    #trendingSection .news-item .news-content p,
-    #latestSidebar .news-item .news-content p,
-    #trendingSidebar .news-item .news-content p,
-    #topNewsSidebar .news-item .news-content p,
-    #latestSection .news-item .news-content p a,
-    #trendingSection .news-item .news-content p a {
-        margin: 0 !important;
-        font-size: 14px !important;
-        line-height: 1.45 !important;
-        font-weight: 500 !important;
-        white-space: normal !important;
-        word-break: break-word !important;
-    }
-}
-
-/* =========================================================
-   FORCE SIDEBARS TO STACK FULL-WIDTH ON MOBILE (NO SIDE)
-========================================================= */
-
-@media (max-width: 900px) {
-
-    /* అన్ని మెయిన్ లేఅవుట్ రాపర్లను నిలువుగా (Column / Block) మార్చడం */
-    .top-content-layout,
-    .top-left-column,
-    .top-news-group,
-    .sports-apts-trending-layout,
-    .sports-apts-left-column,
-    .business-world-row,
-    .main-layout,
-    .movies-main {
-        display: flex !important;
-        flex-direction: column !important;
-        flex-wrap: nowrap !important;
-        grid-template-columns: 1fr !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        gap: 0 !important;
-    }
-
-    /* లాప్‌టాప్ సైడ్‌బార్‌లను పూర్తి వెడల్పుతో కిందకు దించడం */
-    .top-main-column,
-    .top-side-column,
-    .article-sidebar,
-    .sidebar-box,
-    .world-news-side,
     .trending-news-column,
-    .latest-news-column {
-        display: block !important;
-        position: static !important;
-        top: auto !important;
-        left: auto !important;
-        right: auto !important;
-        float: none !important;
-        clear: both !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        min-width: 0 !important;
-        flex: 0 0 100% !important;
-        grid-column: 1 / -1 !important;
-        margin: 12px 0 0 0 !important;
-        box-sizing: border-box !important;
+    .world-news-side {
+        padding-left: 0;
+        border-left: none;
     }
 
-    /* సైడ్‌బార్ లోపల ఉండే ఆర్టికల్స్ పూర్తి వెడల్పుతో రావడం */
-    .top-side-articles,
-    .trending-news-list,
-    #trendingSidebar,
-    #latestSidebar,
-    #topNewsSidebar {
-        display: flex !important;
-        flex-direction: column !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        gap: 0 !important;
+    .top-main-column > .news-item img,
+    .entertainment-featured img {
+        height: 210px;
     }
 
-    /* సైడ్‌బార్ ఆర్టికల్స్: ఎడమవైపు టెక్స్ట్, కుడివైపు ఒకే సైజ్ ఇమేజ్ */
+    .top-bottom-articles,
+    .entertainment-small-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .entertainment-bottom-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .entertainment-bottom-grid article > a {
+        display: grid;
+        grid-template-columns: 110px minmax(0, 1fr);
+        gap: 10px;
+        align-items: center;
+    }
+
+    .entertainment-bottom-grid img {
+        width: 110px;
+        height: 76px;
+    }
+
+    /* Mobile sidebars: Text Left, Image Right */
     .top-side-article,
-    #trendingSidebar .news-item,
-    #latestSidebar .news-item,
-    #topNewsSidebar .news-item {
-        display: flex !important;
-        flex-direction: row-reverse !important;
-        justify-content: space-between !important;
-        align-items: flex-start !important;
-        gap: 10px !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        padding: 10px 0 !important;
-        border-bottom: 1px solid #e5e5e5 !important;
-        box-sizing: border-box !important;
+    .latest-news-column > .news-item,
+    .trending-news-list > .news-item,
+    .world-side-articles article > a {
+        display: flex;
+        flex-direction: row-reverse;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
     }
 
     .top-side-article > a,
-    #trendingSidebar .news-item > a,
-    #latestSidebar .news-item > a,
-    #topNewsSidebar .news-item > a {
-        flex: 0 0 110px !important;
-        width: 110px !important;
-        min-width: 110px !important;
-        max-width: 110px !important;
-        display: block !important;
+    .latest-news-column > .news-item > a,
+    .trending-news-list > .news-item > a,
+    .world-side-articles article > a img {
+        flex: 0 0 110px;
+        width: 110px;
     }
 
     .top-side-article img,
-    #trendingSidebar .news-item img,
-    #latestSidebar .news-item img,
-    #topNewsSidebar .news-item img {
-        width: 110px !important;
-        min-width: 110px !important;
-        max-width: 110px !important;
-        height: 76px !important;
-        object-fit: cover !important;
-        border-radius: 5px !important;
-        display: block !important;
+    .latest-news-column > .news-item > a img,
+    .trending-news-list > .news-item > a img,
+    .world-side-articles article > a img {
+        width: 110px;
+        height: 76px;
     }
 
     .top-side-article .article-text,
-    #trendingSidebar .news-item .news-content,
-    #latestSidebar .news-item .news-content,
-    #topNewsSidebar .news-item .news-content {
-        flex: 1 1 auto !important;
-        min-width: 0 !important;
-    }
-
-    .top-side-article .article-text p,
-    .top-side-article .article-text p a,
-    #trendingSidebar .news-item .news-content p,
-    #latestSidebar .news-item .news-content p,
-    #topNewsSidebar .news-item .news-content p {
-        margin: 0 !important;
-        font-size: 14px !important;
-        line-height: 1.45 !important;
-        font-weight: 500 !important;
-        white-space: normal !important;
-        word-break: break-word !important;
-    }
-}
-
-
-
-
-/* NAVIGATION ONLY STICKY */
-.bs-navigation {
-    position: sticky;
-    top: 0;
-    z-index: 9999;
-    width: 100%;
-}
-
-/* Mobile support */
-@media (max-width: 768px) {
-    .bs-navigation {
-        position: sticky;
-        top: 0;
-        z-index: 9999;
-    }
-}
-
-
-<!-- ఆర్టికల్ పైన ఉండే మెయిన్ ఇమేజ్ కోసం -->
-<img src="/article-main-image.webp" 
-     alt="వార్త వివరాలు" 
-     width="800" 
-     height="450" 
-     fetchpriority="high">
-
-
-<img src="/related-news.webp" 
-     alt="సంబంధిత వార్త" 
-     width="300" 
-     height="180" 
-     loading="lazy">
-
-
-
-.bs-navigation {
-    position: sticky !important;
-    top: 0 !important;
-    z-index: 999 !important;
-}
-
-
-.bs-navigation {
-    position: sticky !important;
-    top: 0 !important;
-    z-index: 9999 !important;
-}
-
-
-
-
-
-/* ================= LAPTOP TRENDING NEWS LARGE IMAGES ================= */
-@media (min-width: 769px) {
-    #trendingSection .trending-news-list .news-item {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        margin-bottom: 18px;
-    }
-
-    #trendingSection .trending-news-list .news-item > a {
-        display: block;
-        width: 100%;
-    }
-
-    #trendingSection .trending-news-list .news-item img {
-        width: 100%;
-        max-width: 100%;
-        height: 210px; /* ఇమేజ్ సైజు ఇంకా పెద్దదిగా కావాలంటే 230px లేదా 250px గా మార్చండి */
-        object-fit: cover;
-        border-radius: 6px;
-        display: block;
-    }
-
-    #trendingSection .trending-news-list .news-content {
-        width: 100%;
-    }
-
-    #trendingSection .trending-news-list .news-content p {
-        margin: 0;
-        font-size: 15px;
-        line-height: 1.45;
-        font-weight: 600;
+    .latest-news-column .news-content,
+    .trending-news-list .news-content,
+    .world-side-articles article > a h3 {
+        flex: 1;
+        min-width: 0;
     }
 }
