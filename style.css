@@ -983,3 +983,51 @@ body.dark-mode .more-articles {
     line-height: 1.48 !important;
     font-weight: 500 !important;
 }
+
+
+/* ================= TRENDING SIDEBAR — SAME SIZE (LEFT IMAGE, RIGHT TEXT) ================= */
+#trendingSection #trendingSidebar .news-item,
+#trendingSection .trending-news-list .news-item {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 13px !important;
+    width: 100% !important;
+    padding: 11px 0 !important;
+    margin: 0 !important;
+    border-bottom: 1px solid #e5e5e5 !important;
+}
+
+#trendingSection #trendingSidebar .news-item > a,
+#trendingSection .trending-news-list .news-item > a {
+    display: block !important;
+    flex: 0 0 125px !important;
+    width: 125px !important;
+    min-width: 125px !important;
+    max-width: 125px !important;
+}
+
+#trendingSection #trendingSidebar .news-item > a img,
+#trendingSection .trending-news-list .news-item > a img {
+    display: block !important;
+    width: 125px !important;
+    min-width: 125px !important;
+    max-width: 125px !important;
+    height: 85px !important;
+    object-fit: cover !important;
+    border-radius: 5px !important;
+}
+
+#trendingSection #trendingSidebar .news-content,
+#trendingSection .trending-news-list .news-content {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+}
+
+#trendingSection #trendingSidebar .news-content p,
+#trendingSection .trending-news-list .news-content p {
+    margin: 0 !important;
+    font-size: 15px !important;
+    line-height: 1.48 !important;
+    font-weight: 500 !important;
+}
