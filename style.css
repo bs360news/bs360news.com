@@ -1180,3 +1180,119 @@ body.dark-mode .movie-reviews-section .movie-review-card {
         gap: 12px;
     }
 }
+
+
+
+/* ================= MOBILE TOP NEWS: BIG IMAGE -> 2 IMAGES ROW -> LEFT TEXT / RIGHT IMAGE ================= */
+@media (max-width: 768px) {
+    #topNewsSource {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    #topNewsSource .top-main-column,
+    #topNewsSource .top-side-column {
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* 1. మొదటి మెయిన్ ఆర్టికల్ పెద్ద ఇమేజ్‌తో */
+    #topNewsSource .top-main-column > .news-item.post {
+        display: none;
+    }
+
+    #topNewsSource .top-main-column > .news-item.post:first-of-type {
+        display: block;
+        margin-bottom: 12px;
+    }
+
+    #topNewsSource .top-main-column > .news-item.post:first-of-type img {
+        display: block;
+        width: 100%;
+        height: 215px;
+        object-fit: cover;
+        border-radius: 6px;
+    }
+
+    #topNewsSource .top-main-column > .news-item.post:first-of-type .news-content p {
+        margin: 8px 0 0;
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 1.45;
+    }
+
+    /* 2. దాని కింద పక్కపక్కనే రెండు ఇమేజ్‌లు (మొదటి 2 కార్డ్‌లు) */
+    #topNewsSource .top-bottom-articles {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 8px;
+    }
+
+    #topNewsSource .top-bottom-articles .bottom-news-card {
+        min-width: 0;
+    }
+
+    #topNewsSource .top-bottom-articles .bottom-news-card:nth-child(n+3) {
+        display: none;
+    }
+
+    #topNewsSource .top-bottom-articles .bottom-news-card img {
+        display: block;
+        width: 100%;
+        height: 115px;
+        object-fit: cover;
+        border-radius: 6px;
+    }
+
+    #topNewsSource .top-bottom-articles .bottom-news-card h3 {
+        margin: 6px 0 0;
+        font-size: 13.5px;
+        line-height: 1.38;
+        font-weight: 700;
+    }
+
+    /* 3. వాటి కింద ఎడమవైపు టెక్స్ట్, కుడివైపు ఇమేజ్ */
+    #topNewsSource .top-side-articles {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 4px;
+    }
+
+    #topNewsSource .top-side-article {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+    }
+
+    #topNewsSource .top-side-article .article-text {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    #topNewsSource .top-side-article .article-text p {
+        margin: 0;
+        font-size: 14.5px;
+        line-height: 1.42;
+        font-weight: 600;
+    }
+
+    #topNewsSource .top-side-article > a {
+        flex: 0 0 120px;
+        display: block;
+    }
+
+    #topNewsSource .top-side-article img {
+        display: block;
+        width: 120px;
+        height: 82px;
+        object-fit: cover;
+        border-radius: 6px;
+    }
+}
