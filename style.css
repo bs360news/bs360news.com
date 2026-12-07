@@ -896,3 +896,48 @@ body.dark-mode .more-articles {
     font-size: 15px !important; /* ఫాంట్ సైజు 14px నుండి 15px కి పెరిగింది */
     line-height: 1.48 !important;
 }
+
+
+
+
+
+
+
+
+
+/* ================= TRENDING SIDEBAR — SAME SIZE AS OTHER SIDEBARS ================= */
+#trendingSection .trending-news-list .news-item {
+    display: grid !important;
+    grid-template-columns: 125px minmax(0, 1fr) !important;
+    gap: 13px !important;
+    align-items: center !important;
+    margin: 0 !important;
+    padding: 11px 0 !important;
+    border-bottom: 1px solid #e5e5e5 !important;
+}
+
+#trendingSection .trending-news-list .news-item > a {
+    display: block !important;
+    width: 125px !important;
+    flex-shrink: 0 !important;
+}
+
+#trendingSection .trending-news-list .news-item > a img {
+    display: block !important;
+    width: 125px !important;
+    height: 85px !important;
+    object-fit: cover !important;
+    border-radius: 5px !important;
+}
+
+#trendingSection .trending-news-list .news-content {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+}
+
+#trendingSection .trending-news-list .news-content p {
+    margin: 0 !important;
+    font-size: 15px !important;
+    line-height: 1.48 !important;
+    font-weight: 500 !important;
+}
