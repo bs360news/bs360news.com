@@ -1,5 +1,5 @@
 /* =========================================================
-   BS 360 NEWS — CLEAN HOMEPAGE STYLE.CSS
+   BS 360 NEWS — FULL HOMEPAGE STYLE.CSS
 ========================================================= */
 
 *, *::before, *::after {
@@ -220,10 +220,11 @@ button {
 }
 
 .top-content-layout,
-.sports-apts-trending-layout {
+.sports-apts-trending-layout,
+.business-world-row {
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(280px, 0.88fr);
-    gap: 22px;
+    grid-template-columns: minmax(0, 1.85fr) minmax(330px, 1fr);
+    gap: 24px;
     align-items: start;
     width: 100%;
     min-width: 0;
@@ -231,6 +232,17 @@ button {
 
 .top-content-layout {
     margin-bottom: 26px;
+}
+
+.business-world-row {
+    margin: 30px 0;
+}
+
+.business-world-row > section {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
 }
 
 .top-left-column,
@@ -357,7 +369,7 @@ button {
     border-radius: 4px;
 }
 
-/* ================= ENTERTAINMENT, SPORTS & AP&TS ================= */
+/* ================= ENTERTAINMENT, SPORTS, AP&TS, TELANGANA & BUSINESS ================= */
 .entertainment-section {
     width: 100%;
     min-width: 0;
@@ -477,43 +489,60 @@ button {
     border-left: 1px solid #ddd;
 }
 
-/* Latest & Trending items */
+/* Latest & Trending items - Left Image (125x85), Right Text (15px) */
 .latest-news-column > .news-item,
-.trending-news-list > .news-item {
-    display: grid;
-    grid-template-columns: 110px minmax(0, 1fr);
-    gap: 11px;
-    align-items: center;
-    margin: 0;
-    padding: 11px 0;
-    border-bottom: 1px solid #e5e5e5;
+.trending-news-list > .news-item,
+#trendingSection #trendingSidebar .news-item {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 13px !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 11px 0 !important;
+    border-bottom: 1px solid #e5e5e5 !important;
     min-width: 0;
 }
 
 .latest-news-column > .news-item > a,
-.trending-news-list > .news-item > a {
-    display: block;
-    width: 110px;
-    flex-shrink: 0;
+.trending-news-list > .news-item > a,
+#trendingSection #trendingSidebar .news-item > a {
+    display: block !important;
+    flex: 0 0 125px !important;
+    width: 125px !important;
+    min-width: 125px !important;
+    max-width: 125px !important;
 }
 
 .latest-news-column > .news-item > a img,
-.trending-news-list > .news-item > a img {
-    width: 110px;
-    height: 76px;
-    object-fit: cover;
-    border-radius: 5px;
+.trending-news-list > .news-item > a img,
+#trendingSection #trendingSidebar .news-item > a img {
+    display: block !important;
+    width: 125px !important;
+    min-width: 125px !important;
+    max-width: 125px !important;
+    height: 85px !important;
+    object-fit: cover !important;
+    border-radius: 5px !important;
+}
+
+.latest-news-column .news-content,
+.trending-news-list .news-content,
+#trendingSection #trendingSidebar .news-content {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
 }
 
 .latest-news-column .news-content p,
-.trending-news-list .news-content p {
-    margin: 0;
-    font-size: 14px;
-    line-height: 1.45;
-    font-weight: 500;
+.trending-news-list .news-content p,
+#trendingSection #trendingSidebar .news-content p {
+    margin: 0 !important;
+    font-size: 15px !important;
+    line-height: 1.48 !important;
+    font-weight: 500 !important;
 }
 
-/* National & World sidebar items - EXACT SAME IMAGE & TEXT SIZE */
+/* National & World sidebar items - Exact same size */
 .world-side-articles {
     display: flex;
     flex-direction: column;
@@ -528,25 +557,30 @@ button {
 }
 
 .world-side-articles article > a {
-    display: grid;
-    grid-template-columns: 110px minmax(0, 1fr);
-    gap: 11px;
-    align-items: center;
-    width: 100%;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 13px !important;
+    width: 100% !important;
 }
 
 .world-side-articles article > a img {
-    width: 110px;
-    height: 76px;
-    object-fit: cover;
-    border-radius: 5px;
+    flex: 0 0 125px !important;
+    width: 125px !important;
+    min-width: 125px !important;
+    max-width: 125px !important;
+    height: 85px !important;
+    object-fit: cover !important;
+    border-radius: 5px !important;
 }
 
 .world-side-articles article > a h3 {
-    margin: 0;
-    font-size: 14px;
-    line-height: 1.45;
-    font-weight: 500;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    font-size: 15px !important;
+    line-height: 1.48 !important;
+    font-weight: 500 !important;
 }
 
 /* ================= MOVIE REVIEWS HORIZONTAL SCROLL ================= */
@@ -603,57 +637,6 @@ button {
     font-size: 14px;
     line-height: 1.45;
     font-weight: 500;
-}
-
-/* ================= TELANGANA + NATIONAL / BUSINESS + WORLD ROW ================= */
-.business-world-row {
-    display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(280px, 0.88fr);
-    gap: 22px;
-    align-items: start;
-    width: 100%;
-    margin: 30px 0;
-    min-width: 0;
-}
-
-.business-world-row > section {
-    display: block;
-    width: 100%;
-    min-width: 0;
-    margin: 0;
-}
-
-/* ================= LAPTOP LARGE IMAGES FOR TRENDING NEWS ================= */
-@media (min-width: 769px) {
-    #trendingSection .trending-news-list .news-item {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 9px;
-        padding: 14px 0;
-    }
-
-    #trendingSection .trending-news-list .news-item > a {
-        display: block;
-        width: 100%;
-    }
-
-    #trendingSection .trending-news-list .news-item > a img {
-        width: 100%;
-        height: 210px;
-        object-fit: cover;
-        border-radius: 6px;
-    }
-
-    #trendingSection .trending-news-list .news-content {
-        width: 100%;
-    }
-
-    #trendingSection .trending-news-list .news-content p {
-        font-size: 15px;
-        line-height: 1.45;
-        font-weight: 600;
-    }
 }
 
 /* ================= FOOTER ================= */
@@ -753,7 +736,7 @@ body.dark-mode .more-articles {
     .top-content-layout,
     .sports-apts-trending-layout,
     .business-world-row {
-        grid-template-columns: minmax(0, 1.55fr) minmax(240px, 1fr);
+        grid-template-columns: minmax(0, 1.55fr) minmax(260px, 1fr);
         gap: 16px;
     }
 
@@ -837,197 +820,43 @@ body.dark-mode .more-articles {
     .top-side-article,
     .latest-news-column > .news-item,
     .trending-news-list > .news-item,
+    #trendingSection #trendingSidebar .news-item,
     .world-side-articles article > a {
-        display: flex;
-        flex-direction: row-reverse;
-        justify-content: space-between;
-        align-items: center;
-        gap: 10px;
+        display: flex !important;
+        flex-direction: row-reverse !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        gap: 10px !important;
     }
 
     .top-side-article > a,
     .latest-news-column > .news-item > a,
     .trending-news-list > .news-item > a,
+    #trendingSection #trendingSidebar .news-item > a,
     .world-side-articles article > a img {
-        flex: 0 0 110px;
-        width: 110px;
+        flex: 0 0 110px !important;
+        width: 110px !important;
+        min-width: 110px !important;
+        max-width: 110px !important;
     }
 
     .top-side-article img,
     .latest-news-column > .news-item > a img,
     .trending-news-list > .news-item > a img,
+    #trendingSection #trendingSidebar .news-item > a img,
     .world-side-articles article > a img {
-        width: 110px;
-        height: 76px;
+        width: 110px !important;
+        min-width: 110px !important;
+        max-width: 110px !important;
+        height: 76px !important;
     }
 
     .top-side-article .article-text,
     .latest-news-column .news-content,
     .trending-news-list .news-content,
+    #trendingSection #trendingSidebar .news-content,
     .world-side-articles article > a h3 {
-        flex: 1;
-        min-width: 0;
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
     }
-}
-
-
-
-
-/* ================= BIGGER SIDEBAR IMAGES & TEXT ================= */
-.latest-news-column > .news-item,
-.trending-news-list > .news-item,
-.world-side-articles article > a {
-    grid-template-columns: 125px minmax(0, 1fr) !important; /* ఇమేజ్ వెడల్పు 110px నుండి 125px కి పెరిగింది */
-    gap: 13px !important;
-}
-
-.latest-news-column > .news-item > a,
-.trending-news-list > .news-item > a,
-.latest-news-column > .news-item > a img,
-.trending-news-list > .news-item > a img,
-.world-side-articles article > a img {
-    width: 125px !important;
-    height: 85px !important; /* ఇమేజ్ హైట్ 76px నుండి 85px కి పెరిగింది */
-}
-
-.latest-news-column .news-content p,
-.trending-news-list .news-content p,
-.world-side-articles article > a h3 {
-    font-size: 15px !important; /* ఫాంట్ సైజు 14px నుండి 15px కి పెరిగింది */
-    line-height: 1.48 !important;
-}
-
-
-
-
-
-
-
-
-
-/* ================= TRENDING SIDEBAR — SAME SIZE AS OTHER SIDEBARS ================= */
-#trendingSection .trending-news-list .news-item {
-    display: grid !important;
-    grid-template-columns: 125px minmax(0, 1fr) !important;
-    gap: 13px !important;
-    align-items: center !important;
-    margin: 0 !important;
-    padding: 11px 0 !important;
-    border-bottom: 1px solid #e5e5e5 !important;
-}
-
-#trendingSection .trending-news-list .news-item > a {
-    display: block !important;
-    width: 125px !important;
-    flex-shrink: 0 !important;
-}
-
-#trendingSection .trending-news-list .news-item > a img {
-    display: block !important;
-    width: 125px !important;
-    height: 85px !important;
-    object-fit: cover !important;
-    border-radius: 5px !important;
-}
-
-#trendingSection .trending-news-list .news-content {
-    flex: 1 1 auto !important;
-    min-width: 0 !important;
-}
-
-#trendingSection .trending-news-list .news-content p {
-    margin: 0 !important;
-    font-size: 15px !important;
-    line-height: 1.48 !important;
-    font-weight: 500 !important;
-}
-
-
-
-/* ================= TRENDING SIDEBAR — LEFT IMAGE & RIGHT TEXT ================= */
-#trendingSection #trendingSidebar .news-item {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: flex-start !important;
-    gap: 13px !important;
-    width: 100% !important;
-    padding: 11px 0 !important;
-    margin: 0 !important;
-    border-bottom: 1px solid #e5e5e5 !important;
-}
-
-#trendingSection #trendingSidebar .news-item > a {
-    display: block !important;
-    flex: 0 0 125px !important;
-    width: 125px !important;
-    min-width: 125px !important;
-    max-width: 125px !important;
-}
-
-#trendingSection #trendingSidebar .news-item > a img {
-    display: block !important;
-    width: 125px !important;
-    height: 85px !important;
-    object-fit: cover !important;
-    border-radius: 5px !important;
-}
-
-#trendingSection #trendingSidebar .news-content {
-    flex: 1 1 auto !important;
-    min-width: 0 !important;
-}
-
-#trendingSection #trendingSidebar .news-content p {
-    margin: 0 !important;
-    font-size: 15px !important;
-    line-height: 1.48 !important;
-    font-weight: 500 !important;
-}
-
-
-/* ================= TRENDING SIDEBAR — SAME SIZE (LEFT IMAGE, RIGHT TEXT) ================= */
-#trendingSection #trendingSidebar .news-item,
-#trendingSection .trending-news-list .news-item {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    gap: 13px !important;
-    width: 100% !important;
-    padding: 11px 0 !important;
-    margin: 0 !important;
-    border-bottom: 1px solid #e5e5e5 !important;
-}
-
-#trendingSection #trendingSidebar .news-item > a,
-#trendingSection .trending-news-list .news-item > a {
-    display: block !important;
-    flex: 0 0 125px !important;
-    width: 125px !important;
-    min-width: 125px !important;
-    max-width: 125px !important;
-}
-
-#trendingSection #trendingSidebar .news-item > a img,
-#trendingSection .trending-news-list .news-item > a img {
-    display: block !important;
-    width: 125px !important;
-    min-width: 125px !important;
-    max-width: 125px !important;
-    height: 85px !important;
-    object-fit: cover !important;
-    border-radius: 5px !important;
-}
-
-#trendingSection #trendingSidebar .news-content,
-#trendingSection .trending-news-list .news-content {
-    flex: 1 1 auto !important;
-    min-width: 0 !important;
-}
-
-#trendingSection #trendingSidebar .news-content p,
-#trendingSection .trending-news-list .news-content p {
-    margin: 0 !important;
-    font-size: 15px !important;
-    line-height: 1.48 !important;
-    font-weight: 500 !important;
 }
