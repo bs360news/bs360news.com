@@ -22,8 +22,6 @@
     <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
     <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
 
-   
-
     <!-- OPEN GRAPH -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="BS 360 NEWS | తెలుగు తాజా వార్తలు, సినిమా, స్పోర్ట్స్, AP & TS">
@@ -213,11 +211,18 @@
     display: block;
     flex-shrink: 0;
 }
+
+/* SEPARATE SECTION ARTICLE GROUPS (ISOLATED PER CATEGORY) */
+.section-articles-isolated .entertainment-right-column,
+.section-articles-isolated .entertainment-mini-grid,
+.section-articles-isolated .entertainment-bottom-grid {
+    isolation: isolate;
+    position: relative;
+}
 </style>
 
     <!-- MAIN CSS -->
-  
-    <link rel="stylesheet" href="/style.css?v=20261207">
+    <link rel="stylesheet" href="/style.css?v=20261207_9">
 </head>
 
 <body>
@@ -288,44 +293,44 @@
                 <section class="top-main-column">
                     <h3 class="section-heading">టాప్ వార్తలు</h3>
 
-                  
-<article class="news-item post"
-    data-url="/national/delhi-anganwadi-centres-697-crore-development-project-2026.html">
+                    <article class="news-item post"
+                        data-url="/movie-reviews/vrushakarma-naga-chaitanya-movie-review-telugu-story-cast-rating-public-talk-2026.html">
 
-    <a href="/national/delhi-anganwadi-centres-697-crore-development-project-2026.html">
-        <img
-            src="/delhi-anganwadi-centres-697-crore-project.jpg"
-            alt="ఢిల్లీలో అంగన్‌వాడీ కేంద్రాల అభివృద్ధికి రూ.697 కోట్ల ప్రాజెక్టు"
-            fetchpriority="high">
-    </a>
+                        <a href="/movie-reviews/vrushakarma-naga-chaitanya-movie-review-telugu-story-cast-rating-public-talk-2026.html">
+                            <img
+                                src="/vrushakarma-naga-chaitanya-movie-review.png"
+                                alt="వృషకర్మ సినిమా రివ్యూ - నాగచైతన్య, మీనాక్షి చౌదరి"
+                                fetchpriority="high">
+                        </a>
 
-    <div class="news-content">
-        <p>
-            <a href="/national/delhi-anganwadi-centres-697-crore-development-project-2026.html">
-                ఢిల్లీలో అంగన్‌వాడీ కేంద్రాలకు రూ.697 కోట్లు.. 4,400 కేంద్రాల్లో కొత్త సదుపాయాలు!
-            </a>
-        </p>
-    </div>
-</article>
+                        <div class="news-content">
+                            <p>
+                                <a href="/movie-reviews/vrushakarma-naga-chaitanya-movie-review-telugu-story-cast-rating-public-talk-2026.html">
+                                    వృషకర్మ మూవీ రివ్యూ.. నాగచైతన్య నటన ఎలా ఉంది? కథ, రేటింగ్ పూర్తి వివరాలు!
+                                </a>
+                            </p>
+                        </div>
+                    </article>
 
-<article class="news-item post"
-    data-url="/movie-reviews/vrushakarma-naga-chaitanya-movie-review-telugu-story-cast-rating-public-talk-2026.html">
+                    <article class="news-item post"
+                        data-url="/movie-reviews/vrushakarma-naga-chaitanya-movie-review-telugu-story-cast-rating-public-talk-2026.html">
 
-    <a href="/movie-reviews/vrushakarma-naga-chaitanya-movie-review-telugu-story-cast-rating-public-talk-2026.html">
-        <img
-            src="/vrushakarma-naga-chaitanya-movie-review.png"
-            alt="వృషకర్మ సినిమా రివ్యూ - నాగచైతన్య, మీనాక్షి చౌదరి"
-            fetchpriority="high">
-    </a>
+                        <a href="/movie-reviews/vrushakarma-naga-chaitanya-movie-review-telugu-story-cast-rating-public-talk-2026.html">
+                            <img
+                                src="/vrushakarma-naga-chaitanya-movie-review.png"
+                                alt="వృషకర్మ సినిమా రివ్యూ - నాగచైతన్య, మీనాక్షి చౌదరి"
+                                fetchpriority="high">
+                        </a>
 
-    <div class="news-content">
-        <p>
-            <a href="/movie-reviews/vrushakarma-naga-chaitanya-movie-review-telugu-story-cast-rating-public-talk-2026.html">
-                వృషకర్మ మూవీ రివ్యూ.. నాగచైతన్య నటన ఎలా ఉంది? కథ, రేటింగ్ పూర్తి వివరాలు!
-            </a>
-        </p>
-    </div>
-</article>
+                        <div class="news-content">
+                            <p>
+                                <a href="/movie-reviews/vrushakarma-naga-chaitanya-movie-review-telugu-story-cast-rating-public-talk-2026.html">
+                                    వృషకర్మ మూవీ రివ్యూ.. నాగచైతన్య నటన ఎలా ఉంది? కథ, రేటింగ్ పూర్తి వివరాలు!
+                                </a>
+                            </p>
+                        </div>
+                    </article>
+
                     <div class="top-bottom-articles">
 
                         <article class="bottom-news-card">
@@ -372,23 +377,24 @@
                 <!-- TOP NEWS side bar -->
                 <section class="top-side-column">
                     <div class="top-side-articles">
- <article class="top-side-article">
+                        <article class="top-side-article">
                             <div class="article-text">
                                 <p>
                                     <a href="/movie-reviews/alias-rukmini-movie-review-telugu-nithiin-aafiya-sayed-rating.html">
-                                అలియాస్ రుక్మిణి నితిన్ నటన ఎలా ఉంది? కథ, దర్శకత్వం, ప్లస్ మైనస్ పాయింట్స్..
+                                        అలియాస్ రుక్మిణి నితిన్ నటన ఎలా ఉంది? కథ, దర్శకత్వం, ప్లస్ మైనస్ పాయింట్స్..
                                     </a>
                                 </p>
                             </div>
 
                             <a href="/movie-reviews/alias-rukmini-movie-review-telugu-nithiin-aafiya-sayed-rating.html">
                                 <img
-        src="/alias-rukmini-movie-review.jpg"
-        alt="అలియాస్ రుక్మిణి సినిమా రివ్యూ - నితిన్, ఆఫియా సయ్యద్"
-        loading="lazy"
-    >
+                                    src="/alias-rukmini-movie-review.jpg"
+                                    alt="అలియాస్ రుక్మిణి సినిమా రివ్యూ - నితిన్, ఆఫియా సయ్యద్"
+                                    loading="lazy"
+                                >
                             </a>
                         </article>
+
                         <article class="top-side-article">
                             <div class="article-text">
                                 <p>
@@ -422,8 +428,6 @@
                             </a>
                         </article>
 
-                        
-
                         <article class="top-side-article">
                             <div class="article-text">
                                 <p>
@@ -440,30 +444,27 @@
                                 >
                             </a>
                         </article>
-
                     </div>
                 </section>
             </div>
 
             <!-- ENTERTAINMENT -->
-            <section class="entertainment-section" id="entertainmentSection">
+            <section class="entertainment-section section-articles-isolated" id="entertainmentSection" data-section-group="entertainment">
                 <h3 class="section-heading">ఎంటర్టైన్మెంట్ వార్తలు</h3>
 
                 <div class="entertainment-layout">
-                  
                     <article class="entertainment-featured">
-    <a href="/national/delhi-anganwadi-centres-697-crore-development-project-2026.html">
-        <img
-            src="/delhi-anganwadi-centres-697-crore-project.jpg"
-            alt="ఢిల్లీలో అంగన్‌వాడీ కేంద్రాల అభివృద్ధికి రూ.697 కోట్ల ప్రాజెక్టు"
-            loading="lazy"
-        >
-        <h3>ఢిల్లీలో అంగన్‌వాడీ కేంద్రాలకు రూ.697 కోట్లు.. 4,400 కేంద్రాల్లో కొత్త సదుపాయాలు</h3>
-    </a>
-</article>
+                        <a href="/entertainment/surya-scene-movie-9th-day-box-office-collections-127-crore-india-net-worldwide-total-earnings-tamil-hero-surya-latest-cinema-news-bs360news.html">
+                            <img
+                                src="/surya-scene-movie-9th-day-collections.jpg"
+                                alt="సూర్య సీన్ సినిమా తొమ్మిదో రోజు రూ.9.50 కోట్ల వసూళ్లు"
+                                loading="lazy"
+                            >
+                            <h3>సూర్య ‘సీన్’ మూవీకి భారీ వసూళ్లు.. తొమ్మిదో రోజు రూ.9.50 కోట్లు</h3>
+                        </a>
+                    </article>
 
-                    <div class="entertainment-right-column">
-
+                    <div class="entertainment-right-column" data-block="entertainment-right">
                         <div class="entertainment-small-grid">
                             <article>
                                 <a href="/entertainment/ramayana-first-week-500-crore-worldwide-box-office-collection-records-2026.html">
@@ -485,9 +486,9 @@
                                     <h3>ఇట్లు అర్జున మూవీ రివ్యూ: కొత్త హీరో అనీష్ ఆకట్టుకున్నాడా?</h3>
                                 </a>
                             </article>
-                        </div>       
-                    
-                        <div class="entertainment-mini-grid">
+                        </div>
+
+                        <div class="entertainment-mini-grid" data-block="entertainment-mini">
                             <article>
                                 <a href="/movie-reviews/om-movie-review-telugu-dhanush-mammootty-sai-pallavi-cast-story-review-rating-2026.html">
                                     <img
@@ -498,12 +499,10 @@
                                 </a>
                             </article>
                         </div>
+                    </div>
+                </div>
 
-                    </div> 
-                </div> 
-
-                <div class="entertainment-bottom-grid">
-
+                <div class="entertainment-bottom-grid" data-block="entertainment-bottom">
                     <article>
                         <a href="/entertainment/vishwak-sen-cult-ott-release-date-streaming-platform-details-movie-update-latest-telugu-cinema-news-ott-release-2026.html">
                             <img
@@ -546,7 +545,6 @@
                             </div>
                         </a>
                     </article>
-
                 </div>
             </section>
 
@@ -820,7 +818,7 @@
         <div class="sports-apts-left-column">
 
             <!-- SPORTS -->
-            <section class="entertainment-section sports-section" id="sportsSection">
+            <section class="entertainment-section sports-section section-articles-isolated" id="sportsSection" data-section-group="sports">
                 <h3 class="section-heading">క్రీడ వార్తలు</h3>
 
                 <div class="entertainment-layout">
@@ -835,7 +833,7 @@
                         </a>
                     </article>
                   
-                    <div class="entertainment-right-column">
+                    <div class="entertainment-right-column" data-block="sports-right">
                         <div class="entertainment-small-grid">
                             <article>
                                 <a href="/sports/sabalenka-apologizes-elina-svitolina-wta-finals.html">
@@ -854,7 +852,7 @@
                             </article>
                         </div> 
       
-                        <div class="entertainment-mini-grid">
+                        <div class="entertainment-mini-grid" data-block="sports-mini">
                             <article>
                                 <a href="/sports/india-a-vs-pakistan-a-tilak-varma-century-india-loses-by-48-runs-november-2026.html">
                                     <img
@@ -868,7 +866,7 @@
                     </div>
                 </div>
 
-                <div class="entertainment-bottom-grid">
+                <div class="entertainment-bottom-grid" data-block="sports-bottom">
                     <article>
                         <a href="/sports/wtc-final-india-new-zealand-test-draw-final-qualification-chances-2026.html">
                             <img
@@ -912,7 +910,7 @@
             </section>
 
             <!-- AP & TS -->
-            <section class="entertainment-section apts-section" id="aptsSection">
+            <section class="entertainment-section apts-section section-articles-isolated" id="aptsSection" data-section-group="apts">
                 <h3 class="section-heading">ఆంధ్రప్రదేశ్ వార్తలు</h3>
 
                 <div class="entertainment-layout">
@@ -927,7 +925,7 @@
                         </a>
                     </article>
 
-                    <div class="entertainment-right-column">
+                    <div class="entertainment-right-column" data-block="apts-right">
                         <div class="entertainment-small-grid">
                             <article>
                                 <a href="/andhra-pradesh/konaseema-ongc-gas-leak-nagaram-village-november-17-2026.html">
@@ -952,7 +950,7 @@
                             </article>
                         </div> 
 
-                        <div class="entertainment-mini-grid">
+                        <div class="entertainment-mini-grid" data-block="apts-mini">
                             <article>
                                 <a href="/andhra-pradesh/ap-quantum-ai-university-guntur.html">
                                     <img
@@ -966,7 +964,7 @@
                     </div> 
                 </div> 
                 
-                <div class="entertainment-bottom-grid">
+                <div class="entertainment-bottom-grid" data-block="apts-bottom">
                     <article>
                         <a href="/andhra-pradesh/andhra-pradesh-23-municipalities-local-body-elections-polling-november-26-counting-results-november-30-2026.html">
                             <img
@@ -1201,13 +1199,61 @@
                     </div>
                 </article>
 
-      
+                <article class="news-item post"
+                    data-url="/entertainment/surya-scene-movie-9th-day-box-office-collections-127-crore-india-net-worldwide-total-earnings-tamil-hero-surya-latest-cinema-news-bs360news.html">
+                    <a href="/entertainment/surya-scene-movie-9th-day-box-office-collections-127-crore-india-net-worldwide-total-earnings-tamil-hero-surya-latest-cinema-news-bs360news.html">
+                        <img
+                            src="/surya-scene-movie-9th-day-collections.jpg"
+                            alt="సూర్య సీన్ సినిమా తొమ్మిదో రోజు రూ.9.50 కోట్ల వసూళ్లు"
+                            loading="lazy">
+                    </a>
+                    <div class="news-content">
+                        <p>
+                            <a href="/entertainment/surya-scene-movie-9th-day-box-office-collections-127-crore-india-net-worldwide-total-earnings-tamil-hero-surya-latest-cinema-news-bs360news.html">
+                                సూర్య ‘సీన్’ మూవీకి భారీ వసూళ్లు.. తొమ్మిదో రోజు రూ.9.50 కోట్లు
+                            </a>
+                        </p>
+                    </div>
+                </article>
+
+                <article class="news-item post"
+                    data-url="/national/uttarakhand-tehri-garhwal-bus-accident-six-killed-rescue-operation-injured-passengers-november-2026.html">
+                    <a href="/national/uttarakhand-tehri-garhwal-bus-accident-six-killed-rescue-operation-injured-passengers-november-2026.html">
+                        <img
+                            src="/uttarakhand-tehri-bus-accident.jpg"
+                            alt="ఉత్తరాఖండ్‌లో లోయలో పడిపోయిన ప్రయాణికుల బస్సు"
+                            loading="lazy">
+                    </a>
+                    <div class="news-content">
+                        <p>
+                            <a href="/national/uttarakhand-tehri-garhwal-bus-accident-six-killed-rescue-operation-injured-passengers-november-2026.html">
+                                ఉత్తరాఖండ్‌లో ఘోర బస్సు ప్రమాదం.. ఆరుగురు మృతి
+                            </a>
+                        </p>
+                    </div>
+                </article>
+                
+                <article class="news-item post"
+                    data-url="/sports/rishabh-pant-ninth-test-century-breaks-brendon-mccullum-record.html">
+                    <a href="/sports/rishabh-pant-ninth-test-century-breaks-brendon-mccullum-record.html">
+                        <img
+                            src="/rishabh-pant-ninth-test-century-breaks-brendon-mccullum-record.jpg"
+                            alt="తొమ్మిదో టెస్టు సెంచరీతో మెకల్లమ్ రికార్డును అధిగమించిన రిషబ్ పంత్"
+                            loading="lazy">
+                    </a>
+                    <div class="news-content">
+                        <p>
+                            <a href="/sports/rishabh-pant-ninth-test-century-breaks-brendon-mccullum-record.html">
+                                రిషబ్ పంత్ అరుదైన రికార్డు.. 9వ టెస్టు సెంచరీతో మెకల్లమ్‌ను అధిగమించిన పంత్
+                            </a>
+                        </p>
+                    </div>
+                </article>
 
             </div>
         </section>
 
     </div>
-
 <style>
     .movie-reviews-section {
         position: relative !important;
@@ -1301,6 +1347,7 @@
     </div>
 </section>
 
+
 <!-- =========================================
      TELANGANA + NATIONAL NEWS
 ========================================= -->
@@ -1308,7 +1355,7 @@
 <div class="business-world-row">
 
     <!-- TELANGANA NEWS -->
-    <section class="entertainment-section business-section" id="telanganaSection">
+    <section class="entertainment-section business-section section-articles-isolated" id="telanganaSection" data-section-group="telangana">
 
         <h3 class="section-heading">
             <a href="/telangana/">తెలంగాణ వార్తలు</a>
@@ -1328,7 +1375,7 @@
                 </a>
             </article>
 
-            <div class="entertainment-right-column">
+            <div class="entertainment-right-column" data-block="telangana-right">
                 <!-- 4 SMALL ARTICLES -->
                 <div class="entertainment-small-grid">
                     <article>
@@ -1354,7 +1401,7 @@
                     </article>
                 </div>            
 
-                <div class="entertainment-mini-grid">
+                <div class="entertainment-mini-grid" data-block="telangana-mini">
                     <article>
                         <a href="/telangana/telangana-weather-rain-alert-november-24-25-2026.html">
                             <img
@@ -1369,7 +1416,7 @@
         </div> 
 
         <!-- BOTTOM 4 ARTICLES -->
-        <div class="entertainment-bottom-grid">
+        <div class="entertainment-bottom-grid" data-block="telangana-bottom">
             <article>
                 <a href="/telangana/money-doubling-fraud-24-victims-five-arrested-2026.html">
                     <img
@@ -1493,7 +1540,7 @@
 <div class="business-world-row">
 
     <!-- BUSINESS NEWS -->
-    <section class="entertainment-section business-section" id="businessSection">
+    <section class="entertainment-section business-section section-articles-isolated" id="businessSection" data-section-group="business">
 
         <h3 class="section-heading">
             <a href="/business/">బిజినెస్ వార్తలు</a>
@@ -1512,7 +1559,7 @@
                 </a>
             </article>
 
-            <div class="entertainment-right-column">
+            <div class="entertainment-right-column" data-block="business-right">
                 <!-- 4 SMALL ARTICLES -->
                 <div class="entertainment-small-grid">
                     <article>
@@ -1536,7 +1583,7 @@
                     </article>
                 </div>
 
-                <div class="entertainment-mini-grid">
+                <div class="entertainment-mini-grid" data-block="business-mini">
                     <article>
                         <a href="/business/india-foreign-investors-fpi-inflows-november-2026-foreign-investment-india-stock-market-fpi-buying-sensex-nifty-market-rally-banking-auto-sector-global-investors-economic-growth.html">
                             <img
@@ -1551,7 +1598,7 @@
         </div>
 
         <!-- BOTTOM 4 ARTICLES -->
-        <div class="entertainment-bottom-grid">
+        <div class="entertainment-bottom-grid" data-block="business-bottom">
             <article>
                 <a href="/business/indian-stock-market-crash-sensex-nifty-investors-wealth-loss-november-23-2026.html">
                     <img
