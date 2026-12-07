@@ -1102,3 +1102,30 @@ body.dark-mode .more-articles {
         width: 100%;
     }
 } 
+
+
+
+/* ================= MOVIE REVIEWS BACKGROUND IMAGE ================= */
+.movie-reviews-section {
+    position: relative;
+    background:
+        linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.88)),
+        url("/moviereviews.jpg") center / cover no-repeat !important;
+}
+
+.movie-reviews-section .movie-review-card {
+    background: rgba(255, 255, 255, 0.92);
+    padding: 8px;
+    border-radius: 6px;
+}
+
+/* Dark Mode support */
+body.dark-mode .movie-reviews-section {
+    background:
+        linear-gradient(rgba(18, 18, 18, 0.86), rgba(18, 18, 18, 0.86)),
+        url("/moviereviews.jpg") center / cover no-repeat !important;
+}
+
+body.dark-mode .movie-reviews-section .movie-review-card {
+    background: rgba(30, 30, 30, 0.92);
+}
