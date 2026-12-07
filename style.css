@@ -912,3 +912,97 @@ body.dark-mode .more-articles {
     line-height: 1.48 !important;
     font-weight: 500 !important;
 }
+
+
+/* ================= TOP NEWS LAPTOP CUSTOM ROWS (MAIN + 3 + 4 + 4) ================= */
+@media (min-width: 1025px) {
+    #topNewsSource.top-news-group {
+        display: block !important;
+    }
+
+    #topNewsSource .top-main-column,
+    #topNewsSource .top-side-column {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    /* 1. పెద్ద మెయిన్ వార్త */
+    #topNewsSource .top-main-column > .news-item {
+        margin-bottom: 18px !important;
+    }
+
+    #topNewsSource .top-main-column > .news-item img {
+        width: 100% !important;
+        aspect-ratio: 16 / 9 !important;
+        max-height: 440px !important;
+        object-fit: cover !important;
+        border-radius: 6px !important;
+    }
+
+    #topNewsSource .top-main-column > .news-item .news-content p {
+        font-size: 22px !important;
+        line-height: 1.4 !important;
+        font-weight: 800 !important;
+        margin: 10px 0 16px !important;
+    }
+
+    /* 2. మొదటి వరుస: 3 కార్డ్‌లు */
+    #topNewsSource .top-bottom-articles {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 14px !important;
+        margin-bottom: 18px !important;
+    }
+
+    #topNewsSource .top-bottom-articles .bottom-news-card img {
+        width: 100% !important;
+        aspect-ratio: 16 / 10 !important;
+        height: auto !important;
+        object-fit: cover !important;
+        border-radius: 5px !important;
+    }
+
+    #topNewsSource .top-bottom-articles .bottom-news-card h3 {
+        margin-top: 7px !important;
+        font-size: 14.5px !important;
+        line-height: 1.45 !important;
+        font-weight: 600 !important;
+    }
+
+    /* 3. కింద వరుసలు: ఒక్కో వరుసలో 4 కార్డ్‌లు (4 + 4) */
+    #topNewsSource .top-side-articles {
+        display: grid !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 14px !important;
+        align-items: start !important;
+    }
+
+    #topNewsSource .top-side-articles .top-side-article {
+        display: flex !important;
+        flex-direction: column-reverse !important;
+        align-items: stretch !important;
+        gap: 8px !important;
+        padding: 0 !important;
+        border-bottom: none !important;
+    }
+
+    #topNewsSource .top-side-articles .top-side-article > a {
+        display: block !important;
+        width: 100% !important;
+    }
+
+    #topNewsSource .top-side-articles .top-side-article img {
+        width: 100% !important;
+        aspect-ratio: 16 / 10 !important;
+        height: auto !important;
+        object-fit: cover !important;
+        border-radius: 5px !important;
+    }
+
+    #topNewsSource .top-side-articles .top-side-article .article-text p {
+        margin: 0 !important;
+        font-size: 14px !important;
+        line-height: 1.45 !important;
+        font-weight: 500 !important;
+    }
+} 
