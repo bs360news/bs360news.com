@@ -1048,3 +1048,57 @@ body.dark-mode .more-articles {
     object-fit: cover !important;
     border-radius: 5px !important;
 }
+
+
+
+
+/* ================= TOP MAIN NEWS — 2 PER ROW ON LAPTOP ================= */
+@media (min-width: 1025px) {
+    #topNewsSource .top-main-column > .news-item.post {
+        display: inline-block;
+        width: calc(50% - 8px);
+        vertical-align: top;
+        margin: 0 0 18px 0;
+    }
+
+    /* Grid లో పెడితే ఇంకా శుభ్రంగా alignment వస్తుంది */
+    #topNewsSource .top-main-column {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        align-content: flex-start;
+    }
+
+    #topNewsSource .top-main-column > .section-heading {
+        flex: 0 0 100%;
+        width: 100%;
+    }
+
+    #topNewsSource .top-main-column > .news-item.post {
+        flex: 1 1 calc(50% - 8px);
+        max-width: calc(50% - 8px);
+        min-width: 0;
+        margin: 0;
+    }
+
+    #topNewsSource .top-main-column > .news-item.post img {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        height: auto;
+        max-height: 240px;
+        object-fit: cover;
+        border-radius: 6px;
+    }
+
+    #topNewsSource .top-main-column > .news-item.post .news-content p {
+        margin: 8px 0 0;
+        font-size: 16px;
+        line-height: 1.45;
+        font-weight: 700;
+    }
+
+    #topNewsSource .top-main-column > .top-bottom-articles {
+        flex: 0 0 100%;
+        width: 100%;
+    }
+} 
