@@ -1129,3 +1129,54 @@ body.dark-mode .movie-reviews-section {
 body.dark-mode .movie-reviews-section .movie-review-card {
     background: rgba(30, 30, 30, 0.92);
 }
+
+
+
+/* ================= SEPARATE / ISOLATED SECTION ARTICLE GROUPS ================= */
+#entertainmentSection .entertainment-right-column,
+#entertainmentSection .entertainment-mini-grid,
+#entertainmentSection .entertainment-bottom-grid,
+#sportsSection .entertainment-right-column,
+#sportsSection .entertainment-mini-grid,
+#sportsSection .entertainment-bottom-grid,
+#aptsSection .entertainment-right-column,
+#aptsSection .entertainment-mini-grid,
+#aptsSection .entertainment-bottom-grid,
+#telanganaSection .entertainment-right-column,
+#telanganaSection .entertainment-mini-grid,
+#telanganaSection .entertainment-bottom-grid,
+#businessSection .entertainment-right-column,
+#businessSection .entertainment-mini-grid,
+#businessSection .entertainment-bottom-grid {
+    isolation: isolate;
+    position: relative;
+}
+
+/* ప్రతి సెక్షన్ లోపలి right-column, mini-grid, bottom-grid విడివిడి బ్లాక్‌లుగా */
+.entertainment-section > .entertainment-layout > .entertainment-right-column {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+}
+
+.entertainment-section .entertainment-right-column > .entertainment-mini-grid {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+}
+
+.entertainment-section > .entertainment-bottom-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+}
+
+@media (max-width: 768px) {
+    .entertainment-section > .entertainment-bottom-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+}
