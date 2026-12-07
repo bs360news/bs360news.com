@@ -650,3 +650,19 @@ document.addEventListener("DOMContentLoaded", function () {
     syncNavSpace();
     window.addEventListener("resize", syncNavSpace);
 })();
+
+
+
+
+function sidebarHTML(article) {
+        const imgTag = article.image
+            ? `<img src="${escapeHTML(article.image)}" alt="${escapeHTML(article.alt)}" loading="lazy">`
+            : "";
+
+        return `
+            <a href="${escapeHTML(article.url)}" class="sidebar-item">
+                <div class="sidebar-item-title">${escapeHTML(article.title)}</div>
+                ${imgTag}
+            </a>
+        `;
+    }
