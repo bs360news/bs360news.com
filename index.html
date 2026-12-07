@@ -1208,70 +1208,98 @@
 
     </div>
 
+<style>
+    .movie-reviews-section {
+        position: relative !important;
+        width: 100% !important;
+        background-image:
+            linear-gradient(rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.78)),
+            url("/moviereviews.jpg") !important;
+        background-size: cover !important;
+        background-position: center center !important;
+        background-repeat: no-repeat !important;
+        box-sizing: border-box !important;
+    }
 
-    <!-- MOVIE REVIEWS: ORIGINAL SCROLL DESIGN -->
-    <section class="movie-reviews-section">
-        <div class="movie-reviews-heading">
-            <span>సినిమా రివ్యూస్</span>
-        </div>
+    .movie-reviews-section .movie-review-card {
+        background: rgba(255, 255, 255, 0.92) !important;
+        padding: 8px !important;
+        border-radius: 6px !important;
+    }
 
-        <div class="movie-reviews-scroll">
-       <article class="movie-review-card" onclick="location.href='/movie-reviews/alias-rukmini-movie-review-telugu-nithiin-aafiya-sayed-rating.html'">
-    <img
-        src="/alias-rukmini-movie-review.jpg"
-        alt="అలియాస్ రుక్మిణి సినిమా రివ్యూ - నితిన్, ఆఫియా సయ్యద్"
-        loading="lazy"
-    >
-    <h3>అలియాస్ రుక్మిణి సినిమా రివ్యూ: నితిన్ నటన ఎలా ఉంది? కథ, దర్శకత్వం, ప్లస్ మైనస్ పాయింట్స్.. రేటింగ్ ఎంతంటే?</h3>
-</article>
-<article class="movie-review-card" onclick="location.href='/movie-reviews/vrushakarma-naga-chaitanya-movie-review-telugu-story-cast-rating-public-talk-2026.html'">
-    <img
-        src="/vrushakarma-naga-chaitanya-movie-review.png"
-        alt="వృషకర్మ సినిమా రివ్యూ - నాగచైతన్య, మీనాక్షి చౌదరి"
-        loading="lazy"
-    >
-    <h3>వృషకర్మ సినిమా రివ్యూ: నాగచైతన్య నటన ఎలా ఉంది? కథ, దర్శకత్వం, ప్లస్ మైనస్ పాయింట్స్.. రేటింగ్ ఎంతంటే?</h3>
-</article>
+    body.dark-mode .movie-reviews-section {
+        background-image:
+            linear-gradient(rgba(15, 15, 15, 0.82), rgba(15, 15, 15, 0.82)),
+            url("/moviereviews.jpg") !important;
+    }
 
-            <article class="movie-review-card" onclick="location.href='/movie-reviews/akasam-lo-oka-thara-movie-review-telugu-dulquer-salmaan-satwika-story-review-rating-cast-crew-public-talk-bs-360-news.html'">
-                <img
-                    src="/akasam-lo-oka-thara-movie-review.jpg"
-                    alt="ఆకాశంలో ఒక తార సినిమా రివ్యూ - దుల్కర్ సల్మాన్, సాత్విక"
-                    loading="lazy"
-                >
-                <h3>ఆకాశంలో ఒక తార సినిమా రివ్యూ: కలను నిజం చేసుకున్న పల్లెటూరి అమ్మాయి.. దుల్కర్, సాత్విక నటన ఎలా ఉంది?</h3>
-            </article>
+    body.dark-mode .movie-reviews-section .movie-review-card {
+        background: rgba(28, 28, 28, 0.92) !important;
+    }
+</style>
 
-            <article class="movie-review-card" onclick="location.href='/movie-reviews/om-movie-review-telugu-dhanush-mammootty-sai-pallavi-cast-story-review-rating-2026.html'">
-                <img
-                    src="/om-movie-review-telugu.jpg"
-                    alt="ఓం మూవీ రివ్యూ - ధనుష్, మమ్ముట్టి, సాయి పల్లవి"
-                    loading="lazy"
-                >
-                <h3>O.M Movie Review:ధనుష్, మమ్ముట్టి, సాయి పల్లవి నటించిన O.M సినిమా ఎలా ఉంది?</h3>
-            </article>
+<!-- MOVIE REVIEWS: ORIGINAL SCROLL DESIGN -->
+<section class="movie-reviews-section">
+    <div class="movie-reviews-heading">
+        <span>సినిమా రివ్యూస్</span>
+    </div>
 
-            <article class="movie-review-card" onclick="location.href='/movie-reviews/ene-repeat-movie-review-vishwak-sen-tharun-bhascker-telugu-movie-story-rating-review-cast-crew-public-talk-box-office-bs-360-news.html'">
-                <img
-                    src="/ene-repeat-movie-review.jpg"
-                    alt="ENE Repeat సినిమా రివ్యూ - విశ్వక్ సేన్, అభినవ్ గోమటం"
-                    loading="lazy"
-                >
-                <h3>ENE Repeat సినిమా రివ్యూ: నవ్వులు పంచిన స్నేహితుల గ్యాంగ్.. పాత మ్యాజిక్ మిస్!</h3>
-            </article>
+    <div class="movie-reviews-scroll">
+        <article class="movie-review-card" onclick="location.href='/movie-reviews/alias-rukmini-movie-review-telugu-nithiin-aafiya-sayed-rating.html'">
+            <img
+                src="/alias-rukmini-movie-review.jpg"
+                alt="అలియాస్ రుక్మిణి సినిమా రివ్యూ - నితిన్, ఆఫియా సయ్యద్"
+                loading="lazy"
+            >
+            <h3>అలియాస్ రుక్మిణి సినిమా రివ్యూ: నితిన్ నటన ఎలా ఉంది? కథ, దర్శకత్వం, ప్లస్ మైనస్ పాయింట్స్.. రేటింగ్ ఎంతంటే?</h3>
+        </article>
 
-            <article class="movie-review-card" onclick="location.href='/movie-reviews/itlu-arjuna-movie-review-aneesh-anaswara-rajan-telugu-movie-story-review-rating-cast-crew-thaman-music-release-date-public-talk-box-office-analysis-bs-360-news.html'">
-                <img
-                    src="/itlu-arjuna-movie-review.jpg"
-                    alt="ఇట్లు అర్జున మూవీ రివ్యూ - అనీష్, అనస్వర రాజన్"
-                    loading="lazy"
-                >
-                <h3>ఇట్లు అర్జున మూవీ రివ్యూ: అనీష్ నటన ఎలా ఉంది?</h3>
-            </article>
+        <article class="movie-review-card" onclick="location.href='/movie-reviews/vrushakarma-naga-chaitanya-movie-review-telugu-story-cast-rating-public-talk-2026.html'">
+            <img
+                src="/vrushakarma-naga-chaitanya-movie-review.png"
+                alt="వృషకర్మ సినిమా రివ్యూ - నాగచైతన్య, మీనాక్షి చౌదరి"
+                loading="lazy"
+            >
+            <h3>వృషకర్మ సినిమా రివ్యూ: నాగచైతన్య నటన ఎలా ఉంది? కథ, దర్శకత్వం, ప్లస్ మైనస్ పాయింట్స్.. రేటింగ్ ఎంతంటే?</h3>
+        </article>
 
-        </div>
-    </section>
+        <article class="movie-review-card" onclick="location.href='/movie-reviews/akasam-lo-oka-thara-movie-review-telugu-dulquer-salmaan-satwika-story-review-rating-cast-crew-public-talk-bs-360-news.html'">
+            <img
+                src="/akasam-lo-oka-thara-movie-review.jpg"
+                alt="ఆకాశంలో ఒక తార సినిమా రివ్యూ - దుల్కర్ సల్మాన్, సాత్విక"
+                loading="lazy"
+            >
+            <h3>ఆకాశంలో ఒక తార సినిమా రివ్యూ: కలను నిజం చేసుకున్న పల్లెటూరి అమ్మాయి.. దుల్కర్, సాత్విక నటన ఎలా ఉంది?</h3>
+        </article>
 
+        <article class="movie-review-card" onclick="location.href='/movie-reviews/om-movie-review-telugu-dhanush-mammootty-sai-pallavi-cast-story-review-rating-2026.html'">
+            <img
+                src="/om-movie-review-telugu.jpg"
+                alt="ఓం మూవీ రివ్యూ - ధనుష్, మమ్ముట్టి, సాయి పల్లవి"
+                loading="lazy"
+            >
+            <h3>O.M Movie Review:ధనుష్, మమ్ముట్టి, సాయి పల్లవి నటించిన O.M సినిమా ఎలా ఉంది?</h3>
+        </article>
+
+        <article class="movie-review-card" onclick="location.href='/movie-reviews/ene-repeat-movie-review-vishwak-sen-tharun-bhascker-telugu-movie-story-rating-review-cast-crew-public-talk-box-office-bs-360-news.html'">
+            <img
+                src="/ene-repeat-movie-review.jpg"
+                alt="ENE Repeat సినిమా రివ్యూ - విశ్వక్ సేన్, అభినవ్ గోమటం"
+                loading="lazy"
+            >
+            <h3>ENE Repeat సినిమా రివ్యూ: నవ్వులు పంచిన స్నేహితుల గ్యాంగ్.. పాత మ్యాజిక్ మిస్!</h3>
+        </article>
+
+        <article class="movie-review-card" onclick="location.href='/movie-reviews/itlu-arjuna-movie-review-aneesh-anaswara-rajan-telugu-movie-story-review-rating-cast-crew-thaman-music-release-date-public-talk-box-office-analysis-bs-360-news.html'">
+            <img
+                src="/itlu-arjuna-movie-review.jpg"
+                alt="ఇట్లు అర్జున మూవీ రివ్యూ - అనీష్, అనస్వర రాజన్"
+                loading="lazy"
+            >
+            <h3>ఇట్లు అర్జున మూవీ రివ్యూ: అనీష్ నటన ఎలా ఉంది?</h3>
+        </article>
+    </div>
+</section>
 
 <!-- =========================================
      TELANGANA + NATIONAL NEWS
