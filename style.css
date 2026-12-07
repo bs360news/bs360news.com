@@ -860,3 +860,55 @@ body.dark-mode .more-articles {
         min-width: 0 !important;
     }
 }
+
+
+
+
+/* ================= TRENDING SIDEBAR — RIGHT IMAGE (125x85) & LEFT TEXT (15px) ================= */
+#trendingSection #trendingSidebar .sidebar-item,
+#trendingSection #trendingSidebar .news-item,
+#trendingSection .trending-news-list .sidebar-item,
+#trendingSection .trending-news-list .news-item {
+    display: flex !important;
+    flex-direction: row-reverse !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 13px !important;
+    width: 100% !important;
+    padding: 11px 0 !important;
+    margin: 0 !important;
+    border-bottom: 1px solid #e5e5e5 !important;
+}
+
+#trendingSection #trendingSidebar .sidebar-item img,
+#trendingSection #trendingSidebar .news-item > a,
+#trendingSection #trendingSidebar .news-item > a img,
+#trendingSection .trending-news-list .sidebar-item img,
+#trendingSection .trending-news-list .news-item > a,
+#trendingSection .trending-news-list .news-item > a img {
+    flex: 0 0 125px !important;
+    width: 125px !important;
+    min-width: 125px !important;
+    max-width: 125px !important;
+    height: 85px !important;
+    object-fit: cover !important;
+    border-radius: 5px !important;
+}
+
+#trendingSection #trendingSidebar .sidebar-item-title,
+#trendingSection #trendingSidebar .news-content,
+#trendingSection .trending-news-list .sidebar-item-title,
+#trendingSection .trending-news-list .news-content {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+}
+
+#trendingSection #trendingSidebar .sidebar-item-title,
+#trendingSection #trendingSidebar .news-content p,
+#trendingSection .trending-news-list .sidebar-item-title,
+#trendingSection .trending-news-list .news-content p {
+    margin: 0 !important;
+    font-size: 15px !important;
+    line-height: 1.48 !important;
+    font-weight: 500 !important;
+}
