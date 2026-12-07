@@ -883,3 +883,27 @@ body.dark-mode .more-articles {
     width: 100%;
     min-width: 0;
 }
+
+/* ================= BIGGER SIDEBAR IMAGES & TEXT ================= */
+.latest-news-column > .news-item,
+.trending-news-list > .news-item,
+.world-side-articles article > a {
+    grid-template-columns: 125px minmax(0, 1fr) !important; /* ఇమేజ్ వెడల్పు 110px నుండి 125px కి పెరిగింది */
+    gap: 13px !important;
+}
+
+.latest-news-column > .news-item > a,
+.trending-news-list > .news-item > a,
+.latest-news-column > .news-item > a img,
+.trending-news-list > .news-item > a img,
+.world-side-articles article > a img {
+    width: 125px !important;
+    height: 85px !important; /* ఇమేజ్ హైట్ 76px నుండి 85px కి పెరిగింది */
+}
+
+.latest-news-column .news-content p,
+.trending-news-list .news-content p,
+.world-side-articles article > a h3 {
+    font-size: 15px !important; /* ఫాంట్ సైజు 14px నుండి 15px కి పెరిగింది */
+    line-height: 1.48 !important;
+}
